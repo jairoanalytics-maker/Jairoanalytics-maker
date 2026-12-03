@@ -178,32 +178,33 @@ def chip(x, y, text, col, anchor="end"):
             + T(x0 + w / 2, y + 16.2, text, 11.5, col, 800, "middle", .6))
 
 
-SPL = 'calcMode="spline" keySplines="0 0 1 1;0.22 0.8 0.3 1"'
+CICLO = 14.0   # segundos: a animação de entrada se repete a cada ciclo
+SPL = 'calcMode="spline" keySplines="0 0 1 1;0.22 0.8 0.3 1;0 0 1 1"'
+LOOP = f'dur="{CICLO}s" repeatCount="indefinite"'
 
 
 def _kt(t, dur):
-    tot = t + dur
-    return tot, f"0;{t / tot:.3f};1"
+    """tempos-chave dentro do ciclo: espera t, anima por dur, segura até o fim."""
+    return f"0;{t / CICLO:.4f};{min(.999, (t + dur) / CICLO):.4f};1"
 
 
 def fade(t, dy=14, dur=.8):
     """abre <g> que surge subindo; feche com </g>."""
-    tot, kt = _kt(t, dur)
-    return (f'<g><animate attributeName="opacity" values="0;0;1" keyTimes="{kt}" dur="{tot:.2f}s" fill="freeze" {SPL}/>'
-            f'<animateTransform attributeName="transform" type="translate" values="0 {dy};0 {dy};0 0" keyTimes="{kt}" '
-            f'dur="{tot:.2f}s" fill="freeze" {SPL}/>')
+    kt = _kt(t, dur)
+    return (f'<g><animate attributeName="opacity" values="0;0;1;1" keyTimes="{kt}" {LOOP} {SPL}/>'
+            f'<animateTransform attributeName="transform" type="translate" values="0 {dy};0 {dy};0 0;0 0" keyTimes="{kt}" '
+            f'{LOOP} {SPL}/>')
 
 
 def draw(t, dur=1.4):
     """sufixo para <path ...: desenha o traço. Use no lugar de '/>'."""
-    tot, kt = _kt(t, dur)
-    return (f' pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values="1;1;0" '
-            f'keyTimes="{kt}" dur="{tot:.2f}s" fill="freeze" {SPL}/></path>')
+    kt = _kt(t, dur)
+    return (f' pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values="1;1;0;0" '
+            f'keyTimes="{kt}" {LOOP} {SPL}/></path>')
 
 
 def grow(attr, final, t, dur=.9):
-    tot, kt = _kt(t, dur)
-    return f'<animate attributeName="{attr}" values="0;0;{final}" keyTimes="{kt}" dur="{tot:.2f}s" fill="freeze" {SPL}/>'
+    return f'<animate attributeName="{attr}" values="0;0;{final};{final}" keyTimes="{_kt(t, dur)}" {LOOP} {SPL}/>'
 
 
 def bar(x, y, w, h, rx, fill, t, extra=""):
@@ -212,8 +213,7 @@ def bar(x, y, w, h, rx, fill, t, extra=""):
 
 
 def popin(t, dur=.5):
-    tot, kt = _kt(t, dur)
-    return f'<animate attributeName="opacity" values="0;0;1" keyTimes="{kt}" dur="{tot:.2f}s" fill="freeze"/>'
+    return f'<animate attributeName="opacity" values="0;0;1;1" keyTimes="{_kt(t, dur)}" {LOOP}/>'
 
 
 def spark(x, y, w, h, vals, col, t=0.0):
@@ -478,8 +478,8 @@ def render(certs_all, certs, filtro, hoje):
     o.append(f'<path d="M{gcx - gr},{gcy} A{gr},{gr} 0 0 1 {gcx + gr},{gcy}" fill="none" stroke="#08111e" stroke-width="18" stroke-linecap="round"/>'
              f'<path d="M{gcx - gr},{gcy} A{gr},{gr} 0 0 1 {gcx + gr},{gcy}" fill="none" stroke="url(#arc)" stroke-width="18" stroke-linecap="round" '
              f'stroke-dasharray="{max(.1, L * pct_v / 100):.1f} {L:.1f}" filter="url(#glow)">'
-             f'<animate attributeName="stroke-dasharray" values="0 {L:.1f};0 {L:.1f};{max(.1, L * pct_v / 100):.1f} {L:.1f}" '
-             f'keyTimes="0;{1.5 / 3.0:.3f};1" dur="3.0s" fill="freeze" {SPL}/></path>')
+             f'<animate attributeName="stroke-dasharray" values="0 {L:.1f};0 {L:.1f};{max(.1, L * pct_v / 100):.1f} {L:.1f};{max(.1, L * pct_v / 100):.1f} {L:.1f}" '
+             f'keyTimes="{_kt(1.5, 1.5)}" {LOOP} {SPL}/></path>')
     o.append(T(gcx, gcy - 14, str(pct_v), 46, w=800, anchor="middle") + T(gcx, gcy + 12, "ÍNDICE DE VERIFICAÇÃO", 10, C["sub"], 800, "middle", 1.4)
              + T(gcx, gcy + 32, f"{s['verif']} de {s['n']} com validação oficial", 11.5, C["mute"], anchor="middle"))
     barras = []
