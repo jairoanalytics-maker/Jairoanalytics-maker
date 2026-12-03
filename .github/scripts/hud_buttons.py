@@ -68,6 +68,9 @@ GLYPHS = {
     "S": (0.74, [poly(arc(0.37, 0.25, 0.25, -20, -270) + arc(0.37, 0.75, 0.25, -90, 160)[1:])]),
     "T": (0.82, [poly([(0, 0), (0.82, 0)]), poly([(0.41, G * 1.4), (0.41, 1)])]),
     "V": (0.92, [poly([(0, 0), (0.46, 1), (0.92, 0)])]),
+    "F": (0.66, [poly([(0.66, 0), (0, 0), (0, 1)]), poly([(0, 0.5), (0.56, 0.5)])]),
+    "Ç": (0.88, [poly(arc(0.5, 0.5, 0.5, -40, -320)), poly([(0.5, 1.04), (0.5, 1.13), (0.38, 1.24)])]),
+    "Õ": (1.0, [poly(arc(0.5, 0.5, 0.5, 0, 360, 72)), poly([(0.26, -0.16), (0.42, -0.27), (0.58, -0.17), (0.74, -0.28)])]),
     " ": (0.6, []),
     ".": (0.0, [poly([(0, 0.97), (0, 1.0)])]),
     "0": (0.74, [poly([(0.37 + 0.37 * math.cos(math.radians(t)), 0.5 + 0.5 * math.sin(math.radians(t)))
@@ -122,6 +125,11 @@ ICONS = {
              ' 2.6.6v3.2l-2.6.6-1 2.3 1.4 2.3-2.2 2.2-2.3-1.4-2.3 1-.6 2.6h-3.2l-.6-2.6-2.3-1-2.3 1.4'
              '-2.2-2.2 1.4-2.3-1-2.3-2.6-.6v-3.2l2.6-.6 1-2.3-1.4-2.3 2.2-2.2 2.3 1.4 2.3-1z"/>'
              '<circle r="2.8" fill="#0b1522"/></g>'),
+    "medal": ("#f5b942",
+              '<path d="M14 3h7l3 9-4.5 2zM34 3h-7l-3 9 4.5 2z"/>'
+              '<path fill-rule="evenodd" d="M24 14a14 14 0 1 1 0 28 14 14 0 0 1 0-28zm0 4.2a9.8 9.8 0 1 0 0 19.6'
+              ' 9.8 9.8 0 0 0 0-19.6z"/>'
+              '<path d="M24 21.5l2 4.1 4.5.6-3.3 3.1.8 4.4-4-2.2-4 2.2.8-4.4-3.3-3.1 4.5-.6z"/>'),
     "eye": ("#fbbf24",
             '<path fill-rule="evenodd" d="M24 11c9 0 16.4 5.4 20 13-3.6 7.6-11 13-20 13S7.6 31.6 4 24'
             'C7.6 16.4 15 11 24 11zm0 5.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z"/>'
@@ -204,6 +212,9 @@ def card(name, label, kind, delay, out_dir):
     W, H = CARD_W + 2 * M, CARD_H + 2 * M
     cap, track = 12.5, 0.42
     tw = wordwidth(label, cap, track)
+    if tw > CARD_W - 30:  # rótulos longos encolhem para caber
+        cap *= (CARD_W - 30) / tw
+        tw = wordwidth(label, cap, track)
     glyphs, _ = word(label, (W - tw) / 2, M + 77, cap, track)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label.title()}">
   {DEFS}
@@ -251,7 +262,8 @@ def pill(value, out_dir, delay=1.45):
 LINKS = [("linkedin", "LINKEDIN", "linkedin"),
          ("gmail", "GMAIL", "gmail"),
          ("instagram", "INSTAGRAM", "instagram"),
-         ("projetos", "PROJETOS", "code")]
+         ("projetos", "PROJETOS", "code"),
+         ("certificacoes", "CERTIFICAÇÕES", "medal")]
 
 
 def fmt(n):
