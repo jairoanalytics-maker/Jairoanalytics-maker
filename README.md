@@ -39,7 +39,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 ## 🎓 Formação
 
 <div align="center">
-  <img src="./assets/formacao.svg" width="100%" alt="Formação: Bacharelado em Inteligência Artificial; MBA em Data Science e Analytics; Engenharia de Produção; MBA em IA para Negócios; MBA em Ciência de Dados; MBA em Lean Seis Sigma e Excelência Operacional (Black Belt)"/>
+  <img src="./assets/formacao-gantt.gif" width="100%" alt="Linha do tempo da formação: Segurança do Trabalho (técnico, 02/2015–12/2016); Engenharia de Produção (bacharelado, 03/2015–12/2020); MBAs em Lean Seis Sigma, Ciências de Dados e Data Science e Analytics (02/2025–12/2026); Inteligência Artificial (bacharelado, 08/2026–previsão 12/2028)"/>
 </div>
 
 ---
