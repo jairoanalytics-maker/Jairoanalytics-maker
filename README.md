@@ -2,13 +2,13 @@
 
 <img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael" width="100%"/>
 
-<a href="https://www.linkedin.com/in/jairo-natanael-dos-santos"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="42"/></a>
-<a href="mailto:jairoanalytics@gmail.com"><img src="./assets/btn-gmail.svg" alt="E-mail" height="42"/></a>
-<a href="https://www.instagram.com/jaironatanaell"><img src="./assets/btn-instagram.svg" alt="Instagram" height="42"/></a>
-<a href="https://github.com/jairoanalytics-maker?tab=repositories"><img src="./assets/btn-projetos.svg" alt="Projetos" height="42"/></a>
+<a href="https://www.linkedin.com/in/jairo-natanael-dos-santos"><img src="./assets/btn-linkedin.svg" width="24%" alt="LinkedIn"/></a>
+<a href="mailto:jairoanalytics@gmail.com"><img src="./assets/btn-gmail.svg" width="24%" alt="E-mail"/></a>
+<a href="https://www.instagram.com/jaironatanaell"><img src="./assets/btn-instagram.svg" width="24%" alt="Instagram"/></a>
+<a href="https://github.com/jairoanalytics-maker?tab=repositories"><img src="./assets/btn-projetos.svg" width="24%" alt="Projetos"/></a>
 
 <br/>
-<img src="./assets/btn-visitas.svg" alt="Visitas" height="42"/>
+<img src="./assets/btn-visitas.svg" width="30%" alt="Visitas"/>
 <img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
 
 </div>
