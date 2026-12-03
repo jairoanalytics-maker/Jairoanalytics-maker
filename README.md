@@ -16,13 +16,13 @@
 
 ## 👨‍💻 Sobre mim
 
-Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado em **Engenharia de Produção** e uno essa base à **Inteligência Artificial** e à **Ciência de Dados** para resolver problemas reais de negócio, do dado bruto até a decisão.
+Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado em **Engenharia de Produção** e integro essa experiência aos conhecimentos em **Inteligência Artificial** e **Ciência de Dados** para resolver problemas reais de negócio, transformando dados em informações estratégicas e decisões inteligentes.
 
-- 🔭 Desenvolvo projetos de **IA, Machine Learning e Analytics**
-- 📊 Transformo dados em **insights e indicadores** que geram valor
-- ⚙️ Aplico **Lean Seis Sigma** para melhoria contínua e excelência operacional
-- 🌎 Comunicação em **português e inglês**
-- 🤝 Aberto a **projetos, parcerias e oportunidades**
+- 🔭 Desenvolvo projetos em **Inteligência Artificial, Machine Learning e Analytics**.
+- 📊 Transformo dados em **insights e indicadores** que geram valor para os negócios.
+- ⚙️ Aplico conceitos de **Lean Seis Sigma** para promover a melhoria contínua e a excelência operacional.
+- 🌎 Tenho comunicação em **português e inglês**.
+- 🤝 Estou aberto a **projetos, parcerias e oportunidades profissionais**.
 
 <div align="center">
   <img width="100%" src="./assets/migracao-nuvem.gif" alt="Migração de dados para a nuvem: racks on-premises enviando dados por etapas de transformação e validação até a nuvem"/>
