@@ -517,20 +517,25 @@ def main():
             continue
         open(os.path.join(OUT, f"painel-{key}.svg"), "w", encoding="utf-8").write(render(certs, sub, f, hoje))
         n, hh = len(sub), sum(horas(c) for c in sub)
+        alt = f"Painel de performance — {esc(desc)}: {n} certificações, {hh} horas"
+        if key == "todos":
+            blocos.append(f'<a href="{REPO}"><img src="./assets/painel/painel-todos.svg" width="100%" alt="{alt}"/></a>')
+            blocos.append("<br/>\n\n<sub>🔎 FILTRAR POR ÁREA · clique para abrir</sub>")
+            continue
         open(os.path.join(OUT, f"filtro-{key}.svg"), "w", encoding="utf-8").write(
             botao(label, f"{n} certificações · {hh}h", C[col]))
+        # <a name> sem href: o GitHub não transforma a imagem em link, então o clique abre o filtro
         blocos.append(
-            f'<details{" open" if key == "todos" else ""}>\n<summary><img src="./assets/painel/filtro-{key}.svg" height="44" '
-            f'alt="Filtro: {esc(desc)}"/></summary>\n<br/>\n<a href="{REPO}"><img src="./assets/painel/painel-{key}.svg" width="100%" '
-            f'alt="Painel de performance — {esc(desc)}: {n} certificações, {hh} horas"/></a>\n</details>')
+            f'<details>\n<summary><a name="filtro-{key}"><img src="./assets/painel/filtro-{key}.svg" height="44" '
+            f'alt="Filtro: {esc(desc)}"/></a></summary>\n<br/>\n'
+            f'<a href="{REPO}"><img src="./assets/painel/painel-{key}.svg" width="100%" alt="{alt}"/></a>\n</details>')
     block = ("<!-- PAINEL:START -->\n## 📊 Painel de Performance\n\n<div align=\"center\">\n\n"
-             "<sub>Clique em um filtro para abrir o painel daquela área.</sub>\n\n" + "\n\n".join(blocos) +
-             "\n\n</div>\n<!-- PAINEL:END -->")
+             + "\n\n".join(blocos) + "\n\n</div>\n<!-- PAINEL:END -->")
     readme = os.path.join(ROOT, "README.md")
     md = open(readme, encoding="utf-8").read()
     md = re.sub(r"<!-- PAINEL:START -->.*?<!-- PAINEL:END -->", lambda m: block, md, flags=re.S)
     open(readme, "w", encoding="utf-8").write(md)
-    print(len(blocos), "painéis gerados")
+    print(len(FILTROS), "painéis gerados")
 
 
 if __name__ == "__main__":
