@@ -22,6 +22,8 @@
 
 ## 👨‍💻 Sobre mim
 
+<img align="right" width="300" src="./assets/sobre-mim.gif" alt="Silhueta olhando a cidade à noite com dados no céu"/>
+
 Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Inteligência Artificial**, **Ciência de Dados** e **Engenharia de Produção** para resolver problemas reais de negócio, do dado bruto até a decisão.
 
 - 🔭 Desenvolvo projetos de **IA, Machine Learning e Analytics**
@@ -29,6 +31,8 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 - ⚙️ Aplico **Lean Seis Sigma** para melhoria contínua e excelência operacional
 - 🌎 Comunicação em **português e inglês**
 - 🤝 Aberto a **projetos, parcerias e oportunidades**
+
+<br clear="right"/>
 
 ---
 
