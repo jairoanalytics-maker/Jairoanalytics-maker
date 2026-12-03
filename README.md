@@ -16,8 +16,6 @@
 
 ## 👨‍💻 Sobre mim
 
-<img align="right" width="440" src="./assets/migracao-nuvem.gif" alt="Migração de dados para a nuvem: racks on-premises enviando dados por etapas de transformação e validação até a nuvem"/>
-
 Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Inteligência Artificial**, **Ciência de Dados** e **Engenharia de Produção** para resolver problemas reais de negócio, do dado bruto até a decisão.
 
 - 🔭 Desenvolvo projetos de **IA, Machine Learning e Analytics**
@@ -26,7 +24,9 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 - 🌎 Comunicação em **português e inglês**
 - 🤝 Aberto a **projetos, parcerias e oportunidades**
 
-<br clear="right"/>
+<div align="center">
+  <img width="100%" src="./assets/migracao-nuvem.gif" alt="Migração de dados para a nuvem: racks on-premises enviando dados por etapas de transformação e validação até a nuvem"/>
+</div>
 
 ---
 
@@ -42,14 +42,6 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 
 <div align="center">
   <img src="./assets/stack.svg" width="100%" alt="Stack como fluxo de IA: SQL, Cloud e Git → Python, Linguagem C e Data Science → IA → Analytics e Lean Seis Sigma Black Belt → Decisão"/>
-</div>
-
----
-
-## 🔭 Tecnologias que acompanho
-
-<div align="center">
-  <img src="./assets/metrics.plugin.topics.icons.svg" alt="Tópicos que acompanho no GitHub"/>
 </div>
 
 ---
