@@ -2,7 +2,7 @@
 
 <img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael" width="100%"/>
 
-<a href="https://www.linkedin.com/in/jairo-natanael-dos-santos"><img src="./assets/btn-linkedin.svg" width="18%" alt="LinkedIn"/></a>
+<a href="https://www.linkedin.com/in/jairo-natanael-dos-santos-2835b6257/"><img src="./assets/btn-linkedin.svg" width="18%" alt="LinkedIn"/></a>
 <a href="mailto:jairoanalytics@gmail.com"><img src="./assets/btn-gmail.svg" width="18%" alt="E-mail"/></a>
 <a href="https://www.instagram.com/jaironatanaell"><img src="./assets/btn-instagram.svg" width="18%" alt="Instagram"/></a>
 <a href="https://github.com/jairoanalytics-maker?tab=repositories"><img src="./assets/btn-projetos.svg" width="18%" alt="Projetos"/></a>
