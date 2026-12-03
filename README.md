@@ -54,7 +54,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 ## 🛠️ Stack Tecnológico
 
 <div align="center">
-  <img src="./assets/stack.png" width="100%" alt="Stack: IA, Data Science, Analytics, SQL, Git, Linguagem C, Python, Cloud, Lean Seis Sigma Black Belt"/>
+  <img src="./assets/stack.gif" width="100%" alt="Stack: IA, Data Science, Analytics, SQL, Git, Linguagem C, Python, Cloud, Lean Seis Sigma Black Belt"/>
 </div>
 
 ---
