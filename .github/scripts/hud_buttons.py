@@ -3,7 +3,16 @@
 As letras são desenhadas como traços (estilo técnico largo, cantos arredondados),
 então aparecem iguais em qualquer navegador/celular.
 """
-import math, os, sys
+import base64, math, os, sys
+
+BG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bg")
+
+
+def bg_uri(name):
+    f = os.path.join(BG_DIR, f"{name}.jpg")
+    if not os.path.exists(f):
+        return None
+    return "data:image/jpeg;base64," + base64.b64encode(open(f, "rb").read()).decode()
 
 R = 0.30     # raio dos cantos das letras
 GP = 0.28    # folga dos cortes
@@ -107,11 +116,11 @@ ICONS = {
 
 DEFS = '''<defs>
     <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#16283c" stop-opacity="0.92"/>
-      <stop offset="1" stop-color="#0a1320" stop-opacity="0.96"/>
+      <stop offset="0" stop-color="#1b3550" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#07111d" stop-opacity="0.58"/>
     </linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
       <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0">
@@ -128,6 +137,9 @@ DEFS = '''<defs>
     <filter id="halo" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="3.2"/>
     </filter>
+    <filter id="shadow" x="-10%" y="-40%" width="120%" height="180%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#000" flood-opacity="0.75"/>
+    </filter>
     <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="1.2" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -139,11 +151,17 @@ CARD_W, CARD_H = 196, 112
 TXT = "#eef9ff"
 
 
-def frame(x, y, W, H, r, delay, clip_id):
-    return f'''<rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="none" stroke="#5ee7f9" stroke-width="2.4" opacity="0.55" filter="url(#halo)"/>
+def frame(x, y, W, H, r, delay, clip_id, bg=None):
+    img = ""
+    if bg:
+        img = (f'<image href="{bg}" x="{x}" y="{y}" width="{W}" height="{H}" '
+               f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip_id})"/>')
+    return f'''<clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}"/></clipPath>
+  <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="none" stroke="#5ee7f9" stroke-width="2.4" opacity="0.55" filter="url(#halo)"/>
+  <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="#0a1320"/>
+  {img}
   <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="url(#glass)"/>
   <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="url(#shine)"/>
-  <clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}"/></clipPath>
   <g clip-path="url(#{clip_id})">
     <rect x="{x - 70}" y="{y}" width="70" height="{H}" fill="url(#sw)">
       <animate attributeName="x" values="{x - 70};{x + W + 10};{x + W + 10}" keyTimes="0;0.3;1" dur="6s" begin="{delay}s" repeatCount="indefinite"/>
@@ -166,9 +184,9 @@ def card(name, label, kind, delay, out_dir):
     glyphs, _ = word(label, (W - tw) / 2, M + 77, cap, track)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label.title()}">
   {DEFS}
-  {frame(M, M, CARD_W, CARD_H, 14, delay, "c")}
+  {frame(M, M, CARD_W, CARD_H, 14, delay, "c", bg_uri(name))}
   {icon(kind, W / 2, M + 38, 46)}
-  <g fill="none" stroke="{TXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="{TXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
     {"".join(glyphs)}
   </g>
 </svg>
@@ -190,9 +208,9 @@ def pill(value, out_dir, delay=2.4):
     vl, _ = word(value, x0 + ic + g1 + tw + g2, ty, cap, track)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Visitas: {value}">
   {DEFS}
-  {frame(M, M, PW, PH, 12, delay, "c")}
+  {frame(M, M, PW, PH, 12, delay, "c", bg_uri("visitas"))}
   {icon("eye", x0 + ic / 2, M + PH / 2, ic)}
-  <g fill="none" stroke="{TXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="{TXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
     {"".join(gl)}
   </g>
   <g fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
