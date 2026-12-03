@@ -59,6 +59,14 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 
 ---
 
+## 🔭 Tecnologias que acompanho
+
+<div align="center">
+  <img src="./assets/metrics.plugin.topics.icons.svg" alt="Tópicos que acompanho no GitHub"/>
+</div>
+
+---
+
 ## 🚀 Projetos em destaque
 
 <!-- Adicione novas linhas aqui conforme publicar mais projetos. -->
