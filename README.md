@@ -22,7 +22,7 @@
 
 ## 👨‍💻 Sobre mim
 
-<img align="right" width="440" src="./assets/industria-4-0.gif" alt="Indústria 4.0: braços robóticos, HUD e dados animados conectados a um tablet"/>
+<img align="right" width="440" src="./assets/migracao-nuvem.gif" alt="Migração de dados para a nuvem: racks on-premises enviando dados por etapas de transformação e validação até a nuvem"/>
 
 Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Inteligência Artificial**, **Ciência de Dados** e **Engenharia de Produção** para resolver problemas reais de negócio, do dado bruto até a decisão.
 
