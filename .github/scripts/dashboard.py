@@ -178,15 +178,54 @@ def chip(x, y, text, col, anchor="end"):
             + T(x0 + w / 2, y + 16.2, text, 11.5, col, 800, "middle", .6))
 
 
-def spark(x, y, w, h, vals, col):
+SPL = 'calcMode="spline" keySplines="0 0 1 1;0.22 0.8 0.3 1"'
+
+
+def _kt(t, dur):
+    tot = t + dur
+    return tot, f"0;{t / tot:.3f};1"
+
+
+def fade(t, dy=14, dur=.8):
+    """abre <g> que surge subindo; feche com </g>."""
+    tot, kt = _kt(t, dur)
+    return (f'<g><animate attributeName="opacity" values="0;0;1" keyTimes="{kt}" dur="{tot:.2f}s" fill="freeze" {SPL}/>'
+            f'<animateTransform attributeName="transform" type="translate" values="0 {dy};0 {dy};0 0" keyTimes="{kt}" '
+            f'dur="{tot:.2f}s" fill="freeze" {SPL}/>')
+
+
+def draw(t, dur=1.4):
+    """sufixo para <path ...: desenha o traço. Use no lugar de '/>'."""
+    tot, kt = _kt(t, dur)
+    return (f' pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values="1;1;0" '
+            f'keyTimes="{kt}" dur="{tot:.2f}s" fill="freeze" {SPL}/></path>')
+
+
+def grow(attr, final, t, dur=.9):
+    tot, kt = _kt(t, dur)
+    return f'<animate attributeName="{attr}" values="0;0;{final}" keyTimes="{kt}" dur="{tot:.2f}s" fill="freeze" {SPL}/>'
+
+
+def bar(x, y, w, h, rx, fill, t, extra=""):
+    return (f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h}" rx="{rx}" fill="{fill}"{extra}>'
+            + grow("width", f"{w:.0f}", t) + '</rect>')
+
+
+def popin(t, dur=.5):
+    tot, kt = _kt(t, dur)
+    return f'<animate attributeName="opacity" values="0;0;1" keyTimes="{kt}" dur="{tot:.2f}s" fill="freeze"/>'
+
+
+def spark(x, y, w, h, vals, col, t=0.0):
     if len(vals) < 2:
         vals = [0] + list(vals)
     m = max(vals) or 1
     pts = [(x + w * i / (len(vals) - 1), y + h - h * v / m) for i, v in enumerate(vals)]
     d = monotone(pts)
     return (f'<path d="{d} L{x + w},{y + h} L{x},{y + h} Z" fill="{col}" fill-opacity=".14"/>'
-            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.4" stroke-linecap="round"/>'
-            f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="4" fill="{col}" stroke="#0b1626" stroke-width="2"/>')
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.4" stroke-linecap="round"' + draw(t, 1.2) +
+            f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="4" fill="{col}" stroke="#0b1626" stroke-width="2">'
+            + popin(t + 1.1) + '</circle>')
 
 
 def defs():
@@ -200,6 +239,7 @@ def defs():
 <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".34"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
 <linearGradient id="pc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b9eff"/></linearGradient>
 <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b9eff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a5f3fc" stop-opacity="0"/><stop offset=".5" stop-color="#e0fbff" stop-opacity=".07"/><stop offset="1" stop-color="#a5f3fc" stop-opacity="0"/></linearGradient>
 <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity=".5"/></filter>
 {g}</defs>'''
@@ -270,6 +310,7 @@ def render(certs_all, certs, filtro, hoje):
     ky, kh, kw, kg = 94, 118, 276, 13
     for i, (lab, v, u, ch, foot, col, ser) in enumerate(kp):
         x = 26 + i * (kw + kg)
+        o.append(fade(.15 + i * .15))
         o.append(f'<rect x="{x}" y="{ky}" width="{kw}" height="{kh}" rx="12" fill="url(#card)"/>'
                  f'<rect x="{x}" y="{ky}" width="{kw}" height="{kh}" rx="12" fill="url(#g{col[1:]})"/>'
                  f'<rect x="{x}" y="{ky + 10}" width="3.5" height="{kh - 20}" rx="1.75" fill="{col}" filter="url(#glow)"/>'
@@ -277,10 +318,11 @@ def render(certs_all, certs, filtro, hoje):
         o.append(T(x + 22, ky + 30, lab, 11, C["sub"], 800, ls=1.8) + T(x + kw - 18, ky + 31, ch, 11.5, col, 800, "end", .6))
         o.append(f'<text x="{x + 22}" y="{ky + 76}" fill="{C["txt"]}" font-size="40" font-weight="800" letter-spacing="-1">{v}'
                  f'<tspan fill="{col}" font-size="19" dx="3">{u}</tspan></text>')
-        o.append(T(x + 22, ky + 101, esc(foot), 11.5, C["mute"]) + spark(x + kw - 108, ky + 46, 88, 30, ser, col))
+        o.append(T(x + 22, ky + 101, esc(foot), 11.5, C["mute"]) + spark(x + kw - 108, ky + 46, 88, 30, ser, col, .5 + i * .15) + "</g>")
 
     # (a) rosca
     x, y, w, h = 26, 232, 384, 410
+    o.append(("</g>" if 'a' != "a" else "") + fade(0.7))
     o.append(panel(x, y, w, h, "a", "HORAS POR ÁREA"))
     areas = [(n, s["areas"].get(n, 0), C[col]) for n, col, _ in AREAS if s["areas"].get(n, 0) > 0]
     areas.sort(key=lambda t: -t[1])
@@ -288,6 +330,7 @@ def render(certs_all, certs, filtro, hoje):
     cx, cy, R = x + 108, y + 196, 72
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#08111e" stroke-width="22"/>')
     a = -90
+    tseg = 1.2
     for n, v, col in areas:
         span = 360 * v / tot
         if span >= 359.9:
@@ -297,7 +340,8 @@ def render(certs_all, certs, filtro, hoje):
             p0 = (cx + R * math.cos(math.radians(a0)), cy + R * math.sin(math.radians(a0)))
             p1 = (cx + R * math.cos(math.radians(a1)), cy + R * math.sin(math.radians(a1)))
             o.append(f'<path d="M{p0[0]:.1f},{p0[1]:.1f} A{R},{R} 0 {1 if a1 - a0 > 180 else 0} 1 {p1[0]:.1f},{p1[1]:.1f}" '
-                     f'fill="none" stroke="{col}" stroke-width="18" stroke-linecap="{"round" if span > 20 else "butt"}"/>')
+                     f'fill="none" stroke="{col}" stroke-width="18" stroke-linecap="{"round" if span > 20 else "butt"}"' + draw(tseg, max(.35, .9 * span / 360)))
+            tseg += max(.35, .9 * span / 360) * .85
         a += span
     o.append(T(cx, cy + 4, f"{s['h']}h", 30, w=800, anchor="middle") + T(cx, cy + 24, "TOTAL", 10, C["sub"], 800, "middle", 1.6))
     lx, maxv = x + 212, max(v for _, v, _ in areas) if areas else 1
@@ -309,7 +353,7 @@ def render(certs_all, certs, filtro, hoje):
                  + T(lx + 16, yy, esc(curto.get(n, n.split(" & ")[0])), 12, w=700)
                  + T(x + w - 26, yy, f"{100 * v / tot:.0f}%", 12, col, 800, "end")
                  + f'<rect x="{lx + 16}" y="{yy + 9}" width="{bw}" height="5" rx="2.5" fill="#08111e"/>'
-                 f'<rect x="{lx + 16}" y="{yy + 9}" width="{max(3, bw * v / maxv):.0f}" height="5" rx="2.5" fill="{col}"/>')
+                 + bar(lx + 16, yy + 9, max(3, bw * v / maxv), 5, 2.5, col, 1.4 + i * .12))
     if len(areas) >= 3:
         top2 = 100 * (areas[0][1] + areas[1][1]) / tot
         msg = f'<tspan fill="#22d3ee" font-weight="800">{esc(curto.get(areas[0][0], areas[0][0].split(" & ")[0]))} + {esc(curto.get(areas[1][0], areas[1][0].split(" & ")[0]))} = {top2:.0f}%</tspan> das horas'
@@ -320,6 +364,7 @@ def render(certs_all, certs, filtro, hoje):
 
     # (b) evolução vs ritmo
     x, y, w, h = 424, 232, 750, 410
+    o.append(("</g>" if 'b' != "a" else "") + fade(0.85))
     o.append(panel(x, y, w, h, "b", "EVOLUÇÃO ACUMULADA VS RITMO-ALVO" if key == "todos" else "EVOLUÇÃO ACUMULADA DE HORAS"))
     meta = key == "todos"
     if meta: o.append(f'<line x1="{x + w - 330}" y1="{y + 34}" x2="{x + w - 306}" y2="{y + 34}" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>'
@@ -348,15 +393,21 @@ def render(certs_all, certs, filtro, hoje):
     if meta: o.append('<polyline points="' + " ".join(f"{a_:.1f},{b_:.1f}" for a_, b_ in alvo) + f'" fill="none" stroke="{C["sub"]}" stroke-width="1.8" stroke-dasharray="5 5" opacity=".8"/>')
     pts = [(gx0 + step * i, Y(v)) for i, v in enumerate(cu)]
     d = monotone(pts)
-    o.append(f'<path d="{d} L{pts[-1][0]:.1f},{gy0} L{pts[0][0]:.1f},{gy0} Z" fill="url(#area)"/>'
-             f'<path d="{d}" fill="none" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" filter="url(#glow)"/>')
+    o.append(f'<path d="{d} L{pts[-1][0]:.1f},{gy0} L{pts[0][0]:.1f},{gy0} Z" fill="url(#area)">' + popin(1.9, 1.0) + '</path>'
+             f'<path d="{d}" fill="none" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round" filter="url(#glow)"' + draw(1.2, 1.8))
     for i, (px, py) in enumerate(pts):
         last = i == n - 1
-        o.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{6 if last else 4}" fill="{"#22d3ee" if last else "#0a1424"}" stroke="#22d3ee" stroke-width="2.2"/>')
+        o.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{6 if last else 4}" fill="{"#22d3ee" if last else "#0a1424"}" stroke="#22d3ee" stroke-width="2.2">'
+                 + popin(1.2 + 1.8 * i / max(1, n - 1)) + '</circle>')
+        if last:  # pulso contínuo no ponto atual
+            o.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="6" fill="none" stroke="#22d3ee" stroke-width="2">'
+                     '<animate attributeName="r" values="6;18" dur="2s" begin="3s" repeatCount="indefinite"/>'
+                     '<animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.05;1" dur="2s" begin="3s" repeatCount="indefinite"/></circle>')
     ex, ey = pts[-1]
+    o.append('<g opacity="1">' + popin(3.0, .6))
     o.append(f'<line x1="{ex:.0f}" y1="{ey:.0f}" x2="{ex - 40:.0f}" y2="{ey + 24:.0f}" stroke="#22d3ee" stroke-dasharray="2 3"/>'
              f'<g filter="url(#shadow)"><rect x="{ex - 158:.0f}" y="{ey + 22:.0f}" width="118" height="30" rx="8" fill="#0c1d31" stroke="#22d3ee"/></g>'
-             + T(ex - 99, ey + 42, f"{hoje.year}: {s['h']}h ▲", 12.5, "#22d3ee", 800, "middle"))
+             + T(ex - 99, ey + 42, f"{hoje.year}: {s['h']}h ▲", 12.5, "#22d3ee", 800, "middle") + "</g>")
     pk = max(range(n), key=lambda i: s["h_mes"][i])
     if s["h_mes"][pk] and pk != n - 1:
         sx, sy = pts[pk]
@@ -366,9 +417,10 @@ def render(certs_all, certs, filtro, hoje):
         if len(nm) > 16:
             nm = " ".join(nm.split()[-2:])
         sub = nm + (f" + {len(nomes) - 1} cursos" if len(nomes) > 1 else "")
+        o.append('<g>' + popin(2.6, .6))
         o.append(f'<g filter="url(#shadow)"><rect x="{sx - 186:.0f}" y="{sy - 18:.0f}" width="168" height="40" rx="10" fill="#0c1d31" stroke="#5ee7f9" stroke-opacity=".4"/></g>'
                  + T(sx - 102, sy - 1, f"{MESES[s['meses'][pk][1] - 1].capitalize()} · +{s['h_mes'][pk]}h", 12, w=800, anchor="middle")
-                 + T(sx - 102, sy + 14, esc(sub), 10.5, C["sub"], anchor="middle"))
+                 + T(sx - 102, sy + 14, esc(sub), 10.5, C["sub"], anchor="middle") + "</g>")
     fy = y + h - 22
     diff = s["h"] - alvo_v[-1]
     o.append(f'<rect x="{x + 20}" y="{fy - 20}" width="{w - 40}" height="30" rx="8" fill="#08111e"/>')
@@ -381,6 +433,7 @@ def render(certs_all, certs, filtro, hoje):
 
     # (c) mix por instituição
     x, y, w, h = 26, 660, 560, 410
+    o.append(("</g>" if 'c' != "a" else "") + fade(1.0))
     o.append(panel(x, y, w, h, "c", "MIX POR INSTITUIÇÃO"))
     cnt = {}
     for c in certs:
@@ -392,7 +445,7 @@ def render(certs_all, certs, filtro, hoje):
     small = []
     for k_, (v, col) in inst:
         sw = bw * v / max(1, s["n"]) - 4
-        o.append(f'<rect x="{cx_:.0f}" y="{by}" width="{max(sw, 6):.0f}" height="44" rx="10" fill="{C.get(col, C["mute"])}" fill-opacity=".85"/>'
+        o.append(bar(cx_, by, max(sw, 6), 44, 10, C.get(col, C["mute"]), 1.3, ' fill-opacity=".85"')
                  + (T(cx_ + sw / 2, by + 27, str(v), 14, "#071220", 800, "middle") if sw > 18 else ""))
         if sw > 60:
             o.append(T(cx_ + 2, by - 10, k_, 10.5, C["sub"], 800, ls=1.2))
@@ -418,12 +471,15 @@ def render(certs_all, certs, filtro, hoje):
 
     # (d) credibilidade & roadmap
     x, y, w, h = 600, 660, 574, 410
+    o.append(("</g>" if 'd' != "a" else "") + fade(1.15))
     o.append(panel(x, y, w, h, "d", "CREDIBILIDADE & ROADMAP"))
     gcx, gcy, gr = x + 140, y + 200, 92
     L = math.pi * gr
     o.append(f'<path d="M{gcx - gr},{gcy} A{gr},{gr} 0 0 1 {gcx + gr},{gcy}" fill="none" stroke="#08111e" stroke-width="18" stroke-linecap="round"/>'
              f'<path d="M{gcx - gr},{gcy} A{gr},{gr} 0 0 1 {gcx + gr},{gcy}" fill="none" stroke="url(#arc)" stroke-width="18" stroke-linecap="round" '
-             f'stroke-dasharray="{max(.1, L * pct_v / 100):.1f} {L:.1f}" filter="url(#glow)"/>')
+             f'stroke-dasharray="{max(.1, L * pct_v / 100):.1f} {L:.1f}" filter="url(#glow)">'
+             f'<animate attributeName="stroke-dasharray" values="0 {L:.1f};0 {L:.1f};{max(.1, L * pct_v / 100):.1f} {L:.1f}" '
+             f'keyTimes="0;{1.5 / 3.0:.3f};1" dur="3.0s" fill="freeze" {SPL}/></path>')
     o.append(T(gcx, gcy - 14, str(pct_v), 46, w=800, anchor="middle") + T(gcx, gcy + 12, "ÍNDICE DE VERIFICAÇÃO", 10, C["sub"], 800, "middle", 1.4)
              + T(gcx, gcy + 32, f"{s['verif']} de {s['n']} com validação oficial", 11.5, C["mute"], anchor="middle"))
     barras = []
@@ -435,7 +491,7 @@ def render(certs_all, certs, filtro, hoje):
         yy = y + 268 + i * 44
         o.append(T(x + 34, yy, lab, 12, w=700) + T(x + 246, yy, f"{val * 100:.0f}%", 12, col, 800, "end")
                  + f'<rect x="{x + 34}" y="{yy + 10}" width="212" height="6" rx="3" fill="#08111e"/>'
-                 f'<rect x="{x + 34}" y="{yy + 10}" width="{max(2, 212 * val):.0f}" height="6" rx="3" fill="{col}"/>')
+                 + bar(x + 34, yy + 10, max(2, 212 * val), 6, 3, col, 1.8 + i * .15))
     o.append(f'<line x1="{x + 276}" y1="{y + 76}" x2="{x + 276}" y2="{y + h - 26}" stroke="{C["line"]}"/>'
              + T(x + 298, y + 86, "ROADMAP", 10.5, C["sub"], 800, ls=1.6))
     titulos = " ".join(c.get("titulo", "").lower() for c in certs_all)
@@ -452,6 +508,7 @@ def render(certs_all, certs, filtro, hoje):
 
     # (e) tabela
     x, y, w, h = 26, 1088, 1148, 336
+    o.append(("</g>" if 'e' != "a" else "") + fade(1.3))
     o.append(panel(x, y, w, h, "e", "TOP CERTIFICAÇÕES & ATRIBUIÇÃO", f"VER TODAS AS {len(certs_all)} →"))
     cols = [x + 40, x + 330, x + 480, x + 610, x + 700, x + 880, x + w - 30]
     o.append(f'<rect x="{x + 20}" y="{y + 70}" width="{w - 40}" height="30" rx="8" fill="#08111e"/>')
@@ -471,7 +528,7 @@ def render(certs_all, certs, filtro, hoje):
                  + T(cols[3], ry, esc(carga_txt(c)), 12.5, w=800))
         if horas(c):
             o.append(f'<rect x="{cols[4]}" y="{ry - 9}" width="90" height="7" rx="3.5" fill="#08111e"/>'
-                     f'<rect x="{cols[4]}" y="{ry - 9}" width="{max(3, 90 * horas(c) / hmax):.0f}" height="7" rx="3.5" fill="{acol}"/>'
+                     + bar(cols[4], ry - 9, max(3, 90 * horas(c) / hmax), 7, 3.5, acol, 1.8 + i * .12)
                      + T(cols[4] + 98, ry, f"{100 * horas(c) / max(1, s['h']):.0f}%", 11.5, C["sub"], 700))
         else:
             o.append(T(cols[4], ry, "—", 12.5, C["mute"]))
@@ -480,10 +537,14 @@ def render(certs_all, certs, filtro, hoje):
         if i < len(top5) - 1:
             o.append(f'<line x1="{x + 20}" y1="{ry + 16}" x2="{x + w - 20}" y2="{ry + 16}" stroke="{C["line"]}" stroke-opacity=".6"/>')
 
+    o.append("</g>")
     o.append(f'<line x1="0" y1="{H - 36}" x2="{W}" y2="{H - 36}" stroke="{C["line"]}"/>'
-             f'<circle cx="32" cy="{H - 18}" r="4" fill="{C["green"]}" filter="url(#glow)"/>'
+             f'<circle cx="32" cy="{H - 18}" r="4" fill="{C["green"]}" filter="url(#glow)"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'
              + T(44, H - 14, f'ENGINE ATIVO   <tspan fill="#22d3ee">FONTE: REPO CERTIFICACOES</tspan>   ÚLTIMA SYNC: {hoje:%d/%m/%Y}', 10.5, C["mute"], 700, ls=1, fam=MONO)
              + T(W - 28, H - 14, "JAIRO ANALYTICS OS v1.0", 10.5, C["mute"], 700, "end", 1, MONO))
+    o.append(f'<clipPath id="all"><rect width="{W}" height="{H}" rx="20"/></clipPath>'
+             f'<g clip-path="url(#all)" style="mix-blend-mode:screen"><rect x="-300" y="0" width="220" height="{H}" fill="url(#sweep)" transform="skewX(-12)">'
+             f'<animate attributeName="x" values="-300;{W + 300};{W + 300}" keyTimes="0;.35;1" dur="9s" begin="3.5s" repeatCount="indefinite"/></rect></g>')
     o.append("</svg>")
     return "\n".join(o)
 
