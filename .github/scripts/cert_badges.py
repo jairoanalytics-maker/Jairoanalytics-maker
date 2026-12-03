@@ -161,10 +161,10 @@ def main():
         open(os.path.join(OUT, f"{s}.svg"), "w", encoding="utf-8").write(badge_svg(c, i))
         link = c.get("link_validacao") or f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
         alt = html.escape(f'{c.get("titulo", "")} — {c.get("instituicao", "")}')
-        tags.append(f'<a href="{link}"><img src="./assets/selos/{s}.svg" width="10.5%" alt="{alt}" title="{alt}"/></a>')
+        tags.append(f'<a href="{link}"><img src="./assets/selos/{s}.svg" width="9%" alt="{alt}" title="{alt}"/></a>')
     n = len(certs)
     open(os.path.join(OUT, "ver-todas.svg"), "w").write(mais_svg(n, 0.1 + (n % PER_ROW) * 0.12 + (n // PER_ROW) * 0.25))
-    tags.append(f'<a href="{REPO}"><img src="./assets/selos/ver-todas.svg" width="10.5%" alt="Ver todas as certificações"/></a>')
+    tags.append(f'<a href="{REPO}"><img src="./assets/selos/ver-todas.svg" width="9%" alt="Ver todas as certificações"/></a>')
     rows = ["\n".join(tags[k:k + PER_ROW]) for k in range(0, len(tags), PER_ROW)]
     block = ("<!-- CERTS:START -->\n## 🎖️ Certificações\n\n<div align=\"center\">\n\n"
              + "\n<br/>\n".join(rows) +
