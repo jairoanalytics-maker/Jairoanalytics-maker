@@ -69,19 +69,6 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 
 ---
 
-## 📈 Estatísticas no GitHub
-
-<div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=jairoanalytics-maker&show_icons=true&hide_border=true&bg_color=0d1117&title_color=4fc3ff&icon_color=1e88ff&text_color=c9d1d9&locale=pt-br" alt="Estatísticas"/>
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jairoanalytics-maker&layout=compact&hide_border=true&bg_color=0d1117&title_color=4fc3ff&text_color=c9d1d9&locale=pt-br" alt="Linguagens"/>
-</div>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=jairoanalytics-maker&bg_color=0d1117&color=4fc3ff&line=1e88ff&point=ffffff&area=true&hide_border=true" width="100%" alt="Atividade"/>
-</div>
-
----
-
 <div align="center">
 
 ### 💡 *“Aprender, construir e inovar — transformando dados em decisões.”*
