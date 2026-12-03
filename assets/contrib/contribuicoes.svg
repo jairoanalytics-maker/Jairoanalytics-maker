@@ -19,7 +19,7 @@
 <text x="52" y="69" fill="#7fa8c4" font-size="11.5" letter-spacing=".6">Contribuições dos últimos 12 meses · atualizado diariamente</text>
 <text x="924" y="58" text-anchor="end" fill="#5ee7f9" font-size="34" font-weight="300" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" filter="url(#glow)">22</text>
 <text x="924" y="76" text-anchor="end" fill="#7fa8c4" font-size="10" letter-spacing="1.6">CONTRIBUIÇÕES</text>
-<text x="74.0" y="102" fill="#7fa8c4" font-size="10" letter-spacing="1">DEZ</text>
+<text x="90.0" y="102" fill="#7fa8c4" font-size="10" letter-spacing="1">DEZ</text>
 <text x="154.0" y="102" fill="#7fa8c4" font-size="10" letter-spacing="1">JAN</text>
 <text x="218.0" y="102" fill="#7fa8c4" font-size="10" letter-spacing="1">FEV</text>
 <text x="282.0" y="102" fill="#7fa8c4" font-size="10" letter-spacing="1">MAR</text>
@@ -35,6 +35,14 @@
 <text x="62" y="170.5" text-anchor="end" fill="#5d7f98" font-size="9.5" letter-spacing="1">QUA</text>
 <text x="62" y="202.5" text-anchor="end" fill="#5d7f98" font-size="9.5" letter-spacing="1">SEX</text>
 <g opacity="1"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.0286;0.0643;1" dur="14.0s" repeatCount="indefinite"/>
+<rect x="74.0" y="112.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 30/11/2025</title>
+</rect>
+<rect x="74.0" y="128.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 01/12/2025</title>
+</rect>
+<rect x="74.0" y="144.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 02/12/2025</title>
+</rect>
+<rect x="74.0" y="160.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 03/12/2025</title>
+</rect>
 <rect x="74.0" y="176.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 04/12/2025</title>
 </rect>
 <rect x="74.0" y="192.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 05/12/2025</title>
@@ -703,7 +711,8 @@
 </rect>
 <rect x="746.0" y="128.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 21/09/2026</title>
 </rect>
-<rect x="746.0" y="144.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 22/09/2026</title>
+<rect x="746.0" y="144.0" width="12.5" height="12.5" rx="3.2" fill="#0b3d66"><title>1 contribuição em 22/09/2026</title>
+<animate attributeName="fill" values="#0b3d66;#0b3d66;#e6fbff;#0b3d66;#0b3d66" keyTimes="0;0.2029;0.2171;0.2529;1" dur="14.0s" repeatCount="indefinite"/>
 </rect>
 <rect x="746.0" y="160.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 23/09/2026</title>
 </rect>
@@ -851,11 +860,9 @@
 </rect>
 <rect x="890.0" y="160.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 25/11/2026</title>
 </rect>
-<rect x="890.0" y="176.0" width="12.5" height="12.5" rx="3.2" fill="#5ee7f9" filter="url(#glow)"><title>9 contribuições em 26/11/2026</title>
-<animate attributeName="fill" values="#5ee7f9;#5ee7f9;#e6fbff;#5ee7f9;#5ee7f9" keyTimes="0;0.2318;0.2461;0.2818;1" dur="14.0s" repeatCount="indefinite"/>
+<rect x="890.0" y="176.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 26/11/2026</title>
 </rect>
-<rect x="890.0" y="192.0" width="12.5" height="12.5" rx="3.2" fill="#1e9bf0" filter="url(#glow)"><title>6 contribuições em 27/11/2026</title>
-<animate attributeName="fill" values="#1e9bf0;#1e9bf0;#e6fbff;#1e9bf0;#1e9bf0" keyTimes="0;0.2318;0.2461;0.2818;1" dur="14.0s" repeatCount="indefinite"/>
+<rect x="890.0" y="192.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 27/11/2026</title>
 </rect>
 <rect x="890.0" y="208.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 28/11/2026</title>
 </rect>
@@ -865,25 +872,25 @@
 </rect>
 <rect x="906.0" y="128.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 30/11/2026</title>
 </rect>
-<rect x="906.0" y="144.0" width="12.5" height="12.5" rx="3.2" fill="#0f66b0"><title>4 contribuições em 01/12/2026</title>
-<animate attributeName="fill" values="#0f66b0;#0f66b0;#e6fbff;#0f66b0;#0f66b0" keyTimes="0;0.2350;0.2493;0.2850;1" dur="14.0s" repeatCount="indefinite"/>
+<rect x="906.0" y="144.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 01/12/2026</title>
 </rect>
-<rect x="906.0" y="160.0" width="12.5" height="12.5" rx="3.2" fill="#0f66b0"><title>3 contribuições em 02/12/2026</title>
-<animate attributeName="fill" values="#0f66b0;#0f66b0;#e6fbff;#0f66b0;#0f66b0" keyTimes="0;0.2350;0.2493;0.2850;1" dur="14.0s" repeatCount="indefinite"/>
+<rect x="906.0" y="160.0" width="12.5" height="12.5" rx="3.2" fill="#0b3d66"><title>1 contribuição em 02/12/2026</title>
+<animate attributeName="fill" values="#0b3d66;#0b3d66;#e6fbff;#0b3d66;#0b3d66" keyTimes="0;0.2350;0.2493;0.2850;1" dur="14.0s" repeatCount="indefinite"/>
 </rect>
-<rect x="906.0" y="176.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 03/12/2026</title>
+<rect x="906.0" y="176.0" width="12.5" height="12.5" rx="3.2" fill="#5ee7f9" filter="url(#glow)"><title>20 contribuições em 03/12/2026</title>
+<animate attributeName="fill" values="#5ee7f9;#5ee7f9;#e6fbff;#5ee7f9;#5ee7f9" keyTimes="0;0.2350;0.2493;0.2850;1" dur="14.0s" repeatCount="indefinite"/>
 </rect>
 </g>
 <rect x="-46" y="106" width="120" height="120" fill="url(#sweep)"><animate attributeName="x" values="-46;-46;922;922" keyTimes="0;0.3571;0.6429;1" dur="14.0s" repeatCount="indefinite"/></rect>
 <line x1="32" y1="240" x2="928" y2="240" stroke="#5ee7f9" stroke-opacity=".10"/>
 <text x="40" y="262" fill="#5d7f98" font-size="9.5" letter-spacing="1.4">DIAS ATIVOS</text>
-<text x="40" y="286" fill="#e6f6ff" font-size="19" font-weight="300" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">4</text>
+<text x="40" y="286" fill="#e6f6ff" font-size="19" font-weight="300" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">3</text>
 <text x="200" y="262" fill="#5d7f98" font-size="9.5" letter-spacing="1.4">MAIOR SEQUÊNCIA</text>
 <text x="200" y="286" fill="#e6f6ff" font-size="19" font-weight="300" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">2 dias</text>
 <text x="360" y="262" fill="#5d7f98" font-size="9.5" letter-spacing="1.4">SEQUÊNCIA ATUAL</text>
 <text x="360" y="286" fill="#e6f6ff" font-size="19" font-weight="300" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">2 dias</text>
 <text x="520" y="262" fill="#5d7f98" font-size="9.5" letter-spacing="1.4">MELHOR DIA</text>
-<text x="520" y="286" fill="#e6f6ff" font-size="19" font-weight="300" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">9 · 26/11</text>
+<text x="520" y="286" fill="#e6f6ff" font-size="19" font-weight="300" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">20 · 03/12</text>
 <text x="765" y="283" text-anchor="end" fill="#5d7f98" font-size="10">Menos</text>
 <rect x="773" y="273" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b"/>
 <rect x="790" y="273" width="12.5" height="12.5" rx="3.2" fill="#0b3d66"/>
