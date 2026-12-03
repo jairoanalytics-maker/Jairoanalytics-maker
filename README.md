@@ -73,6 +73,11 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 
 ## 🚀 Projetos em destaque
 
+<div align="center">
+  <img src="./assets/industria-4-0.gif" width="100%" alt="Indústria 4.0: braços robóticos, HUD e dados animados conectados a um tablet"/>
+</div>
+
+
 <!-- Adicione novas linhas aqui conforme publicar mais projetos. -->
 
 | Projeto | Descrição | Tecnologias |
