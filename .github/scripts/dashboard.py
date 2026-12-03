@@ -232,10 +232,15 @@ def defs():
     g = "".join(f'<linearGradient id="g{c[1:]}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{c}" stop-opacity=".18"/>'
                 f'<stop offset=".6" stop-color="{c}" stop-opacity="0"/></linearGradient>' for c in C.values())
     return f'''<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1626"/><stop offset="1" stop-color="#050b14"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080e"/><stop offset="1" stop-color="#020408"/></linearGradient>
+<radialGradient id="blobc"><stop offset="0" stop-color="#22d3ee" stop-opacity=".30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<radialGradient id="blobb"><stop offset="0" stop-color="#3b9eff" stop-opacity=".26"/><stop offset="1" stop-color="#3b9eff" stop-opacity="0"/></radialGradient>
+<radialGradient id="blobv"><stop offset="0" stop-color="#a78bfa" stop-opacity=".20"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+<radialGradient id="bloba"><stop offset="0" stop-color="#fbbf24" stop-opacity=".12"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#5ee7f9" fill-opacity=".16"/></pattern>
 <radialGradient id="aura" cx=".1" cy="0" r=".8"><stop offset="0" stop-color="#22d3ee" stop-opacity=".09"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
-<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10213a"/><stop offset="1" stop-color="#0a1424"/></linearGradient>
-<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".045"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16304f" stop-opacity=".50"/><stop offset="1" stop-color="#0a1626" stop-opacity=".38"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".34"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
 <linearGradient id="pc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b9eff"/></linearGradient>
 <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b9eff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
@@ -280,7 +285,14 @@ def render(certs_all, certs, filtro, hoje):
     W, H = 1200, 1480
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{SANS}" '
          f'role="img" aria-label="Painel de performance — {esc(desc)}">', defs(),
-         f'<rect width="{W}" height="{H}" rx="20" fill="url(#bg)"/><rect width="{W}" height="{H}" rx="20" fill="url(#aura)"/>'
+         f'<rect width="{W}" height="{H}" rx="20" fill="url(#bg)"/>'
+         f'<clipPath id="bgc"><rect width="{W}" height="{H}" rx="20"/></clipPath><g clip-path="url(#bgc)">'
+         f'<rect width="{W}" height="{H}" fill="url(#dots)"/>'
+         f'<ellipse cx="260" cy="420" rx="420" ry="300" fill="url(#blobc)"/>'
+         f'<ellipse cx="960" cy="380" rx="460" ry="280" fill="url(#blobb)"/>'
+         f'<ellipse cx="300" cy="900" rx="380" ry="260" fill="url(#blobv)"/>'
+         f'<ellipse cx="920" cy="1000" rx="420" ry="280" fill="url(#bloba)"/>'
+         f'<ellipse cx="600" cy="1280" rx="520" ry="220" fill="url(#blobc)"/></g>'
          f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="20" fill="none" stroke="#5ee7f9" stroke-opacity=".16"/>']
 
     # cabeçalho
@@ -423,7 +435,7 @@ def render(certs_all, certs, filtro, hoje):
                  + T(sx - 102, sy + 14, esc(sub), 10.5, C["sub"], anchor="middle") + "</g>")
     fy = y + h - 22
     diff = s["h"] - alvo_v[-1]
-    o.append(f'<rect x="{x + 20}" y="{fy - 20}" width="{w - 40}" height="30" rx="8" fill="#08111e"/>')
+    o.append(f'<rect x="{x + 20}" y="{fy - 20}" width="{w - 40}" height="30" rx="8" fill="#03060c" fill-opacity=".55"/>')
     met = [("PICO MENSAL", f"{s['h_mes'][pk]}h ({MESES[s['meses'][pk][1] - 1]})", C["txt"]), ("MÉDIA", f"{fmt_num(media)}h/mês", C["txt"]),
            (("VS RITMO-ALVO", f"{'+' if diff >= 0 else ''}{diff}h {'ACIMA' if diff >= 0 else 'ABAIXO'}", C["green"] if diff >= 0 else C["red"])
             if meta else ("MESES ATIVOS", f"{s['ativos']} de {n}", C["green"])),
@@ -465,7 +477,7 @@ def render(certs_all, certs, filtro, hoje):
     for i, (k_, v_, s_, col) in enumerate(mini):
         mx = x + 26 + (i % 2) * (mw + 14)
         my = y + 196 + (i // 2) * (mh + 14)
-        o.append(f'<rect x="{mx:.0f}" y="{my}" width="{mw:.0f}" height="{mh}" rx="12" fill="#08111e" stroke="{C["line"]}"/>'
+        o.append(f'<rect x="{mx:.0f}" y="{my}" width="{mw:.0f}" height="{mh}" rx="12" fill="#03060c" fill-opacity=".45" stroke="#5ee7f9" stroke-opacity=".12"/>'
                  + T(mx + 18, my + 26, k_, 10.5, C["sub"], 800, ls=1.6) + T(mx + 18, my + 66, esc(v_), 30, w=800)
                  + T(mx + mw - 18, my + 66, esc(s_.upper()), 10.5, col, 800, "end", .8))
 
@@ -511,7 +523,7 @@ def render(certs_all, certs, filtro, hoje):
     o.append(("</g>" if 'e' != "a" else "") + fade(1.3))
     o.append(panel(x, y, w, h, "e", "TOP CERTIFICAÇÕES & ATRIBUIÇÃO", f"VER TODAS AS {len(certs_all)} →"))
     cols = [x + 40, x + 330, x + 480, x + 610, x + 700, x + 880, x + w - 30]
-    o.append(f'<rect x="{x + 20}" y="{y + 70}" width="{w - 40}" height="30" rx="8" fill="#08111e"/>')
+    o.append(f'<rect x="{x + 20}" y="{y + 70}" width="{w - 40}" height="30" rx="8" fill="#03060c" fill-opacity=".55"/>')
     for cxp, t_ in zip(cols, ["CERTIFICAÇÃO", "INSTITUIÇÃO", "ÁREA", "CARGA", "% DAS HORAS", "CONCLUSÃO", "STATUS"]):
         o.append(T(cxp, y + 89, t_, 10.5, C["mute"], 800, "end" if t_ == "STATUS" else "start", 1.4))
     top5 = sorted(certs, key=lambda c: (-peso(c), str(c.get("data", ""))))[:5]
