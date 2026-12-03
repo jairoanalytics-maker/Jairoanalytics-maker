@@ -22,7 +22,7 @@
 
 ## 👨‍💻 Sobre mim
 
-<img align="right" width="300" src="./assets/sobre-mim.gif" alt="Silhueta olhando a cidade à noite com dados no céu"/>
+<img align="right" width="300" src="./assets/sobre-mim-tecnologia.gif" alt="Pessoa em um corredor de servidores interagindo com fluxos de luz e dados"/>
 
 Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Inteligência Artificial**, **Ciência de Dados** e **Engenharia de Produção** para resolver problemas reais de negócio, do dado bruto até a decisão.
 
