@@ -2,12 +2,6 @@
 
 <img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael dos Santos — Jairo Analytics" width="100%"/>
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=800&color=4FC3FF&center=true&vCenter=true&width=600&lines=Inteligência+Artificial+aplicada+a+negócios;Ciência+de+Dados+%26+Analytics;Machine+Learning+do+dado+à+decisão;Lean+Seis+Sigma+Black+Belt" alt="Typing SVG"/>
-</a>
-
-<br/>
-
 <a href="https://www.linkedin.com/in/jairo-natanael-dos-santos">
   <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
 </a>
@@ -72,11 +66,6 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Intel
 | Projeto | Descrição | Tecnologias |
 |---|---|---|
 | 🏎️ [**dashboard_porsche_sale**](https://github.com/jairoanalytics-maker/dashboard_porsche_sale) | Painel de vendas | JavaScript |
-
----|---|---|
-| 🤖 [**Nome do projeto de IA**](https://github.com/jairoanalytics-maker) | Problema resolvido e resultado alcançado | Python · scikit-learn |
-| 📊 [**Nome do projeto de Analytics**](https://github.com/jairoanalytics-maker) | Dashboard / análise e o insight principal | SQL · Power BI |
-| ⚙️ [**Nome do projeto Lean + Dados**](https://github.com/jairoanalytics-maker) | Processo melhorado e ganho obtido | Python · DMAIC |
 
 ---
 
