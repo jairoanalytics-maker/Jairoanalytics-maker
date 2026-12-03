@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Jairo Analytics — Jairo Natanael dos Santos">
-<title>Jairo Analytics — Jairo Natanael dos Santos</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Jairo Natanael">
+<title>Jairo Natanael</title>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#050b18"/><stop offset=".55" stop-color="#0a1a33"/><stop offset="1" stop-color="#071226"/>
@@ -85,13 +85,12 @@
 
 <!-- text -->
 <g class="fade">
-  <text x="390" y="118" font-size="15" letter-spacing="6" fill="#4fc3ff" font-weight="600">OLÁ, EU SOU</text>
-  <text x="388" y="182" font-size="58" font-weight="800" letter-spacing="1" fill="url(#title)">Jairo Natanael</text>
-  <text x="390" y="222" font-size="26" font-weight="300" fill="#d6e6f5">dos Santos  <tspan fill="#4fc3ff">·</tspan>  <tspan font-weight="600" fill="#ffffff">JAIRO ANALYTICS</tspan></text>
-  <rect x="390" y="246" width="400" height="2" fill="url(#line)"/>
-  <rect x="390" y="245" width="70" height="4" rx="2" fill="#bfe6ff" class="scan" opacity=".8"/>
-  <text x="390" y="284" font-size="16.5" fill="#9fb8d1" letter-spacing="1">Inteligência Artificial  <tspan fill="#4fc3ff">•</tspan>  Ciência de Dados  <tspan fill="#4fc3ff">•</tspan>  Lean Seis Sigma</text>
-  <text x="390" y="328" font-size="20" font-style="italic" fill="#e8f4ff">Transformando dados em decisões que geram valor.</text>
+  <text x="390" y="134" font-size="15" letter-spacing="6" fill="#4fc3ff" font-weight="600">OLÁ, EU SOU</text>
+  <text x="388" y="200" font-size="58" font-weight="800" letter-spacing="1" fill="url(#title)">Jairo Natanael</text>
+  <rect x="390" y="236" width="400" height="2" fill="url(#line)"/>
+  <rect x="390" y="235" width="70" height="4" rx="2" fill="#bfe6ff" class="scan" opacity=".8"/>
+  <text x="390" y="276" font-size="16.5" fill="#9fb8d1" letter-spacing="1">Inteligência Artificial  <tspan fill="#4fc3ff">•</tspan>  Ciência de Dados  <tspan fill="#4fc3ff">•</tspan>  Lean Seis Sigma</text>
+  <text x="390" y="320" font-size="20" font-style="italic" fill="#e8f4ff">Transformando dados em decisões que geram valor.</text>
 </g>
 <rect x="0" y="397" width="1200" height="3" fill="url(#ring)"/>
 </svg>

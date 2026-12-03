@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael dos Santos — Jairo Analytics" width="100%"/>
+<img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael" width="100%"/>
 
 <a href="https://www.linkedin.com/in/jairo-natanael-dos-santos">
   <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
