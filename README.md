@@ -16,7 +16,7 @@
 
 ## 👨‍💻 Sobre mim
 
-Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Uno **Inteligência Artificial**, **Ciência de Dados** e **Engenharia de Produção** para resolver problemas reais de negócio, do dado bruto até a decisão.
+Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado em **Engenharia de Produção** e uno essa base à **Inteligência Artificial** e à **Ciência de Dados** para resolver problemas reais de negócio, do dado bruto até a decisão.
 
 - 🔭 Desenvolvo projetos de **IA, Machine Learning e Analytics**
 - 📊 Transformo dados em **insights e indicadores** que geram valor
