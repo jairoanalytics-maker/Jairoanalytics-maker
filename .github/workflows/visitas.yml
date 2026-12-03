@@ -1,0 +1,37 @@
+name: Visitas (botão HUD)
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # a cada 6 horas
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/visitas.yml"
+      - ".github/scripts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: visitas
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Atualiza o botão de visitas
+        run: python .github/scripts/update_visitas.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/btn-visitas.svg .github/visitas_state.json
+          git diff --cached --quiet || git commit -m "Visitas: atualiza contador"
+          git pull --rebase origin main
+          git push

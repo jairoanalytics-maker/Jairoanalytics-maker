@@ -2,19 +2,14 @@
 
 <img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael" width="100%"/>
 
-<a href="https://www.linkedin.com/in/jairo-natanael-dos-santos">
-  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-</a>
-<a href="mailto:jairoanalytics@gmail.com">
-  <img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail"/>
-</a>
-<a href="https://www.instagram.com/jaironatanaell">
-  <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/>
-</a>
-<a href="https://github.com/jairoanalytics-maker?tab=repositories">
-  <img src="https://img.shields.io/badge/Explorar_Projetos-0D1117?style=for-the-badge&logo=github&logoColor=4FC3FF" alt="Projetos"/>
-</a>
-<img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=for-the-badge&color=1e88ff&label=VISITAS" alt="Visitas"/>
+<a href="https://www.linkedin.com/in/jairo-natanael-dos-santos"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="42"/></a>
+<a href="mailto:jairoanalytics@gmail.com"><img src="./assets/btn-gmail.svg" alt="E-mail" height="42"/></a>
+<a href="https://www.instagram.com/jaironatanaell"><img src="./assets/btn-instagram.svg" alt="Instagram" height="42"/></a>
+<a href="https://github.com/jairoanalytics-maker?tab=repositories"><img src="./assets/btn-projetos.svg" alt="Projetos" height="42"/></a>
+
+<br/>
+<img src="./assets/btn-visitas.svg" alt="Visitas" height="42"/>
+<img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
 
 </div>
 
