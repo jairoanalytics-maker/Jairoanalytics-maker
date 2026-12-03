@@ -1,4 +1,4 @@
-name: Selos de certificação
+name: Selos e painel de performance
 
 on:
   schedule:
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - ".github/scripts/cert_badges.py"
+      - ".github/scripts/dashboard.py"
       - ".github/workflows/selos.yml"
 
 permissions:
@@ -28,11 +29,13 @@ jobs:
       - run: pip install -q pyyaml
       - name: Gera os selos e atualiza o README
         run: python .github/scripts/cert_badges.py
+      - name: Gera o painel de performance (Todos / TI / Engenharia)
+        run: python .github/scripts/dashboard.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/selos
-          git diff --cached --quiet || git commit -m "Selos: atualiza certificações"
+          git add README.md assets/selos assets/painel
+          git diff --cached --quiet || git commit -m "Selos e painel: atualiza certificações"
           git pull --rebase origin main
           git push

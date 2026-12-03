@@ -55,6 +55,36 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 ---
 
+<!-- PAINEL:START -->
+## 📊 Painel de Performance
+
+<div align="center">
+
+<sub>Clique em um filtro para abrir o painel daquela área.</sub>
+
+<details open>
+<summary><img src="./assets/painel/filtro-todos.svg" height="44" alt="Filtro: Todas as áreas"/></summary>
+<br/>
+<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-todos.svg" width="100%" alt="Painel de performance — Todas as áreas: 16 certificações, 151 horas"/></a>
+</details>
+
+<details>
+<summary><img src="./assets/painel/filtro-ti.svg" height="44" alt="Filtro: Tecnologia da Informação"/></summary>
+<br/>
+<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-ti.svg" width="100%" alt="Painel de performance — Tecnologia da Informação: 9 certificações, 32 horas"/></a>
+</details>
+
+<details>
+<summary><img src="./assets/painel/filtro-engenharia.svg" height="44" alt="Filtro: Engenharia de Produção"/></summary>
+<br/>
+<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-engenharia.svg" width="100%" alt="Painel de performance — Engenharia de Produção: 7 certificações, 119 horas"/></a>
+</details>
+
+</div>
+<!-- PAINEL:END -->
+
+---
+
 ## 🎓 Formação
 
 <div align="center">
