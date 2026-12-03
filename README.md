@@ -6,7 +6,6 @@
 <a href="mailto:jairoanalytics@gmail.com"><img src="./assets/btn-gmail.svg" width="18%" alt="E-mail"/></a>
 <a href="https://www.instagram.com/jaironatanaell"><img src="./assets/btn-instagram.svg" width="18%" alt="Instagram"/></a>
 <a href="https://github.com/jairoanalytics-maker?tab=repositories"><img src="./assets/btn-projetos.svg" width="18%" alt="Projetos"/></a>
-
 <br/>
 <img src="./assets/btn-visitas.svg" width="22%" alt="Visitas"/>
 <img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
