@@ -37,37 +37,51 @@ def rpath(pts, r=R, closed=False):
     return " ".join(out)
 
 
-w = 1.38  # largura padrão (em alturas de letra) — largo, mas legível
-# y para baixo: 0 = topo, 1 = base
+def poly(pts):
+    return "M" + " L".join(f"{x:.3f},{y:.3f}" for x, y in pts)
+
+
+def arc(cx, cy, r, a0, a1, n=40):
+    """arco em coordenadas com y para baixo (0° = direita, 90° = baixo)."""
+    return [(cx + r * math.cos(math.radians(t)), cy + r * math.sin(math.radians(t)))
+            for t in [a0 + (a1 - a0) * k / (n - 1) for k in range(n)]]
+
+
+# mesmas letras ultrafinas do nome no banner (y para baixo: 0 = topo, 1 = base)
+G = 0.10
 GLYPHS = {
-    "A": (w, [rpath([(0, 1), (0, 0), (w, 0), (w, 1)]), rpath([(0, 0.56), (w, 0.56)])]),
-    "D": (w, ["M0,0 L{a:.3f},0 Q{w:.3f},0 {w:.3f},0.5 Q{w:.3f},1 {a:.3f},1 L0,1 Z".format(a=w - 0.55, w=w)]),
-    "E": (w, [rpath([(w, 0), (0, 0), (0, 1), (w, 1)]), rpath([(0, 0.5), (w * 0.8, 0.5)])]),
-    "G": (w, [rpath([(w, 0), (0, 0), (0, 1), (w, 1), (w, 0.52), (w * 0.5, 0.52)])]),
-    "I": (0.0, [rpath([(0, 0), (0, 1)])]),
-    "J": (w, [rpath([(w, 0), (w, 1), (0, 1), (0, 0.6)])]),
-    "K": (w * 0.95, [rpath([(0, 0), (0, 1)]), rpath([(w * 0.95, 0), (0.05, 0.5), (w * 0.95, 1)], r=0.1)]),
-    "L": (w, [rpath([(0, 0), (0, 1), (w, 1)])]),
-    "M": (w * 1.1, [rpath([(0, 1), (0, 0), (w * 0.55, 0.62), (w * 1.1, 0), (w * 1.1, 1)], r=0.12)]),
-    "N": (w, [rpath([(0, 1), (0, 0), (w, 1), (w, 0)], r=0.12)]),
-    "O": (w, [rpath([(0, 0), (w, 0), (w, 1), (0, 1)], closed=True)]),
-    "P": (w, [rpath([(0, 1), (0, 0), (w, 0), (w, 0.56), (0, 0.56)])]),
-    "R": (w, [rpath([(0, 1), (0, 0), (w, 0), (w, 0.52), (0, 0.52)]), rpath([(w * 0.55, 0.52), (w, 1)])]),
-    "S": (w, [rpath([(w, 0), (0, 0), (0, 0.5), (w, 0.5), (w, 1), (0, 1)])]),
-    "T": (w, [rpath([(0, 0), (w, 0)]), rpath([(w / 2, 0), (w / 2, 1)])]),
-    "V": (w, [rpath([(0, 0), (w / 2, 1), (w, 0)], r=0.1)]),
-    " ": (0.8, []),
-    ".": (0.0, [rpath([(0, 0.97), (0, 1.0)])]),
-    "0": (w, [rpath([(0, 0), (w, 0), (w, 1), (0, 1)], closed=True)]),
-    "1": (0.45, [rpath([(0, 0.28), (0.45, 0), (0.45, 1)], r=0.08)]),
-    "2": (w, [rpath([(0, 0), (w, 0), (w, 0.5), (0, 0.5), (0, 1), (w, 1)])]),
-    "3": (w, [rpath([(0, 0), (w, 0), (w, 1), (0, 1)]), rpath([(w * 0.3, 0.5), (w, 0.5)])]),
-    "4": (w, [rpath([(0, 0), (0, 0.56), (w, 0.56)]), rpath([(w, 0), (w, 1)])]),
-    "5": (w, [rpath([(w, 0), (0, 0), (0, 0.48), (w, 0.48), (w, 1), (0, 1)], r=0.16)]),
-    "6": (w, [rpath([(w, 0), (0, 0), (0, 1), (w, 1), (w, 0.5), (0, 0.5)])]),
-    "7": (w, [rpath([(0, 0), (w, 0), (w, 1)])]),
-    "8": (w, [rpath([(0, 0), (w, 0), (w, 1), (0, 1)], closed=True), rpath([(0, 0.5), (w, 0.5)])]),
-    "9": (w, [rpath([(w, 0.52), (0, 0.52), (0, 0), (w, 0), (w, 1), (0, 1)])]),
+    "A": (0.92, [poly([(0, 1), (0.46, 0), (0.92, 1)]), poly([(0.30, 0.70), (0.62, 0.70)])]),
+    "C": (0.88, [poly(arc(0.5, 0.5, 0.5, -40, -320))]),
+    "D": (0.92, [poly([(0, 0), (0, 1)]), poly([(G, 0), (0.42, 0)] + arc(0.42, 0.5, 0.5, -90, 90)[1:] + [(G, 1)])]),
+    "E": (0.70, [poly([(0, 0), (0.70, 0)]), poly([(0, 0.5), (0.58, 0.5)]), poly([(0, 1), (0.70, 1)])]),
+    "G": (0.96, [poly(arc(0.5, 0.5, 0.5, -40, -360) + [(0.6, 0.5)])]),
+    "I": (0.0, [poly([(0, 0), (0, 1)])]),
+    "J": (0.72, [poly([(0.72, 0), (0.72, 0.64)] + arc(0.36, 0.64, 0.36, 0, 180)[1:])]),
+    "K": (0.74, [poly([(0, 0), (0, 1)]), poly([(0.74, 0), (0.16, 0.5), (0.74, 1)])]),
+    "L": (0.66, [poly([(0, 0), (0, 1 - G)]), poly([(G, 1), (0.66, 1)])]),
+    "M": (0.92, [poly([(0, 1), (0, 0), (0.46, 0.62), (0.92, 0), (0.92, 1)])]),
+    "N": (0.82, [poly([(0, 1), (0, G)]), poly([(G * 0.4, 0), (0.82 - G * 0.4, 1)]), poly([(0.82, 1 - G), (0.82, 0)])]),
+    "O": (1.0, [poly(arc(0.5, 0.5, 0.5, 0, 360, 72))]),
+    "P": (0.76, [poly([(0, 0), (0, 1)]), poly([(G, 0), (0.5, 0)] + arc(0.5, 0.26, 0.26, -90, 90)[1:] + [(G, 0.52)])]),
+    "R": (0.78, [poly([(0, 0), (0, 1)]), poly([(G, 0), (0.5, 0)] + arc(0.5, 0.25, 0.25, -90, 90)[1:] + [(G, 0.5)]),
+                 poly([(0.42, 0.5 + G * 0.6), (0.78, 1)])]),
+    "S": (0.74, [poly(arc(0.37, 0.25, 0.25, -20, -270) + arc(0.37, 0.75, 0.25, -90, 160)[1:])]),
+    "T": (0.82, [poly([(0, 0), (0.82, 0)]), poly([(0.41, G * 1.4), (0.41, 1)])]),
+    "V": (0.92, [poly([(0, 0), (0.46, 1), (0.92, 0)])]),
+    " ": (0.6, []),
+    ".": (0.0, [poly([(0, 0.97), (0, 1.0)])]),
+    "0": (0.74, [poly([(0.37 + 0.37 * math.cos(math.radians(t)), 0.5 + 0.5 * math.sin(math.radians(t)))
+                       for t in range(0, 361, 6)])]),
+    "1": (0.36, [poly([(0, 0.2), (0.36, 0), (0.36, 1)])]),
+    "2": (0.72, [poly(arc(0.36, 0.3, 0.32, 200, 360)[0:] + [(0.68, 0.36), (0, 1), (0.72, 1)])]),
+    "3": (0.70, [poly(arc(0.33, 0.25, 0.25, 200, 450)[:] + [(0.30, 0.5)]),
+                 poly([(0.30, 0.5)] + arc(0.33, 0.75, 0.25, -90, 160)[1:])]),
+    "4": (0.74, [poly([(0.56, 1), (0.56, 0), (0, 0.68), (0.74, 0.68)])]),
+    "5": (0.70, [poly([(0.66, 0), (0.06, 0), (0.02, 0.44)] + arc(0.33, 0.70, 0.30, -120, 160)[1:])]),
+    "6": (0.72, [poly([(0.62, 0.02), (0.10, 0.58)]), poly(arc(0.36, 0.68, 0.32, 0, 360, 60))]),
+    "7": (0.70, [poly([(0, 0), (0.70, 0), (0.24, 1)])]),
+    "8": (0.70, [poly(arc(0.35, 0.25, 0.25, 0, 360, 48)), poly(arc(0.35, 0.74, 0.26, 0, 360, 48))]),
+    "9": (0.72, [poly(arc(0.36, 0.32, 0.32, 0, 360, 60)), poly([(0.66, 0.42), (0.14, 0.98)])]),
 }
 
 
@@ -147,6 +161,15 @@ DEFS = '''<defs>
   </defs>'''
 
 M = 6          # margem para o brilho da borda
+
+
+def enter_open(t):
+    """abre o grupo que entra deslizando da esquerda com fade, no tempo t (s)."""
+    ks = 'calcMode="spline" keyTimes="0;1" keySplines="0.22 0.8 0.3 1"'
+    return (f'<g opacity="0" transform="translate(-22 0)">'
+            f'<animate attributeName="opacity" from="0" to="1" begin="{t:.2f}s" dur="0.9s" fill="freeze" {ks}/>'
+            f'<animateTransform attributeName="transform" type="translate" from="-22 0" to="0 0" '
+            f'begin="{t:.2f}s" dur="0.9s" fill="freeze" {ks}/>')
 CARD_W, CARD_H = 196, 112
 TXT = "#eef9ff"
 
@@ -179,23 +202,25 @@ def icon(kind, cx, cy, size):
 
 def card(name, label, kind, delay, out_dir):
     W, H = CARD_W + 2 * M, CARD_H + 2 * M
-    cap, track = 11.5, 0.5
+    cap, track = 12.5, 0.42
     tw = wordwidth(label, cap, track)
     glyphs, _ = word(label, (W - tw) / 2, M + 77, cap, track)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label.title()}">
   {DEFS}
-  {frame(M, M, CARD_W, CARD_H, 14, delay, "c", bg_uri(name))}
+  {enter_open(0.25 + delay)}
+  {frame(M, M, CARD_W, CARD_H, 14, delay + 1.6, "c", bg_uri(name))}
   {icon(kind, W / 2, M + 38, 46)}
-  <g fill="none" stroke="{TXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+  <g fill="none" stroke="{TXT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
     {"".join(glyphs)}
+  </g>
   </g>
 </svg>
 '''
     open(os.path.join(out_dir, f"btn-{name}.svg"), "w").write(svg)
 
 
-def pill(value, out_dir, delay=2.4):
-    cap, track = 11.5, 0.5
+def pill(value, out_dir, delay=1.45):
+    cap, track = 13, 0.42
     tw = wordwidth("VISITAS", cap, track)
     vw = wordwidth(value, cap, track)
     ic, g1, g2, pad = 26, 12, 22, 22
@@ -208,13 +233,15 @@ def pill(value, out_dir, delay=2.4):
     vl, _ = word(value, x0 + ic + g1 + tw + g2, ty, cap, track)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Visitas: {value}">
   {DEFS}
-  {frame(M, M, PW, PH, 12, delay, "c", bg_uri("visitas"))}
+  {enter_open(delay)}
+  {frame(M, M, PW, PH, 12, delay + 1.4, "c", bg_uri("visitas"))}
   {icon("eye", x0 + ic / 2, M + PH / 2, ic)}
-  <g fill="none" stroke="{TXT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+  <g fill="none" stroke="{TXT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
     {"".join(gl)}
   </g>
-  <g fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
+  <g fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
     {"".join(vl)}
+  </g>
   </g>
 </svg>
 '''
@@ -236,12 +263,12 @@ def fmt(n):
 
 def button(name, label, icon_kind, delay, out_dir, value=None):
     """compatibilidade com update_visitas.py"""
-    pill(value, out_dir, delay)
+    pill(value, out_dir)
 
 
 def build_all(out_dir, visitas=None):
     for i, (n, l, k) in enumerate(LINKS):
-        card(n, l, k, i * 0.5, out_dir)
+        card(n, l, k, i * 0.28, out_dir)
     if visitas is not None:
         pill(fmt(visitas), out_dir)
 
