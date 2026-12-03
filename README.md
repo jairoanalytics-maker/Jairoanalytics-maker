@@ -83,6 +83,14 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 ---
 
+## 🟦 Atividade no GitHub
+
+<div align="center">
+<img src="./assets/contrib/contribuicoes.svg" width="100%" alt="Gráfico de contribuições no GitHub em azul"/>
+</div>
+
+---
+
 ## 🎓 Formação
 
 <div align="center">
