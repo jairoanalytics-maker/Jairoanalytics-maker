@@ -182,9 +182,11 @@ CARD_W, CARD_H = 196, 112
 TXT = "#eef9ff"
 
 
-def frame(x, y, W, H, r, delay, clip_id, bg=None):
+def frame(x, y, W, H, r, delay, clip_id, bg=None, art=""):
     img = ""
-    if bg:
+    if art:
+        img = f'<g clip-path="url(#{clip_id})">{art}</g>'
+    elif bg:
         img = (f'<image href="{bg}" x="{x}" y="{y}" width="{W}" height="{H}" '
                f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip_id})"/>')
     return f'''<clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}"/></clipPath>
@@ -230,6 +232,40 @@ def card(name, label, kind, delay, out_dir):
     open(os.path.join(out_dir, f"btn-{name}.svg"), "w").write(svg)
 
 
+def pill_art(x, y, W, H):
+    """fundo do contador: azul-noite em degradê, brilho ciano atrás do olho,
+    grade de pontos discreta, linhas de circuito e brilho atrás do número."""
+    cy = y + H / 2
+    dots = "".join(
+        f'<circle cx="{x + i:.1f}" cy="{y + j:.1f}" r="0.7"/>'
+        for i in range(8, int(W), 9) for j in range(6, int(H), 9))
+    return f'''<defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2238"/><stop offset=".55" stop-color="#081524"/><stop offset="1" stop-color="#040a13"/>
+    </linearGradient>
+    <radialGradient id="pglowL" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".42"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pglowR" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3b9eff" stop-opacity=".30"/><stop offset="1" stop-color="#3b9eff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pfade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+    </linearGradient>
+    <mask id="pmask"><rect x="{x}" y="{y}" width="{W}" height="{H}" fill="url(#pfade)"/></mask>
+  </defs>
+  <rect x="{x}" y="{y}" width="{W}" height="{H}" fill="url(#pbg)"/>
+  <g fill="#5ee7f9" opacity=".16" mask="url(#pmask)">{dots}</g>
+  <ellipse cx="{x + 34}" cy="{cy}" rx="70" ry="46" fill="url(#pglowL)"/>
+  <ellipse cx="{x + W - 40}" cy="{cy}" rx="64" ry="40" fill="url(#pglowR)"/>
+  <g fill="none" stroke="#5ee7f9" stroke-opacity=".22" stroke-width="1">
+    <path d="M{x} {y + 11} H{x + 52} l7 -7 H{x + 110}"/>
+    <path d="M{x + W} {y + H - 11} H{x + W - 56} l-7 7 H{x + W - 120}"/>
+  </g>
+  <g fill="#7ff0ff" opacity=".55"><circle cx="{x + 110}" cy="{y + 4}" r="1.4"/><circle cx="{x + W - 120}" cy="{y + H - 4}" r="1.4"/></g>
+  <rect x="{x}" y="{y + H - 1.5}" width="{W}" height="1.5" fill="#22d3ee" opacity=".35"/>'''
+
+
 def pill(value, out_dir, delay=1.45):
     cap, track = 13, 0.42
     tw = wordwidth("VISITAS", cap, track)
@@ -245,7 +281,7 @@ def pill(value, out_dir, delay=1.45):
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Visitas: {value}">
   {DEFS}
   {enter_open(delay)}
-  {frame(M, M, PW, PH, 12, delay + 1.4, "c", bg_uri("visitas"))}
+  {frame(M, M, PW, PH, 12, delay + 1.4, "c", art=pill_art(M, M, PW, PH))}
   {icon("eye", x0 + ic / 2, M + PH / 2, ic)}
   <g fill="none" stroke="{TXT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
     {"".join(gl)}
