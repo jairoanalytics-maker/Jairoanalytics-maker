@@ -2,6 +2,8 @@
 
 <img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael" width="80%"/>
 
+<img src="./assets/btn-visitas.svg" height="56" alt="Visitas ao perfil" title="Visitas ao perfil"/>
+
 <img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
 
 </div>
