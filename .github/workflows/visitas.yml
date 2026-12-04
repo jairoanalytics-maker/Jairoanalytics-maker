@@ -33,5 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/btn-visitas.svg .github/visitas_state.json
           git diff --cached --quiet || git commit -m "Visitas: atualiza contador"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && break
+            sleep $((i * 5))
+          done
