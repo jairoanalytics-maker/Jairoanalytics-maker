@@ -224,7 +224,7 @@ def main():
         for i, c in enumerate(items):
             s = slug(c.get("curto") or c.get("titulo", "")) or f"cert-{gid}-{i}"
             open(os.path.join(OUT, f"{s}.svg"), "w", encoding="utf-8").write(badge_svg(c, i, t + 0.3))
-            link = c.get("link_validacao") or f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
+            link = f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
             alt = html.escape(f'{c.get("titulo", "")} — {c.get("instituicao", "")}')
             tags.append(f'<a href="{link}"><img src="./assets/selos/{s}.svg" width="9%" alt="{alt}" title="{alt}"/></a>')
         if gid == ativos[-1][0]:
@@ -236,7 +236,7 @@ def main():
         t += 0.45
     block = ("<!-- CERTS:START -->\n<a name=\"certificacoes\"><img src=\"./assets/titulos/certificacoes.svg\" width=\"100%\" alt=\"Certificações\"/></a>\n\n<div align=\"center\">\n\n"
              + "\n\n<br/>\n\n".join(partes) +
-             "\n\n<sub>Clique em um selo para abrir o certificado ou o link oficial de verificação.</sub>\n\n</div>\n<!-- CERTS:END -->")
+             "\n\n<sub>Clique em um selo para abrir o arquivo do certificado. Links oficiais de validação ficam na lista completa do repositório.</sub>\n\n</div>\n<!-- CERTS:END -->")
     readme = os.path.join(ROOT, "README.md")
     md = open(readme, encoding="utf-8").read()
     md = re.sub(r"<!-- CERTS:START -->.*?<!-- CERTS:END -->", lambda m: block, md, flags=re.S)
