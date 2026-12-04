@@ -43,9 +43,9 @@ AREAS = [("Lean & Qualidade", "cyan", r"\b(lean|sigma|5s|oee|smed|não conformid
          ("Gestão & Comunicação", "violet", r"(gest[aã]o|comunica|lideran|projetos|processos)"),
          ("Programação", "green", r"(git|python|java|program|c\b|javascript)")]
 
-INST = [("itaú", "DIO", "violet"), ("dio", "DIO", "violet"), ("fm2s", "FM2S", "amber"), ("fgv", "FGV", "blue"),
+INST = [("data science academy", "DSA", "green"), ("itaú", "DIO", "violet"), ("dio", "DIO", "violet"), ("fm2s", "FM2S", "amber"), ("fgv", "FGV", "blue"),
         ("wolfram", "WOLFRAM", "red"), ("helsinki", "HELSINKI", "cyan")]
-INST_NOME = {"DIO": "DIO", "FM2S": "FM2S", "FGV": "FGV", "WOLFRAM": "Wolfram U", "HELSINKI": "Univ. Helsinki"}
+INST_NOME = {"DIO": "DIO", "FM2S": "FM2S", "FGV": "FGV", "WOLFRAM": "Wolfram U", "HELSINKI": "Univ. Helsinki", "DSA": "DSA"}
 
 
 def esc(s):

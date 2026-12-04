@@ -20,6 +20,7 @@ PER_ROW = 9
 
 # cor e nome curto por instituição (só cores, sem logotipos)
 INST = [
+    ("data science academy", "DSA", "#2dd4bf"),
     ("itaú", "ITAÚ · DIO", "#ff7a1a"),
     ("dio", "DIO", "#b26bff"),
     ("fm2s", "FM2S", "#f5b942"),
