@@ -11,6 +11,9 @@ import html, os, re, sys, unicodedata, urllib.request
 
 import yaml
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hud_font import hud, hud_w  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "assets", "selos")
 REPO = "https://github.com/jairoanalytics-maker/Certificacoes"
@@ -28,7 +31,57 @@ INST = [
     ("wolfram", "WOLFRAM U", "#ff5a4a"),
     ("helsinki", "UNIV. HELSINKI", "#7c83ff"),
 ]
-ESPECIAL = {"green belt": "#3fdc6a"}  # cor própria para alguns títulos
+ESPECIAL = {"green belt": "#3fdc6a"}
+
+# grupos (pasta do arquivo no repositório Certificacoes): rótulo, cor, ícone 24x24
+GRUPOS = [
+    ("ti", "TECNOLOGIA DA INFORMAÇÃO", "#22d3ee",
+     '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>'
+     '<path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/>'),
+    ("engenharia", "ENGENHARIA DE PRODUÇÃO", "#fbbf24",
+     '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6'
+     'M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/>'),
+    ("internacional", "INTERNACIONAIS", "#a78bfa",
+     '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5'
+     'M12 3.5C9.4 5.9 8.2 8.7 8.2 12s1.2 6.1 3.8 8.5"/>'),
+]
+
+
+NOME = {"ti": "Tecnologia da Informação", "engenharia": "Engenharia de Produção",
+        "internacional": "Certificados Internacionais", "outros": "Outros cursos"}
+
+
+def grupo_de(c):
+    partes = (c.get("arquivo") or "").split("/")
+    return partes[1] if len(partes) >= 3 else "outros"
+
+
+def grupo_svg(label, color, icone, count, delay):
+    """faixa de subtítulo de cada grupo de selos."""
+    W, H = 900, 50
+    lp, lw = hud(label, 54, 17, 14, 0.5)
+    chip = f"{count} CERTIFICADO" + ("S" if count != 1 else "")
+    cw = hud_w(chip, 9, 0.6) + 26
+    cx = W - cw - 4
+    cp, _ = hud(chip, cx + 13, 19.5, 9, 0.6)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(label)}: {count}">
+<defs>
+  <linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{color}" stop-opacity=".9"/><stop offset=".7" stop-color="{color}" stop-opacity=".15"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>
+  <radialGradient id="b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{color}" stop-opacity=".35"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.8s" fill="freeze"/>
+<ellipse cx="22" cy="24" rx="30" ry="22" fill="url(#b)"/>
+<rect x="5" y="7" width="34" height="34" rx="10" fill="#0a1626" stroke="{color}" stroke-opacity=".7"/>
+<g transform="translate(12 14) scale(.8333)" fill="none" stroke="{color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{icone}</g>
+<g fill="none" stroke="#eef9ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">{"".join(lp)}</g>
+<rect x="{cx}" y="11" width="{cw}" height="26" rx="13" fill="{color}" fill-opacity=".12" stroke="{color}" stroke-opacity=".6"/>
+<g fill="none" stroke="{color}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">{"".join(cp)}</g>
+<rect x="54" y="{H - 4}" width="{W - 58}" height="1.5" fill="url(#l)"/>
+</g>
+</svg>
+'''
+  # cor própria para alguns títulos
 
 
 def slug(s):
@@ -86,7 +139,7 @@ def medal(cx, cy, r, color):
             f'<circle cx="{cx}" cy="{cy}" r="{r - 16}" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>')
 
 
-def badge_svg(c, i):
+def badge_svg(c, i, t0=0.1):
     W = H = 200
     short, color = inst_info(c)
     title = c.get("curto") or c.get("titulo", "")
@@ -98,7 +151,7 @@ def badge_svg(c, i):
         f'font-family="{SANS}" font-size="{fs}" font-weight="700">{html.escape(l)}</text>'
         for k, l in enumerate(lines))
     cg = carga(c).upper()
-    delay = 0.1 + (i % PER_ROW) * 0.12 + (i // PER_ROW) * 0.25
+    delay = t0 + (i % PER_ROW) * 0.12 + (i // PER_ROW) * 0.25
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(c.get("titulo", ""))}">
 <defs>
   <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142538"/><stop offset="1" stop-color="#0a131f"/></linearGradient>
@@ -156,19 +209,33 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
         os.remove(os.path.join(OUT, f))
-    tags = []
-    for i, c in enumerate(certs):
-        s = slug(c.get("curto") or c.get("titulo", "")) or f"cert-{i}"
-        open(os.path.join(OUT, f"{s}.svg"), "w", encoding="utf-8").write(badge_svg(c, i))
-        link = c.get("link_validacao") or f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
-        alt = html.escape(f'{c.get("titulo", "")} — {c.get("instituicao", "")}')
-        tags.append(f'<a href="{link}"><img src="./assets/selos/{s}.svg" width="9%" alt="{alt}" title="{alt}"/></a>')
     n = len(certs)
-    open(os.path.join(OUT, "ver-todas.svg"), "w").write(mais_svg(n, 0.1 + (n % PER_ROW) * 0.12 + (n // PER_ROW) * 0.25))
-    tags.append(f'<a href="{REPO}"><img src="./assets/selos/ver-todas.svg" width="9%" alt="Ver todas as certificações"/></a>')
-    rows = ["\n".join(tags[k:k + PER_ROW]) for k in range(0, len(tags), PER_ROW)]
+    conhecidos = {g[0] for g in GRUPOS}
+    grupos = list(GRUPOS) + [("outros", "OUTROS CURSOS", "#94a3b8",
+                              '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>')]
+    partes, t = [], 0.1
+    ativos = [g for g in grupos if any((grupo_de(c) if grupo_de(c) in conhecidos else "outros") == g[0] for c in certs)]
+    for gid, label, color, icone in grupos:
+        items = [c for c in certs if (grupo_de(c) if grupo_de(c) in conhecidos else "outros") == gid]
+        if not items:
+            continue
+        open(os.path.join(OUT, f"grupo-{gid}.svg"), "w", encoding="utf-8").write(grupo_svg(label, color, icone, len(items), t))
+        tags = []
+        for i, c in enumerate(items):
+            s = slug(c.get("curto") or c.get("titulo", "")) or f"cert-{gid}-{i}"
+            open(os.path.join(OUT, f"{s}.svg"), "w", encoding="utf-8").write(badge_svg(c, i, t + 0.3))
+            link = c.get("link_validacao") or f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
+            alt = html.escape(f'{c.get("titulo", "")} — {c.get("instituicao", "")}')
+            tags.append(f'<a href="{link}"><img src="./assets/selos/{s}.svg" width="9%" alt="{alt}" title="{alt}"/></a>')
+        if gid == ativos[-1][0]:
+            open(os.path.join(OUT, "ver-todas.svg"), "w").write(mais_svg(n, t + 0.3 + len(items) * 0.12))
+            tags.append(f'<a href="{REPO}"><img src="./assets/selos/ver-todas.svg" width="9%" alt="Ver todas as certificações"/></a>')
+        rows = ["\n".join(tags[k:k + PER_ROW]) for k in range(0, len(tags), PER_ROW)]
+        partes.append(f'<img src="./assets/selos/grupo-{gid}.svg" width="100%" alt="{NOME[gid]}"/>\n\n'
+                      + "\n<br/>\n".join(rows))
+        t += 0.45
     block = ("<!-- CERTS:START -->\n<a name=\"certificacoes\"><img src=\"./assets/titulos/certificacoes.svg\" width=\"100%\" alt=\"Certificações\"/></a>\n\n<div align=\"center\">\n\n"
-             + "\n<br/>\n".join(rows) +
+             + "\n\n<br/>\n\n".join(partes) +
              "\n\n<sub>Clique em um selo para abrir o certificado ou o link oficial de verificação.</sub>\n\n</div>\n<!-- CERTS:END -->")
     readme = os.path.join(ROOT, "README.md")
     md = open(readme, encoding="utf-8").read()

@@ -1,4 +1,4 @@
-"""Painel de performance do perfil, com filtros (Todos / TI / Engenharia).
+"""Painel de performance do perfil, com filtros (Todos / TI / Engenharia / Internacionais).
 
 Lê certificados.yml do repositório Certificacoes, calcula os indicadores e gera
 assets/painel/painel-<filtro>.svg + os botões de filtro, e reescreve o bloco
@@ -35,7 +35,9 @@ ROADMAP = [("Lean Seis Sigma Black Belt", "EM BREVE", "amber", "próxima etapa d
 
 FILTROS = [("todos", "TODOS", "Todas as áreas", None, "cyan"),
            ("ti", "TI", "Tecnologia da Informação", "ti", "blue"),
-           ("engenharia", "ENGENHARIA", "Engenharia de Produção", "engenharia", "amber")]
+           ("engenharia", "ENGENHARIA", "Engenharia de Produção", "engenharia", "amber"),
+           ("internacional", "INTERNACIONAIS", "Certificados Internacionais", "internacional", "violet")]
+GRUPO_NOME = {"ti": "TI", "engenharia": "Engenharia", "internacional": "Internacionais"}
 
 AREAS = [("Lean & Qualidade", "cyan", r"\b(lean|sigma|5s|oee|smed|não conformidades|nao conformidades|belt|qualidade|kaizen)\b"),
          ("Inteligência Artificial", "amber", r"(\bIA\b|\bAI\b|chatgpt|intelig[eê]ncia artificial|agentes|machine learning|\bLLM)"),
@@ -309,7 +311,7 @@ def render(certs_all, certs, filtro, hoje):
     cats = {}
     for c in certs:
         cats[categoria(c)] = cats.get(categoria(c), 0) + 1
-    split = " · ".join(f"{v} {'TI' if k == 'ti' else 'Engenharia' if k == 'engenharia' else k}" for k, v in sorted(cats.items(), key=lambda kv: -kv[1]))
+    split = " · ".join(f"{v} {GRUPO_NOME.get(k, k)}" for k, v in sorted(cats.items(), key=lambda kv: -kv[1]))
     media = s["h"] / max(1, len(s["meses"]))
     pct_v = round(100 * s["verif"] / max(1, s["n"]))
     vser = cum([sum(1 for c in certs if c.get("link_validacao") and (parse_date(c.get("data")) or date(1, 1, 1)).timetuple()[:2] == ym) for ym in s["meses"]])
@@ -467,7 +469,8 @@ def render(certs_all, certs, filtro, hoje):
     o.append(T(x + 26, by + 64, esc("Certificados por instituição" + (" · " + " · ".join(small) if small else "") + f" · {s['n']} no total"), 11.5, C["mute"]))
     maior = max(certs, key=lambda c: (horas(c), peso(c))) if certs else {}
     if key == "todos":
-        mini = [("TI", str(cats.get("ti", 0)), "certificados", C["cyan"]), ("ENGENHARIA", str(cats.get("engenharia", 0)), "certificados", C["amber"])]
+        mini = [("TI · ENG · INTER", " · ".join(str(cats.get(k, 0)) for k in ("ti", "engenharia", "internacional")), "por grupo", C["cyan"]),
+                ("INSTITUIÇÕES", str(len(cnt)), "diferentes", C["violet"])]
     else:
         mini = [("CERTIFICADOS", str(s["n"]), "nesta área", C[fcol]), ("INSTITUIÇÕES", str(len(cnt)), "diferentes", C["violet"])]
     com_h = [c for c in certs if horas(c)]
@@ -495,7 +498,7 @@ def render(certs_all, certs, filtro, hoje):
     o.append(T(gcx, gcy - 14, str(pct_v), 46, w=800, anchor="middle") + T(gcx, gcy + 12, "ÍNDICE DE VERIFICAÇÃO", 10, C["sub"], 800, "middle", 1.4)
              + T(gcx, gcy + 32, f"{s['verif']} de {s['n']} com validação oficial", 11.5, C["mute"], anchor="middle"))
     barras = []
-    for cat, nome, col in (("engenharia", "Engenharia", C["green"]), ("ti", "TI", C["cyan"])):
+    for cat, nome, col in (("engenharia", "Engenharia", C["green"]), ("ti", "TI", C["cyan"]), ("internacional", "Internacionais", C["violet"])):
         cc = [c for c in certs_all if categoria(c) == cat]
         if cc:
             barras.append((nome, sum(1 for c in cc if c.get("link_validacao")) / len(cc), col))
