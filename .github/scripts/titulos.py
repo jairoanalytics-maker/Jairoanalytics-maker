@@ -17,12 +17,9 @@ TITULOS = {  # arquivo: (texto, cor)
 }
 
 
-def svg(texto, cor, claro=False):
-    letra = "#0b2a40" if claro else "#eef9ff"
-    if claro:
-        cor = "#0891b2"
-    W, H, cap = 900, 58, 19
-    paths, lw = hud(texto, 44, 17, cap, 0.42, nse=False)
+def svg(texto, cor):
+    W, H, cap = 900, 64, 19
+    paths, lw = hud(texto, 52, 21, cap, 0.42, nse=False)
     n = len(paths)
     anims = []
     for i, p in enumerate(paths):
@@ -30,20 +27,25 @@ def svg(texto, cor, claro=False):
         anims.append(p.replace("/>", f' pathLength="1" stroke-dasharray="1" stroke-dashoffset="0">'
                                f'<animate attributeName="stroke-dashoffset" values="1;0" dur=".7s" begin="{d:.2f}s" '
                                f'fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 .8 .3 1"/></path>'))
+    letras = "".join(anims)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{texto.title()}">
 <defs>
-<linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{cor}" stop-opacity=".9"/><stop offset=".55" stop-color="#3b9eff" stop-opacity=".35"/><stop offset="1" stop-color="#3b9eff" stop-opacity="0"/></linearGradient>
-<filter id="g" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a1626"/><stop offset=".6" stop-color="#060d18"/><stop offset="1" stop-color="#04080f"/></linearGradient>
+<radialGradient id="blob" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{cor}"/><stop offset=".55" stop-color="#3b9eff" stop-opacity=".45"/><stop offset="1" stop-color="#3b9eff" stop-opacity="0"/></linearGradient>
+<filter id="g" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="g2" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>
 </defs>
-<g transform="translate(16 26.5) rotate(45)" filter="url(#g2)"><rect x="-7" y="-7" width="14" height="14" fill="none" stroke="{cor}" stroke-width="1.4" stroke-opacity=".75"/><rect x="-3" y="-3" width="6" height="6" fill="{cor}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></rect></g>
-<g fill="none" stroke="{letra}" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round" filter="url(#g)">{"".join(anims)}</g>
-<rect x="44" y="50" width="{W - 44}" height="1.5" fill="url(#l)"><animate attributeName="width" values="0;{W - 44}" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 .8 .3 1"/></rect>
-<circle cx="44" cy="50.75" r="2.2" fill="{cor}" filter="url(#g2)"/>
+<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="url(#bg)"/><ellipse cx="60" cy="32" rx="420" ry="70" fill="url(#blob)"/></g>
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="#5ee7f9" stroke-opacity=".22"/>
+<g transform="translate(26 31.5) rotate(45)" filter="url(#g2)"><rect x="-7" y="-7" width="14" height="14" fill="none" stroke="{cor}" stroke-width="1.5"/><rect x="-3" y="-3" width="6" height="6" fill="{cor}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></rect></g>
+<g fill="none" stroke="#5ee7f9" stroke-opacity=".55" stroke-width="0.16" stroke-linecap="round" stroke-linejoin="round" filter="url(#g)">{letras}</g>
+<g fill="none" stroke="#ffffff" stroke-width="0.11" stroke-linecap="round" stroke-linejoin="round">{letras}</g>
+<rect x="52" y="52" width="{W - 80}" height="1.5" fill="url(#l)"><animate attributeName="width" values="0;{W - 80}" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 .8 .3 1"/></rect>
+<circle cx="52" cy="52.75" r="2.2" fill="{cor}" filter="url(#g2)"/>
 </svg>
 '''
-
-
 
 
 def main():
@@ -51,8 +53,6 @@ def main():
     for k, (t, c) in TITULOS.items():
         with open(os.path.join(OUT, f"{k}.svg"), "w") as f:
             f.write(svg(t, c))
-        with open(os.path.join(OUT, f"{k}-claro.svg"), "w") as f:
-            f.write(svg(t, c, claro=True))
 
 
 if __name__ == "__main__":
