@@ -602,7 +602,7 @@ def main():
             f'<details>\n<summary><a name="filtro-{key}"><img src="./assets/painel/filtro-{key}.svg" height="44" '
             f'alt="Filtro: {esc(desc)}"/></a></summary>\n<br/>\n'
             f'<a href="{REPO}"><img src="./assets/painel/painel-{key}.svg" width="100%" alt="{alt}"/></a>\n</details>')
-    block = ("<!-- PAINEL:START -->\n<img src=\"./assets/titulos/painel.svg\" width=\"100%\" alt=\"Painel de Performance\"/>\n\n<div align=\"center\">\n\n"
+    block = ("<!-- PAINEL:START -->\n<a name=\"painel\"><picture><source media=\"(prefers-color-scheme: light)\" srcset=\"./assets/titulos/painel-claro.svg\"/><img src=\"./assets/titulos/painel.svg\" width=\"100%\" alt=\"Painel de Performance\"/></picture></a>\n\n<div align=\"center\">\n\n"
              + "\n\n".join(blocos) + "\n\n</div>\n<!-- PAINEL:END -->")
     readme = os.path.join(ROOT, "README.md")
     md = open(readme, encoding="utf-8").read()

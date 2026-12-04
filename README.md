@@ -9,7 +9,7 @@
 ---
 
 <!-- CERTS:START -->
-<img src="./assets/titulos/certificacoes.svg" width="100%" alt="Certificações"/>
+<a name="certificacoes"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/titulos/certificacoes-claro.svg"/><img src="./assets/titulos/certificacoes.svg" width="100%" alt="Certificações"/></picture></a>
 
 <div align="center">
 
@@ -39,7 +39,7 @@
 
 ---
 
-<img src="./assets/titulos/sobre-mim.svg" width="100%" alt="Sobre mim"/>
+<a name="sobre-mim"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/titulos/sobre-mim-claro.svg"/><img src="./assets/titulos/sobre-mim.svg" width="100%" alt="Sobre mim"/></picture></a>
 
 Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado em **Engenharia de Produção** e integro essa experiência aos conhecimentos em **Inteligência Artificial** e **Ciência de Dados** para resolver problemas reais de negócio, transformando dados em informações estratégicas e decisões inteligentes.
 
@@ -56,7 +56,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 ---
 
 <!-- PAINEL:START -->
-<img src="./assets/titulos/painel.svg" width="100%" alt="Painel de Performance"/>
+<a name="painel"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/titulos/painel-claro.svg"/><img src="./assets/titulos/painel.svg" width="100%" alt="Painel de Performance"/></picture></a>
 
 <div align="center">
 
@@ -83,7 +83,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 ---
 
-<img src="./assets/titulos/atividade.svg" width="100%" alt="Atividade no GitHub"/>
+<a name="atividade"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/titulos/atividade-claro.svg"/><img src="./assets/titulos/atividade.svg" width="100%" alt="Atividade no GitHub"/></picture></a>
 
 <div align="center">
 <img src="./assets/contrib/contribuicoes.svg" width="100%" alt="Gráfico de contribuições no GitHub em azul"/>
@@ -91,7 +91,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 ---
 
-<img src="./assets/titulos/formacao.svg" width="100%" alt="Formação"/>
+<a name="formacao"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/titulos/formacao-claro.svg"/><img src="./assets/titulos/formacao.svg" width="100%" alt="Formação"/></picture></a>
 
 <div align="center">
   <img src="./assets/formacao-gantt.gif" width="100%" alt="Linha do tempo da formação: Segurança do Trabalho (técnico, 02/2015–12/2016); Engenharia de Produção (bacharelado, 03/2015–12/2020); MBAs em Lean Seis Sigma, Ciências de Dados e Data Science e Analytics (02/2025–12/2026); Inteligência Artificial (bacharelado, 08/2026–previsão 12/2028)"/>
@@ -99,7 +99,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 ---
 
-<img src="./assets/titulos/stack.svg" width="100%" alt="Stack Tecnológico"/>
+<a name="stack"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/titulos/stack-claro.svg"/><img src="./assets/titulos/stack.svg" width="100%" alt="Stack Tecnológico"/></picture></a>
 
 <div align="center">
   <img src="./assets/stack.svg" width="100%" alt="Stack como fluxo de IA: SQL, Cloud e Git → Python, Linguagem C e Data Science → IA → Analytics e Lean Seis Sigma Black Belt → Decisão"/>
@@ -107,7 +107,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 ---
 
-<img src="./assets/titulos/projetos.svg" width="100%" alt="Projetos em destaque"/>
+<a name="projetos"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/titulos/projetos-claro.svg"/><img src="./assets/titulos/projetos.svg" width="100%" alt="Projetos em destaque"/></picture></a>
 
 
 <!-- Adicione novas linhas aqui conforme publicar mais projetos. -->
