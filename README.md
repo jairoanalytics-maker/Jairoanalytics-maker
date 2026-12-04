@@ -94,7 +94,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 <a name="formacao"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/titulos/formacao-claro.svg"/><img src="./assets/titulos/formacao.svg" width="100%" alt="Formação"/></picture></a>
 
 <div align="center">
-  <img src="./assets/formacao-gantt.gif" width="100%" alt="Linha do tempo da formação: Segurança do Trabalho (técnico, 02/2015–12/2016); Engenharia de Produção (bacharelado, 03/2015–12/2020); MBAs em Lean Seis Sigma, Ciências de Dados e Data Science e Analytics (02/2025–12/2026); Inteligência Artificial (bacharelado, 08/2026–previsão 12/2028)"/>
+  <img src="./assets/formacao.svg" width="100%" alt="Linha do tempo da formação: Segurança do Trabalho (técnico, 02/2015–12/2016); Engenharia de Produção (bacharelado, 03/2015–12/2020); MBAs em Lean Seis Sigma, Ciências de Dados e Data Science e Analytics (02/2025–12/2026); Inteligência Artificial (bacharelado, 08/2026–previsão 12/2028)"/>
 </div>
 
 ---
