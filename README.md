@@ -6,8 +6,6 @@
 
 </div>
 
-<p align="right"><img src="./assets/btn-visitas.svg" height="26" alt="Visitas ao perfil" title="Visitas ao perfil"/></p>
-
 ---
 
 <!-- CERTS:START -->
@@ -132,3 +130,5 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 <sub>**JAIRO ANALYTICS** · LEARN · BUILD · INNOVATE</sub>
 
 </div>
+
+<p align="right"><img src="./assets/btn-visitas.svg" height="26" alt="Visitas ao perfil" title="Visitas ao perfil"/></p>
