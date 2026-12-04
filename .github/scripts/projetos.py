@@ -8,7 +8,7 @@ import urllib.request
 from collections import OrderedDict
 
 sys.path.insert(0, os.path.dirname(__file__))
-from hud_font import hud  # noqa: E402
+from hud_font import GLYPHS, hud  # noqa: E402
 
 OWNER = "jairoanalytics-maker"
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "projetos")
@@ -65,9 +65,13 @@ def porsche():
         familias[v["familia"]] = familias.get(v["familia"], 0) + v["receita"]
     lider = max(familias, key=familias.get)
     return {
+        "repo": repo,
+        "link": f"https://{OWNER}.github.io/{repo}/",
+        "alt": "Dashboard Porsche Sale — receita, pedidos, ticket médio e cancelamento",
+        "ao_vivo": True,
         "arquivo": "porsche",
         "nome": "DASHBOARD PORSCHE SALE",
-        "rotulo": "PROJETO 01 · ANALYTICS COMERCIAL",
+        "rotulo": "ANALYTICS COMERCIAL",
         "descricao": f"Painel de vendas interativo com D3.js, criado com agentes de IA. "
                      f"{len(vendas)} pedidos analisados · linha {lider} lidera a receita.",
         "kpis": [
@@ -80,6 +84,97 @@ def porsche():
         "techs": ["D3.js", "JavaScript", "HTML · CSS", "Agentes de IA", "GitHub Pages"],
         "atualizado": dt.date.fromisoformat(atual).strftime("%d/%m/%Y"),
     }
+
+
+IGNORAR = {OWNER.lower(), "certificacoes"}
+ESPECIAIS = {"dashboard_porsche_sale": porsche}
+
+
+def semanas(datas, n=26):
+    """commits por semana nas últimas n semanas."""
+    fim = dt.date.today()
+    out = [0] * n
+    for d in datas:
+        k = (fim - d).days // 7
+        if 0 <= k < n:
+            out[n - 1 - k] += 1
+    return out
+
+
+def generico(meta):
+    repo = meta["name"]
+    try:
+        commits = get(f"https://api.github.com/repos/{OWNER}/{repo}/commits?per_page=100")
+        datas = [dt.date.fromisoformat(c["commit"]["author"]["date"][:10]) for c in commits]
+    except Exception:  # noqa: BLE001
+        datas = []
+    try:
+        langs = get(f"https://api.github.com/repos/{OWNER}/{repo}/languages") or {}
+    except Exception:  # noqa: BLE001
+        langs = {}
+    criado = dt.date.fromisoformat(meta["created_at"][:10])
+    dias = max((dt.date.today() - criado).days, 1)
+    sem = semanas(datas)
+    acum, t = [], 0
+    for v in sem:
+        t += v
+        acum.append(t)
+    principal = max(langs, key=langs.get) if langs else (meta.get("language") or "—")
+    site = meta.get("homepage") or (f"https://{OWNER}.github.io/{repo}/" if meta.get("has_pages") else "")
+    nome = re.sub(r"[_\-]+", " ", repo).upper()
+    nome = "".join(ch for ch in nome if ch in GLYPHS)
+    topicos = meta.get("topics") or []
+    return {
+        "repo": repo,
+        "arquivo": re.sub(r"[^a-z0-9]+", "-", repo.lower()).strip("-"),
+        "nome": nome,
+        "rotulo": (topicos[0].replace("-", " ").upper() if topicos else (principal or "PROJETO").upper()),
+        "descricao": (meta.get("description") or "Projeto em desenvolvimento.")[:110],
+        "kpis": [
+            ("COMMITS", f"{len(datas)}{'+' if len(datas) >= 100 else ''}", sem or [0, 0]),
+            ("LINGUAGEM", principal[:12], acum or [0, 0]),
+            ("DIAS DE PROJETO", f"{dias}", [i for i in range(len(sem))] or [0, 1]),
+            ("ESTRELAS", f"{meta.get('stargazers_count', 0)}", sem[::-1] or [0, 0]),
+        ],
+        "langs": langs or {principal: 1},
+        "techs": ([t.replace("-", " ") for t in topicos][:5] or list(langs)[:5]),
+        "atualizado": dt.date.fromisoformat(meta["pushed_at"][:10]).strftime("%d/%m/%Y"),
+        "link": site or f"https://github.com/{OWNER}/{repo}",
+        "alt": f"{repo} — {meta.get('description') or 'projeto'}",
+        "ao_vivo": bool(site),
+    }
+
+
+def listar():
+    try:
+        repos = get(f"https://api.github.com/users/{OWNER}/repos?per_page=100&type=owner")
+    except Exception as e:  # noqa: BLE001
+        print(f"Sem lista de repositórios ({e}); usando só os especiais.", file=sys.stderr)
+        return [f() for f in ESPECIAIS.values()]
+    repos = [r for r in repos if not r["fork"] and not r["archived"] and not r["private"]
+             and r["name"].lower() not in IGNORAR]
+    repos.sort(key=lambda r: r["created_at"])
+    out = []
+    for r in repos:
+        try:
+            out.append(ESPECIAIS[r["name"]]() if r["name"] in ESPECIAIS else generico(r))
+        except Exception as e:  # noqa: BLE001
+            print(f"{r['name']}: {e}", file=sys.stderr)
+    return out
+
+
+def bloco(projetos):
+    linhas = ["<!-- PROJETOS:START -->", '<div align="center">', ""]
+    for p in projetos:
+        linhas.append(f'<a href="{p["link"]}"><img src="./assets/projetos/{p["arquivo"]}.svg" width="100%" '
+                      f'alt="{p["alt"]}"/></a>')
+        links = []
+        if p["ao_vivo"]:
+            links.append(f'🔗 <a href="{p["link"]}">Ver ao vivo</a>')
+        links.append(f'💻 <a href="https://github.com/{OWNER}/{p["repo"]}">Código no GitHub</a>')
+        linhas += ["", f"<sub>{' · '.join(links)}</sub>", "", "<br/>", ""]
+    linhas += ["</div>", "<!-- PROJETOS:END -->"]
+    return "\n".join(linhas)
 
 
 def money(v):
@@ -168,13 +263,17 @@ def svg(p):
          f'<rect x="12" y="12" width="{W - 24}" height="{H - 24}" rx="16" fill="none" stroke="#5ee7f9" stroke-opacity=".16"/>']
 
     # cabeçalho
-    o.append(f'<text x="36" y="48" fill="#5ee7f9" font-size="10.5" letter-spacing="2.4">{p["rotulo"]}</text>')
-    paths, _ = hud(p["nome"], 36, 62, 22, 0.42, nse=False)
+    o.append(f'<text x="36" y="48" fill="#5ee7f9" font-size="10.5" letter-spacing="2.4">PROJETO {p["num"]:02d} · {p["rotulo"]}</text>')
+    cap = 22
+    while cap > 12 and hud(p["nome"], 0, 0, cap, 0.42, nse=False)[1] > W - 260:
+        cap -= 1
+    paths, _ = hud(p["nome"], 36, 62 + (22 - cap) / 2, cap, 0.42, nse=False)
     o.append('<g fill="none" stroke="#eef9ff" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" '
              f'filter="url(#glow)">{"".join(paths)}</g>')
     o.append(f'<text x="36" y="118" fill="#9dbbd0" font-size="13">{p["descricao"]}</text>')
     # selo "ao vivo"
-    o.append(f'<rect x="{W - 196}" y="34" width="160" height="30" rx="15" fill="#22d3ee" fill-opacity=".10" '
+    if p.get("ao_vivo"):
+        o.append(f'<rect x="{W - 196}" y="34" width="160" height="30" rx="15" fill="#22d3ee" fill-opacity=".10" '
              f'stroke="#5ee7f9" stroke-opacity=".5"/>'
              f'<circle cx="{W - 178}" cy="49" r="4" fill="#34d399"><animate attributeName="opacity" values="1;.25;1" '
              f'dur="1.6s" repeatCount="indefinite"/></circle>'
@@ -211,18 +310,23 @@ def svg(p):
                  f'<text x="{cx + cw / 2:.1f}" y="{yb + 26}" text-anchor="middle" fill="#d9f6ff" font-size="11">{t}</text>')
         cx += cw + 8
     o.append(f'<text x="{W - 36}" y="{yb + 60}" text-anchor="end" fill="#5d7f98" font-size="10.5" '
-             f'letter-spacing="1">ATUALIZADO EM {p["atualizado"]} · CLIQUE PARA ABRIR O PAINEL ↗</text>')
+             f'letter-spacing="1">ATUALIZADO EM {p["atualizado"]} · CLIQUE PARA ABRIR ↗</text>')
     o.append('</g></svg>')
     return "\n".join(o)
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for f in (porsche,):
-        p = f()
+    projetos = listar()
+    for i, p in enumerate(projetos, 1):
+        p["num"] = i
         with open(os.path.join(OUT, f"{p['arquivo']}.svg"), "w") as fh:
             fh.write(svg(p))
         print("OK:", p["arquivo"])
+    readme = os.path.join(os.path.dirname(__file__), "..", "..", "README.md")
+    r = open(readme).read()
+    r = re.sub(r"<!-- PROJETOS:START -->.*?<!-- PROJETOS:END -->", lambda m: bloco(projetos), r, flags=re.S)
+    open(readme, "w").write(r)
 
 
 if __name__ == "__main__":

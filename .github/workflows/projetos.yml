@@ -2,7 +2,7 @@ name: Projetos em destaque
 
 on:
   schedule:
-    - cron: "23 9 * * *"   # 1x por dia
+    - cron: "23 */6 * * *"   # 4x por dia: projetos novos entram sozinhos
   workflow_dispatch:
   push:
     branches: [main]
@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/projetos assets/formacao.svg
+          git add README.md assets/projetos assets/formacao.svg
           git diff --cached --quiet || git commit -m "Projetos: atualiza cartões"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push && break

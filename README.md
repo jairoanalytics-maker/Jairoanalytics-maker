@@ -109,13 +109,17 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 <a name="projetos"><img src="./assets/titulos/projetos.svg" width="100%" alt="Projetos em destaque"/></a>
 
+<!-- PROJETOS:START -->
 <div align="center">
 
 <a href="https://jairoanalytics-maker.github.io/dashboard_porsche_sale/"><img src="./assets/projetos/porsche.svg" width="100%" alt="Dashboard Porsche Sale — receita, pedidos, ticket médio e cancelamento"/></a>
 
-<sub>🔗 <a href="https://jairoanalytics-maker.github.io/dashboard_porsche_sale/">Ver painel ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/dashboard_porsche_sale">Código no GitHub</a></sub>
+<sub>🔗 <a href="https://jairoanalytics-maker.github.io/dashboard_porsche_sale/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/dashboard_porsche_sale">Código no GitHub</a></sub>
+
+<br/>
 
 </div>
+<!-- PROJETOS:END -->
 
 ---
 
