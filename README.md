@@ -16,6 +16,7 @@
 <img src="./assets/selos/grupo-ti.svg" width="100%" alt="Tecnologia da Informação"/>
 
 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-data-science-e-ia.pdf"><img src="./assets/selos/data-science-e-ia.svg" width="9%" alt="Fundamentos de Data Science e Inteligência Artificial — Data Science Academy" title="Fundamentos de Data Science e Inteligência Artificial — Data Science Academy"/></a>
+<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-engenharia-de-dados.pdf"><img src="./assets/selos/engenharia-de-dados.svg" width="9%" alt="Fundamentos de Engenharia de Dados — Data Science Academy" title="Fundamentos de Engenharia de Dados — Data Science Academy"/></a>
 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fm2s-power-bi.pdf"><img src="./assets/selos/power-bi.svg" width="9%" alt="Power BI — FM2S Educação e Consultoria" title="Power BI — FM2S Educação e Consultoria"/></a>
 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-fundamentos-da-ia-moderna.pdf"><img src="./assets/selos/fundamentos-da-ia-moderna.svg" width="9%" alt="Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes — DIO" title="Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes — DIO"/></a>
 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-dashboard-porsche-agentes-de-ia.pdf"><img src="./assets/selos/dashboard-com-agentes-de-ia.svg" width="9%" alt="Criando uma Dashboard da Porsche com Agentes de IA — DIO" title="Criando uma Dashboard da Porsche com Agentes de IA — DIO"/></a>
@@ -72,7 +73,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 <div align="center">
 
-<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-todos.svg" width="100%" alt="Painel de performance — Todas as áreas: 17 certificações, 175 horas"/></a>
+<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-todos.svg" width="100%" alt="Painel de performance — Todas as áreas: 18 certificações, 199 horas"/></a>
 
 <br/>
 
@@ -81,7 +82,7 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 <details>
 <summary><a name="filtro-ti"><img src="./assets/painel/filtro-ti.svg" height="44" alt="Filtro: Tecnologia da Informação"/></a></summary>
 <br/>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-ti.svg" width="100%" alt="Painel de performance — Tecnologia da Informação: 7 certificações, 48 horas"/></a>
+<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-ti.svg" width="100%" alt="Painel de performance — Tecnologia da Informação: 8 certificações, 72 horas"/></a>
 </details>
 
 <details>
