@@ -874,6 +874,8 @@
 <g opacity="1"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.1957;0.2314;1" dur="14.0s" repeatCount="indefinite"/>
 <rect x="906.0" y="112.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 06/12/2026</title>
 </rect>
+<rect x="906.0" y="128.0" width="12.5" height="12.5" rx="3.2" fill="#0c1a2b" fill-opacity=".7" stroke="#5ee7f9" stroke-opacity=".07"><title>0 contribuições em 07/12/2026</title>
+</rect>
 </g>
 <rect x="-46" y="106" width="120" height="120" fill="url(#sweep)"><animate attributeName="x" values="-46;-46;922;922" keyTimes="0;0.3571;0.6429;1" dur="14.0s" repeatCount="indefinite"/></rect>
 <line x1="32" y1="240" x2="928" y2="240" stroke="#5ee7f9" stroke-opacity=".10"/>
