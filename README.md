@@ -1,3 +1,5 @@
+[🇧🇷 Português](README.md) | [🇺🇸 English](README.en.md)
+
 <div align="center">
 
 <img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael" width="100%"/>
