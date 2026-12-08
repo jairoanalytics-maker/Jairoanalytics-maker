@@ -86,8 +86,63 @@ def porsche():
     }
 
 
+# ------------------------------------------------------------------ dados do painel de tráfego
+def trafego():
+    repo = "painel_trafego"
+    src = os.environ.get("TRAFEGO_DADOS")
+    txt = open(src).read() if src else get(
+        f"https://raw.githubusercontent.com/{OWNER}/{repo}/main/painel_trafego.html", js=False)
+    reg = json.loads(re.search(r"const DATA\s*=\s*(\[.*?\])\s*;", txt, re.S).group(1))
+    m = re.search(r"const VIDEO\s*=\s*\{[^}]*\btotal:(\d+)", txt)
+    total_video = int(m.group(1)) if m else len(reg)
+    n = len(reg)
+    janela = max(r["tempo_s"] for r in reg) or 1
+    exc = sum(1 for r in reg if r["excesso_velocidade"])
+    # séries em janelas de 5 s
+    nb = max(1, round(janela / 5))
+    por_bin = [0] * nb
+    exc_bin = [0] * nb
+    for r in reg:
+        k = min(nb - 1, int(r["tempo_s"] // 5))
+        por_bin[k] += 1
+        exc_bin[k] += r["excesso_velocidade"]
+    acum, t = [], 0
+    for v in por_bin:
+        t += v
+        acum.append(t)
+    try:
+        meta = get(f"https://api.github.com/repos/{OWNER}/{repo}")
+        langs = get(f"https://api.github.com/repos/{OWNER}/{repo}/languages") or {"HTML": 1}
+        atual = meta["pushed_at"][:10]
+        site = meta.get("homepage") or (f"https://{OWNER}.github.io/{repo}/" if meta.get("has_pages") else "")
+    except Exception as e:  # noqa: BLE001
+        print(f"API indisponível: {e}", file=sys.stderr)
+        langs, atual, site = {"HTML": 42378}, dt.date.today().isoformat(), ""
+    confere = min(n, total_video) / max(n, total_video) * 100
+    return {
+        "repo": repo,
+        "link": site or f"https://github.com/{OWNER}/{repo}",
+        "alt": "Painel de Tráfego — contagem, fluxo, excesso de velocidade e validação contra o vídeo",
+        "ao_vivo": bool(site),
+        "arquivo": "painel-trafego",
+        "nome": "PAINEL DE TRÁFEGO",
+        "rotulo": "VISÃO COMPUTACIONAL",
+        "descricao": f"Auditoria de um detector de veículos em rodovia: {n} registros em "
+                     f"{janela:.0f} s, contagem validada contra o vídeo e diagnóstico de calibração.",
+        "kpis": [
+            ("VEÍCULOS CONTADOS", f"{n}", acum),
+            ("FLUXO MÉDIO", f"{n / janela * 60:.0f}/min", por_bin),
+            ("EXCESSO > 80 KM/H", f"{exc / n * 100:.0f}%", exc_bin),
+            ("CONTAGEM × VÍDEO", f"{confere:.0f}%", acum),
+        ],
+        "langs": langs,
+        "techs": ["Visão computacional", "Rastreamento", "JavaScript", "SVG", "HTML · CSS"],
+        "atualizado": dt.date.fromisoformat(atual).strftime("%d/%m/%Y"),
+    }
+
+
 IGNORAR = {OWNER.lower(), "certificacoes"}
-ESPECIAIS = {"dashboard_porsche_sale": porsche}
+ESPECIAIS = {"dashboard_porsche_sale": porsche, "painel_trafego": trafego}
 
 
 def semanas(datas, n=26):
