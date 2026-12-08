@@ -88,10 +88,10 @@ def porsche():
 
 # ------------------------------------------------------------------ dados do painel de tráfego
 def trafego():
-    repo = "painel_trafego"
+    repo = "painel-trafego"
     src = os.environ.get("TRAFEGO_DADOS")
     txt = open(src).read() if src else get(
-        f"https://raw.githubusercontent.com/{OWNER}/{repo}/main/painel_trafego.html", js=False)
+        f"https://raw.githubusercontent.com/{OWNER}/{repo}/main/index.html", js=False)
     reg = json.loads(re.search(r"const DATA\s*=\s*(\[.*?\])\s*;", txt, re.S).group(1))
     m = re.search(r"const VIDEO\s*=\s*\{[^}]*\btotal:(\d+)", txt)
     total_video = int(m.group(1)) if m else len(reg)
@@ -125,6 +125,8 @@ def trafego():
         "alt": "Painel de Tráfego — contagem, fluxo, excesso de velocidade e validação contra o vídeo",
         "ao_vivo": bool(site),
         "arquivo": "painel-trafego",
+        "gif": "painel-trafego.gif",
+        "gif_alt": "Vídeo do monitoramento: detecção, rastreamento e velocidade dos veículos na rodovia",
         "nome": "PAINEL DE TRÁFEGO",
         "rotulo": "VISÃO COMPUTACIONAL",
         "descricao": f"Auditoria de um detector de veículos em rodovia: {n} registros em "
@@ -142,7 +144,7 @@ def trafego():
 
 
 IGNORAR = {OWNER.lower(), "certificacoes"}
-ESPECIAIS = {"dashboard_porsche_sale": porsche, "painel_trafego": trafego}
+ESPECIAIS = {"dashboard_porsche_sale": porsche, "painel-trafego": trafego}
 
 
 def semanas(datas, n=26):
@@ -223,6 +225,9 @@ def bloco(projetos):
     for p in projetos:
         linhas.append(f'<a href="{p["link"]}"><img src="./assets/projetos/{p["arquivo"]}.svg" width="100%" '
                       f'alt="{p["alt"]}"/></a>')
+        if p.get("gif"):
+            linhas += ["", f'<a href="{p["link"]}"><img src="./assets/projetos/{p["gif"]}" width="100%" '
+                           f'alt="{p.get("gif_alt", p["alt"])}"/></a>']
         links = []
         if p["ao_vivo"]:
             links.append(f'🔗 <a href="{p["link"]}">Ver ao vivo</a>')

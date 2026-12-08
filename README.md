@@ -138,9 +138,11 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 <br/>
 
-<a href="https://github.com/jairoanalytics-maker/painel-trafego"><img src="./assets/projetos/painel-trafego.svg" width="100%" alt="painel-trafego — projeto"/></a>
+<a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/painel-trafego.svg" width="100%" alt="Painel de Tráfego — contagem, fluxo, excesso de velocidade e validação contra o vídeo"/></a>
 
-<sub>💻 <a href="https://github.com/jairoanalytics-maker/painel-trafego">Código no GitHub</a></sub>
+<a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/painel-trafego.gif" width="100%" alt="Vídeo do monitoramento: detecção, rastreamento e velocidade dos veículos na rodovia"/></a>
+
+<sub>🔗 <a href="https://jairoanalytics-maker.github.io/painel-trafego/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/painel-trafego">Código no GitHub</a></sub>
 
 <br/>
 
