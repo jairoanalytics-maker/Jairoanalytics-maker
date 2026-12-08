@@ -7,7 +7,6 @@
 </div>
 
 ---
-README.en.md
 <!-- CERTS:START -->
 <a name="certificacoes"><img src="./assets/titulos/certificacoes.svg" width="100%" alt="Certificações"/></a>
 
