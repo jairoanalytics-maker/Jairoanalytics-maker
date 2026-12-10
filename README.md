@@ -152,6 +152,12 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 <br/>
 
+<a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/"><img src="./assets/projetos/optimizar.svg" width="100%" alt="OPTIMIZAR — projeto"/></a>
+
+<sub>🔗 <a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/OPTIMIZAR">Código no GitHub</a></sub>
+
+<br/>
+
 </div>
 <!-- PROJETOS:END -->
 
