@@ -146,6 +146,12 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 <br/>
 
+<a href="https://jairoanalytics-maker.github.io/guia-ia/"><img src="./assets/projetos/guia-ia.svg" width="100%" alt="guia-ia — Reuni mais de 1000 ferramentas de Inteligência Artificial em um só lugar, organizadas por categoria, para você encontrar a solução certa para o seu projeto ou negócio. "/></a>
+
+<sub>🔗 <a href="https://jairoanalytics-maker.github.io/guia-ia/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/guia-ia">Código no GitHub</a></sub>
+
+<br/>
+
 </div>
 <!-- PROJETOS:END -->
 
