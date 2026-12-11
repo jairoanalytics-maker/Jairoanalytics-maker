@@ -2,7 +2,6 @@
 
 Gera:
   assets/stack.svg               "Do dado bruto à decisão." — pipeline de ferramentas
-  assets/dashboards/cabecalho.svg  cabeçalho dos dashboards (projetos da jornada)
   assets/ferramentas.svg         faixa "Ferramentas e métodos" correndo sozinha
   assets/fechamento.svg          "o que eu entrego" — fechamento do perfil
 
@@ -175,14 +174,6 @@ def stack():
 
 
 # ------------------------------------------------------------------ projetos (cabeçalho)
-def cab_dashboards():
-    """cabeçalho dos dashboards — os projetos da jornada, como no site."""
-    W, H = 1200, 200
-    o = [painel(W, H), cabecalho("// projetos", "Meus projetos, desenvolvidos", "durante minha jornada.",
-                                  "Painéis de vendas, estoque, qualidade e manutenção, e um app de planejamento de paradas.")]
-    return svg(W, H, "Meus projetos, desenvolvidos durante minha jornada.", "".join(o))
-
-
 # ------------------------------------------------------------------ faixa de ferramentas
 FERRAMENTAS = [  # (nome, destaque em itálico azul?) — mesma ordem do site
     ("Python", False), ("SQL", True), ("Power BI", False), ("FMEA", True), ("TOTVS Protheus", False),
@@ -263,7 +254,7 @@ def fechamento():
 
 def main():
     for rel, fn in (("assets/stack.svg", stack),
-                    ("assets/dashboards/cabecalho.svg", cab_dashboards), ("assets/ferramentas.svg", ferramentas),
+                    ("assets/ferramentas.svg", ferramentas),
                     ("assets/fechamento.svg", fechamento)):
         with open(os.path.join(ROOT, rel), "w") as f:
             f.write(fn())
