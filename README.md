@@ -62,7 +62,7 @@
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 6. projetos -->
-<p align="center"><img src="./assets/projetos/cabecalho.svg" width="100%" alt="Meus projetos, desenvolvidos durante minha jornada."/></p>
+<p align="center"><img src="./assets/projetos/cabecalho.svg" width="100%" alt="Projetos recentes: feitos agora, no ar e evoluindo."/></p>
 
 <!-- PROJETOS:START -->
 <p align="center">
@@ -81,6 +81,8 @@
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 7. dashboards -->
+<p align="center"><img src="./assets/dashboards/cabecalho.svg" width="100%" alt="Meus projetos, desenvolvidos durante minha jornada."/></p>
+
 <div align="center">
 
 <a href="https://jairoanalytics-maker.github.io/jaironatanael/#projetos"><img src="./assets/dashboards/vitrine.svg" width="100%" alt="Dashboards de Vendas, Estoque, Qualidade e Manutenção e o app Marco de planejamento de paradas — clique para explorar no portfólio"/></a>

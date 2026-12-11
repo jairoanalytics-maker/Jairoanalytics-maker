@@ -104,11 +104,13 @@ def _primario(x, y, w, h, texto, cor):
     """pílula clara com a seta num círculo escuro que 'cutuca', e um brilho passando (botão do site)."""
     r = h / 2
     cx = x + w - r
+    k = .364 * (y + r)
     return (f'<clipPath id="bp"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/></clipPath>'
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="url(#claro)"/>'
-            f'<rect x="{x - 60}" y="{y}" width="40" height="{h}" fill="{cor}" fill-opacity=".35" transform="skewX(-20)" '
-            f'clip-path="url(#bp)"><animate attributeName="x" values="{x - 60};{x + w + 40};{x + w + 40}" '
-            f'keyTimes="0;.3;1" dur="5s" repeatCount="indefinite"/></rect>'
+            # skewX empurra a faixa para a esquerda conforme a altura: compensa com k
+            f'<g clip-path="url(#bp)"><rect x="{x - 60 + k:.0f}" y="{y}" width="40" height="{h}" fill="{cor}" fill-opacity=".35" transform="skewX(-20)">'
+            f'<animate attributeName="x" values="{x - 60 + k:.0f};{x + w + 40 + k:.0f};{x + w + 40 + k:.0f}" '
+            f'keyTimes="0;.3;1" dur="5s" repeatCount="indefinite"/></rect></g>'
             f'<text x="{x + 20}" y="{y + h / 2 + 5.5}" font-size="15.5" font-weight="600" fill="#0b1422">{esc(texto)}</text>'
             f'<circle cx="{cx - 2}" cy="{y + r}" r="{r - 5}" fill="#0b1422"/>'
             f'<g><path d="M{cx - 6} {y + r + 4} L{cx + 2} {y + r - 4} M{cx - 4} {y + r - 4} H{cx + 2} V{y + r + 2}" '
