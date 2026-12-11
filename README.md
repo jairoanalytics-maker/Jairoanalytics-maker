@@ -1,6 +1,6 @@
 <img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 1. quem sou eu -->
 <div align="center">
@@ -17,7 +17,7 @@
 
 </div>
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 2. onde atuo -->
 <div align="center">
@@ -26,7 +26,7 @@
 
 </div>
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 3. formação -->
 <div align="center">
@@ -35,7 +35,7 @@
 
 </div>
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 4. habilidades e ferramentas -->
 <div align="center">
@@ -44,7 +44,7 @@
 
 </div>
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 5. certificações -->
 <!-- CERTS:START -->
@@ -55,7 +55,7 @@
 </div>
 <!-- CERTS:END -->
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 6. projetos -->
 <!-- PROJETOS:START -->
@@ -74,7 +74,7 @@
 <p align="center"><sub>Lado esquerdo do card abre o projeto · lado direito abre o código</sub></p>
 <!-- PROJETOS:END -->
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 7. dashboards -->
 <div align="center">
@@ -83,7 +83,7 @@
 
 </div>
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 8. atividade no GitHub -->
 <div align="center">
@@ -92,7 +92,7 @@
 
 </div>
 
----
+<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <div align="center">
 
