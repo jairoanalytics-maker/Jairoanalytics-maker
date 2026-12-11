@@ -1,5 +1,3 @@
-[🇧🇷 Português](README.md) | [🇺🇸 English](README.en.md)
-
 <img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
 
 ---
