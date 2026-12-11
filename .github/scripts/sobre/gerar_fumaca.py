@@ -36,12 +36,12 @@ base = ruido(380)
 f = cv2.remap(base, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 f = cv2.GaussianBlur(f, (0, 0), 6)
 f = (f - f.min()) / (f.max() - f.min())
-f = np.clip((f - .25) / .75, 0, 1) ** 1.7            # mais contraste: fundo escuro, fumaça clara
+f = np.clip((f - .18) / .7, 0, 1) ** 1.45            # mais contraste: fundo escuro, fumaça clara
 
 paleta = np.array([[2, 4, 10], [21, 52, 93], [49, 101, 158], [99, 164, 224]], np.float32)  # RGB
 pos = np.array([0, .45, .78, 1.0], np.float32)
 rgb = np.stack([np.interp(f, pos, paleta[:, c]) for c in range(3)], -1)
-rgb *= .92                                            # mais escuro, como no site
+rgb *= 1.08                                            # brilho geral da fumaça
 img = np.clip(rgb, 0, 255).astype(np.uint8)
 cv2.imwrite(os.path.join(AQUI, "fumaca.jpg"), cv2.cvtColor(img, cv2.COLOR_RGB2BGR),
             [cv2.IMWRITE_JPEG_QUALITY, 72, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
