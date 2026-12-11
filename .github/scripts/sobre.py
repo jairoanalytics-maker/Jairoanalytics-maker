@@ -97,8 +97,8 @@ def chip(i, texto, tipo, cor, x, y):
             f'</g>')
 
 
-def foto_uri():
-    with open(os.path.join(AQUI, "sobre", "foto.jpg"), "rb") as f:
+def foto_uri(nome="foto.jpg"):
+    with open(os.path.join(AQUI, "sobre", nome), "rb") as f:
         return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
 
 
@@ -245,8 +245,15 @@ def hero():
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 40}" fill="url(#halo)">'
              f'<animate attributeName="opacity" values=".6;1;.6" dur="4s" repeatCount="indefinite"/></circle>')
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 14}" fill="#0b1a30" stroke="#9fc3f0" stroke-opacity=".16"/>')
-    o.append(f'<image href="{foto_uri()}" x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" '
-             f'clip-path="url(#fc)" preserveAspectRatio="xMidYMid slice"/>')
+    # olho de IA no círculo, com um brilho atravessando em diagonal de tempos em tempos
+    o.append(f'<image href="{foto_uri("olho.jpg")}" x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" '
+             f'clip-path="url(#fc)" preserveAspectRatio="xMidYMid slice"/>'
+             f'<defs><linearGradient id="br" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+             f'<stop offset=".5" stop-color="#eaf4ff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>'
+             f'</linearGradient></defs><g clip-path="url(#fc)"><g transform="rotate(-30 {cx} {cy})">'
+             f'<rect x="{cx - 2 * r}" y="{cy - 2 * r}" width="70" height="{4 * r}" fill="url(#br)">'
+             f'<animate attributeName="x" values="{cx - 2 * r};{cx + 2 * r};{cx + 2 * r}" keyTimes="0;.35;1" dur="5s" '
+             f'repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;0 0 1 1"/></rect></g></g>')
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{AZUL}" stroke-width="4"/>')
     o.append(f'<rect x="{cx - 62}" y="{cy + r - 4}" width="124" height="34" rx="17" fill="#0b1626" '
              f'stroke="#9fc3f0" stroke-opacity=".3"/><circle cx="{cx - 42}" cy="{cy + r + 13}" r="4.5" fill="#4ade80">'
