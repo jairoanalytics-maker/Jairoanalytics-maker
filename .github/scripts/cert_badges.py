@@ -349,7 +349,7 @@ def main():
     block = ("<!-- CERTS:START -->\n<div align=\"center\">\n\n"
              f'<a href="{REPO}"><img src="./assets/selos/vitrine.svg" width="100%" alt="{n} certificações: '
              + html.escape(", ".join(c.get("curto") or c.get("titulo", "") for c in certs)) + '"/></a>\n\n'
-             "<details>\n<summary><b>📂 Abrir um certificado</b></summary>\n<br/>\n\n"
+             "<details>\n<summary><img src=\"./assets/botoes/certificados.svg\" height=\"44\" alt=\"Abrir um certificado\"/></summary>\n<br/>\n\n"
              + "\n".join(links) +
              "\n</details>\n\n</div>\n<!-- CERTS:END -->")
     readme = os.path.join(ROOT, "README.md")

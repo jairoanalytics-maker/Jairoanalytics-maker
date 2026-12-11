@@ -118,7 +118,7 @@ def vitrine():
 
     # ---------- janela com as prévias
     o.append(f'<rect x="{wx - 1}" y="{wy - 1}" width="{ww + 2}" height="{wh + 2}" rx="17" fill="#0b1422"/>')
-    o.append(f'<g clip-path="url(#jw)">')
+    o.append('<g clip-path="url(#jw)">')
     for i, (arq, titulo, *_r) in enumerate(PAINEIS):
         a, b = i / n, (i + 1) / n
         if i == 0:
@@ -138,11 +138,22 @@ def vitrine():
     fy = wy + wh + 40
     o.append(f'<text x="{wx}" y="{fy}" font-family="{MONO}" font-size="13" fill="#5d7390">'
              'projetos demonstrativos · dados de exemplo</text>')
-    bw = 228
-    o.append(f'<rect x="{wx + ww - bw}" y="{fy - 27}" width="{bw}" height="42" rx="21" fill="#f3f7fc"/>'
-             f'<text x="{wx + ww - bw + 26}" y="{fy}" font-size="16" font-weight="600" fill="#0b1422">Explorar no portfólio</text>'
-             f'<path d="M{wx + ww - 34} {fy - 1} L{wx + ww - 26} {fy - 9} M{wx + ww - 32} {fy - 10} H{wx + ww - 25} V{fy - 3}" '
-             f'stroke="#0b1422" stroke-width="2" fill="none" stroke-linecap="round"/>')
+    # botão no estilo do portfólio: pílula clara, seta num círculo escuro que "cutuca", brilho passando
+    bw, bh = 252, 46
+    bx, by = wx + ww - bw, fy - 31
+    o.append(f'<defs><linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/>'
+             f'<stop offset="1" stop-color="#cfe2ff"/></linearGradient><clipPath id="bc"><rect x="{bx}" y="{by}" '
+             f'width="{bw}" height="{bh}" rx="{bh / 2}"/></clipPath></defs>'
+             f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="url(#bt)"/>'
+             f'<rect x="{bx - 60}" y="{by}" width="44" height="{bh}" fill="#7ab2ff" fill-opacity=".35" '
+             f'transform="skewX(-20)" clip-path="url(#bc)"><animate attributeName="x" values="{bx - 60};{bx + bw + 40};'
+             f'{bx + bw + 40}" keyTimes="0;.28;1" dur="5s" repeatCount="indefinite"/></rect>'
+             f'<text x="{bx + 24}" y="{by + 29}" font-size="16" font-weight="600" fill="#0b1422">Explorar no portfólio</text>'
+             f'<circle cx="{bx + bw - 25}" cy="{by + bh / 2}" r="16" fill="#0b1422"/>'
+             f'<g><path d="M{bx + bw - 30} {by + bh / 2 + 5} L{bx + bw - 20} {by + bh / 2 - 5} M{bx + bw - 28} '
+             f'{by + bh / 2 - 5} H{bx + bw - 20} V{by + bh / 2 + 3}" stroke="#f3f7fc" stroke-width="2" fill="none" '
+             f'stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" '
+             f'type="translate" values="0 0;2.5 -2.5;0 0;0 0" keyTimes="0;.12;.24;1" dur="3.2s" repeatCount="indefinite"/></g>')
     o.append('</svg>')
     return "\n".join(o)
 

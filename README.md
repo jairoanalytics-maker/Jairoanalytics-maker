@@ -9,6 +9,14 @@
 
 <a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/sobre/hero.svg" width="100%" alt="Jairo Natanael — Engenheiro de Produção com experiência em supervisão de manutenção, melhoria contínua e análise de dados. Confiabilidade na operação. Decisões com dados."/></a>
 
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/#carta"><img src="./assets/botoes/carta.svg" height="44" alt="Ler carta de apresentação"/></a>
+<a href="mailto:jairoanalytics@gmail.com"><img src="./assets/botoes/contato.svg" height="44" alt="Entrar em contato"/></a>
+<br/>
+<a href="https://www.linkedin.com/in/jairo-natanael-dos-santos-1bb65a453/"><img src="./assets/botoes/linkedin.svg" height="44" alt="LinkedIn"/></a>
+<a href="https://github.com/jairoanalytics-maker"><img src="./assets/botoes/github.svg" height="44" alt="GitHub"/></a>
+<a href="mailto:jairoanalytics@gmail.com"><img src="./assets/botoes/email.svg" height="44" alt="E-mail"/></a>
+<a href="https://wa.me/5562994106767"><img src="./assets/botoes/whatsapp.svg" height="44" alt="WhatsApp"/></a>
+
 </div>
 
 ---
@@ -47,7 +55,7 @@
 <a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/selos/vitrine.svg" width="100%" alt="18 certificações: Data Science e IA, Engenharia de Dados, Power BI, Fundamentos da IA Moderna, Dashboard com Agentes de IA, IA Generativa e ChatGPT, Java com IA, Git e GitHub, Lean Seis Sigma Green Belt, Gestão de Processos, Programa 5S, OEE, SMED Setup Rápido, Comunicação Assertiva, Tratamento de Não Conformidades, Elements of AI, Visual Data Science, Visual Exploration of Data · L1"/></a>
 
 <details>
-<summary><b>📂 Abrir um certificado</b></summary>
+<summary><img src="./assets/botoes/certificados.svg" height="44" alt="Abrir um certificado"/></summary>
 <br/>
 
 <b>Tecnologia da Informação</b><br/>
@@ -126,4 +134,4 @@
 
 </div>
 
-<p align="right"><img src="./assets/btn-visitas.svg" height="26" alt="Visitas ao perfil" title="Visitas ao perfil"/></p>
+<p align="center"><img src="./assets/btn-visitas.svg" height="36" alt="Visitas ao perfil" title="Visitas ao perfil"/></p>
