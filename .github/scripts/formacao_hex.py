@@ -42,7 +42,7 @@ AREAS = [
       "Green Belt e Black Belt.",
       "Análise de causa raiz, redução de desperdícios e melhoria contínua."],
      ["DMAIC", "PDCA", "Kaizen", "5S", "SIPOC", "VSM", "Black Belt"]),
-    ("Gestão da|Manutenção", "chave", "#22d3ee", "Concluído", "Gestão da Manutenção",
+    ("Gestão da|Manutenção", "chave", "#5b9cf0", "Concluído", "Gestão da Manutenção",
      "MBA · FM2S Educação e Consultoria · 2026",
      "Confiabilidade e disponibilidade dos ativos, todos os dias.",
      ["Planejamento e Controle da Manutenção (PCM).",
@@ -122,12 +122,12 @@ def svg():
          '</defs>',
          f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="#04070d"/>'
          f'<rect width="{W}" height="{H}" fill="url(#gw)"/></g>',
-         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>']
+         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#7ab2ff" stroke-opacity=".16" stroke-width="2"/>']
 
     # título
-    o.append(f'<rect x="40" y="34" width="150" height="30" rx="15" fill="none" stroke="#9fc3f0" stroke-opacity=".3"/>'
+    o.append(f'<rect x="40" y="34" width="124" height="30" rx="15" fill="none" stroke="#9fc3f0" stroke-opacity=".3"/>'
              f'<path d="M58 44 l5 5 l-5 5 l-5 -5 Z" fill="{AZUL}"/>'
-             f'<text x="72" y="54" font-family="{MONO}" font-size="13" fill="#9fc3f0">06 // formação</text>'
+             f'<text x="72" y="54" font-family="{MONO}" font-size="13" fill="#9fc3f0">// formação</text>'
              f'<text x="38" y="118" font-size="42" font-weight="300" letter-spacing="-1" fill="#f3f7fc">'
              f'Formação multidisciplinar, <tspan fill="{AZUL}" font-style="italic" font-weight="500">um só objetivo.</tspan></text>')
 

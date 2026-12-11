@@ -17,7 +17,7 @@ SANS = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
 CICLO = 14.0
 LOOP = f'dur="{CICLO}s" repeatCount="indefinite"'
-NIVEIS = ["#0c1a2b", "#0b3d66", "#0f66b0", "#1e9bf0", "#5ee7f9"]
+NIVEIS = ["#0c1a2b", "#1d3f6e", "#2a5a9c", "#4f8fe0", "#7ab2ff"]
 MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
 
 
@@ -102,16 +102,16 @@ def svg(dias):
          '<stop offset="1" stop-color="#020408"/></linearGradient>',
          '<linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b2c" stop-opacity=".50"/>'
          '<stop offset="1" stop-color="#07101b" stop-opacity=".38"/></linearGradient>',
-         '<radialGradient id="blobc"><stop offset="0" stop-color="#22d3ee" stop-opacity=".22"/>'
-         '<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>',
-         '<radialGradient id="blobb"><stop offset="0" stop-color="#3b9eff" stop-opacity=".22"/>'
-         '<stop offset="1" stop-color="#3b9eff" stop-opacity="0"/></radialGradient>',
+         '<radialGradient id="blobc"><stop offset="0" stop-color="#5b9cf0" stop-opacity=".22"/>'
+         '<stop offset="1" stop-color="#5b9cf0" stop-opacity="0"/></radialGradient>',
+         '<radialGradient id="blobb"><stop offset="0" stop-color="#2f6fc0" stop-opacity=".22"/>'
+         '<stop offset="1" stop-color="#2f6fc0" stop-opacity="0"/></radialGradient>',
          '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" '
-         'fill="#5ee7f9" fill-opacity=".12"/></pattern>',
+         'fill="#7ab2ff" fill-opacity=".12"/></pattern>',
          '<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.6" result="b"/>'
          '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
-         '<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ee7f9" stop-opacity="0"/>'
-         '<stop offset=".5" stop-color="#5ee7f9" stop-opacity=".16"/><stop offset="1" stop-color="#5ee7f9" stop-opacity="0"/>'
+         '<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ab2ff" stop-opacity="0"/>'
+         '<stop offset=".5" stop-color="#7ab2ff" stop-opacity=".16"/><stop offset="1" stop-color="#7ab2ff" stop-opacity="0"/>'
          '</linearGradient>',
          f'<clipPath id="clip"><rect x="0" y="0" width="{W}" height="{H}" rx="18"/></clipPath>',
          '</defs>',
@@ -120,18 +120,18 @@ def svg(dias):
          f'<ellipse cx="820" cy="260" rx="380" ry="200" fill="url(#blobb)"/>',
          f'<rect width="{W}" height="{H}" fill="url(#dots)"/>',
          f'<rect x="12" y="12" width="{W - 24}" height="{H - 24}" rx="16" fill="url(#card)" '
-         'stroke="#5ee7f9" stroke-opacity=".16"/>']
+         'stroke="#7ab2ff" stroke-opacity=".16"/>']
 
     # cabeçalho
-    o.append(f'<circle cx="38" cy="44" r="4" fill="#5ee7f9" filter="url(#glow)">'
+    o.append(f'<circle cx="38" cy="44" r="4" fill="#7ab2ff" filter="url(#glow)">'
              f'<animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>')
-    o.append(f'<text x="52" y="49" fill="#e6f6ff" font-size="15" font-weight="600" letter-spacing="2.4">'
+    o.append(f'<text x="52" y="49" fill="#f3f7fc" font-size="15" font-weight="600" letter-spacing="2.4">'
              f'ATIVIDADE NO GITHUB</text>')
-    o.append(f'<text x="52" y="69" fill="#7fa8c4" font-size="11.5" letter-spacing=".6">'
+    o.append(f'<text x="52" y="69" fill="#8fa6c4" font-size="11.5" letter-spacing=".6">'
              f'Contribuições dos últimos 12 meses · atualizado diariamente</text>')
-    o.append(f'<text x="{W - 36}" y="58" text-anchor="end" fill="#5ee7f9" font-size="34" font-weight="300" '
+    o.append(f'<text x="{W - 36}" y="58" text-anchor="end" fill="#7ab2ff" font-size="34" font-weight="300" '
              f'font-family="{MONO}" filter="url(#glow)">{total}</text>')
-    o.append(f'<text x="{W - 36}" y="76" text-anchor="end" fill="#7fa8c4" font-size="10" letter-spacing="1.6">'
+    o.append(f'<text x="{W - 36}" y="76" text-anchor="end" fill="#8fa6c4" font-size="10" letter-spacing="1.6">'
              f'CONTRIBUIÇÕES</text>')
 
     # meses e dias
@@ -144,11 +144,11 @@ def svg(dias):
         d = dt.date.fromisoformat(dias[idx]["date"])
         if d.month != ult_mes and (w * 7 - off) >= -6:
             if ult_mes is not None or d.day <= 7:
-                o.append(f'<text x="{X0 + w * P:.1f}" y="{Y0 - 10}" fill="#7fa8c4" font-size="10" '
+                o.append(f'<text x="{X0 + w * P:.1f}" y="{Y0 - 10}" fill="#8fa6c4" font-size="10" '
                          f'letter-spacing="1">{MESES[d.month - 1]}</text>')
             ult_mes = d.month
     for r, nome in ((1, "SEG"), (3, "QUA"), (5, "SEX")):
-        o.append(f'<text x="{X0 - 12}" y="{Y0 + r * P + S - 2:.1f}" text-anchor="end" fill="#5d7f98" '
+        o.append(f'<text x="{X0 - 12}" y="{Y0 + r * P + S - 2:.1f}" text-anchor="end" fill="#5d7390" '
                  f'font-size="9.5" letter-spacing="1">{nome}</text>')
 
     # grade: cada semana entra da esquerda para a direita, em loop
@@ -164,14 +164,14 @@ def svg(dias):
             lv = nivel(c, mx)
             x, y = X0 + w * P, Y0 + r * P
             extra = ' filter="url(#glow)"' if lv >= 3 else ""
-            stroke = ' stroke="#5ee7f9" stroke-opacity=".07"' if lv == 0 else ""
+            stroke = ' stroke="#7ab2ff" stroke-opacity=".07"' if lv == 0 else ""
             op = ' fill-opacity=".7"' if lv == 0 else ""
             data = dt.date.fromisoformat(dias[i]["date"]).strftime("%d/%m/%Y")
             o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{S}" height="{S}" rx="3.2" fill="{NIVEIS[lv]}"'
                      f'{op}{stroke}{extra}><title>{c} contribuiç{"ão" if c == 1 else "ões"} em {data}</title>')
             if lv:
                 bt = t + .55
-                o.append(f'<animate attributeName="fill" values="{NIVEIS[lv]};{NIVEIS[lv]};#e6fbff;{NIVEIS[lv]};'
+                o.append(f'<animate attributeName="fill" values="{NIVEIS[lv]};{NIVEIS[lv]};#f3f7fc;{NIVEIS[lv]};'
                          f'{NIVEIS[lv]}" keyTimes="0;{bt / CICLO:.4f};{(bt + .2) / CICLO:.4f};'
                          f'{(bt + .7) / CICLO:.4f};1" {LOOP}/>')
             o.append('</rect>')
@@ -185,23 +185,23 @@ def svg(dias):
 
     # indicadores
     yk = Y0 + 7 * P + 34
-    o.append(f'<line x1="32" y1="{yk - 18}" x2="{W - 32}" y2="{yk - 18}" stroke="#5ee7f9" stroke-opacity=".10"/>')
+    o.append(f'<line x1="32" y1="{yk - 18}" x2="{W - 32}" y2="{yk - 18}" stroke="#7ab2ff" stroke-opacity=".10"/>')
     kpis = [("DIAS ATIVOS", f"{ativos}"), ("MAIOR SEQUÊNCIA", f"{maior} {'dia' if maior == 1 else 'dias'}"),
             ("SEQUÊNCIA ATUAL", f"{atual} {'dia' if atual == 1 else 'dias'}"),
             ("MELHOR DIA", f"{melhor['count']} · {dt.date.fromisoformat(melhor['date']).strftime('%d/%m')}"
              if melhor["count"] else "—")]
     for k, (rot, val) in enumerate(kpis):
         x = 40 + k * 160
-        o.append(f'<text x="{x}" y="{yk + 4}" fill="#5d7f98" font-size="9.5" letter-spacing="1.4">{rot}</text>')
-        o.append(f'<text x="{x}" y="{yk + 28}" fill="#e6f6ff" font-size="19" font-weight="300" '
+        o.append(f'<text x="{x}" y="{yk + 4}" fill="#5d7390" font-size="9.5" letter-spacing="1.4">{rot}</text>')
+        o.append(f'<text x="{x}" y="{yk + 28}" fill="#f3f7fc" font-size="19" font-weight="300" '
                  f'font-family="{MONO}">{val}</text>')
     # legenda
     lx = W - 40 - 5 * 17 - 70
-    o.append(f'<text x="{lx}" y="{yk + 25}" text-anchor="end" fill="#5d7f98" font-size="10">Menos</text>')
+    o.append(f'<text x="{lx}" y="{yk + 25}" text-anchor="end" fill="#5d7390" font-size="10">Menos</text>')
     for k, cor in enumerate(NIVEIS):
         o.append(f'<rect x="{lx + 8 + k * 17}" y="{yk + 15}" width="{S}" height="{S}" rx="3.2" fill="{cor}"'
                  f'{" filter=\"url(#glow)\"" if k >= 3 else ""}/>')
-    o.append(f'<text x="{lx + 8 + 5 * 17 + 4}" y="{yk + 25}" fill="#5d7f98" font-size="10">Mais</text>')
+    o.append(f'<text x="{lx + 8 + 5 * 17 + 4}" y="{yk + 25}" fill="#5d7390" font-size="10">Mais</text>')
     o.append('</g></svg>')
     return "\n".join(o)
 

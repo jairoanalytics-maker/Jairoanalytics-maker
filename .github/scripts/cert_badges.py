@@ -25,7 +25,7 @@ INST = [
     ("itaú", "ITAÚ · DIO", "#ff7a1a"),
     ("dio", "DIO", "#b26bff"),
     ("fm2s", "FM2S", "#f5b942"),
-    ("fgv", "FGV", "#3b9eff"),
+    ("fgv", "FGV", "#2f6fc0"),
     ("wolfram", "WOLFRAM U", "#ff5a4a"),
     ("helsinki", "UNIV. HELSINKI", "#7c83ff"),
 ]
@@ -33,7 +33,7 @@ ESPECIAL = {"green belt": "#3fdc6a"}
 
 # grupos (pasta do arquivo no repositório Certificacoes): rótulo, cor, ícone 24x24
 GRUPOS = [
-    ("ti", "TECNOLOGIA DA INFORMAÇÃO", "#22d3ee",
+    ("ti", "TECNOLOGIA DA INFORMAÇÃO", "#5b9cf0",
      '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>'
      '<path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/>'),
     ("engenharia", "ENGENHARIA DE PRODUÇÃO", "#fbbf24",
@@ -65,7 +65,7 @@ def inst_info(c):
         if key in i:
             break
     else:
-        short, color = (c.get("instituicao") or "").upper()[:16], "#22d3ee"
+        short, color = (c.get("instituicao") or "").upper()[:16], "#5b9cf0"
     t = (c.get("titulo") or "").lower()
     for k, col in ESPECIAL.items():
         if k in t:
@@ -215,7 +215,7 @@ def vitrine_svg(certs):
          f'font-family="{SANS}" role="img" aria-label="{n} certificações, {total_h} horas">'] + d
     o.append(f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="#04070d"/>'
              f'<rect width="{W}" height="{H}" fill="url(#fundo)"/></g>'
-             f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#5ee7f9" '
+             f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#7ab2ff" '
              f'stroke-opacity=".16" stroke-width="2"/>')
     # cabeçalho
     o.append(f'<text x="{gx - 10}" y="64" font-size="30" font-weight="300" fill="#f3f7fc" letter-spacing="-.5">'
@@ -228,7 +228,7 @@ def vitrine_svg(certs):
              f"A26 26 0 0 1 {mx + 26} {my} Z")
     o.append(f'<path d="{borda}" fill="none" stroke="#9fc3f0" stroke-opacity=".16" stroke-width="5" stroke-dasharray="3 20">'
              f'<animate attributeName="stroke-dashoffset" values="0;-230" dur="12s" repeatCount="indefinite"/></path>')
-    for k, cor in enumerate(("#7ab2ff", "#5ee7f9")):
+    for k, cor in enumerate(("#7ab2ff", "#7ab2ff")):
         o.append(f'<circle r="{4.5 - k}" fill="{cor}"><animateMotion path="{borda}" dur="{14 + k * 5}s" '
                  f'begin="-{k * 7}s" repeatCount="indefinite"/></circle>')
 
@@ -349,7 +349,7 @@ def main():
     block = ("<!-- CERTS:START -->\n<div align=\"center\">\n\n"
              f'<a href="{REPO}"><img src="./assets/selos/vitrine.svg" width="100%" alt="{n} certificações: '
              + html.escape(", ".join(c.get("curto") or c.get("titulo", "") for c in certs)) + '"/></a>\n\n'
-             "<details>\n<summary><b>📂 Abrir um certificado</b></summary>\n<br/>\n\n"
+             "<details>\n<summary><img src=\"./assets/botoes/certificados.svg\" height=\"44\" alt=\"Abrir um certificado\"/></summary>\n<br/>\n\n"
              + "\n".join(links) +
              "\n</details>\n\n</div>\n<!-- CERTS:END -->")
     readme = os.path.join(ROOT, "README.md")

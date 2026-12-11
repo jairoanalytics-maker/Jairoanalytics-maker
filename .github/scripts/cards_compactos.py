@@ -46,9 +46,24 @@ CORES = {
     "optimizar": "#e6c26a",
     "jaironatanael": "#6ea8ff",
 }
-PALETA = ["#5ee7f9", "#34d399", "#f472b6", "#a3e635", "#fb923c", "#60a5fa", "#c084fc"]
+CODIGOS = {  # rótulo em fonte de terminal no alto do card, como no site (eng.producao .lean)
+    "dashboard_porsche_sale": ("analytics.vendas", ".d3"),
+    "painel-trafego": ("visao.computacional", ".cv"),
+    "guia-ia": ("guia.ia", ".tools"),
+    "optimizar": ("site.institucional", ".web"),
+    "jaironatanael": ("portfolio.cv", ".web"),
+}
+ETIQUETAS = {
+    "dashboard_porsche_sale": ["D3.js", "JavaScript", "Agentes IA"],
+    "painel-trafego": ["Visão comp.", "Rastreio", "JavaScript"],
+    "guia-ia": ["1000+ IAs", "Curadoria", "HTML"],
+    "optimizar": ["PT · EN", "Estratégia", "HTML"],
+    "jaironatanael": ["Dashboards", "Carta", "HTML"],
+}
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+PALETA = ["#7ab2ff", "#34d399", "#f472b6", "#a3e635", "#fb923c", "#60a5fa", "#c084fc"]
 
-W, H = 440, 222
+W, H = 440, 268
 esc = html.escape
 
 
@@ -85,56 +100,82 @@ def _icone(chave, cor):
     return src.replace("<svg", '<svg x="22" y="22" width="60" height="60"', 1)
 
 
-def _pill(x, y, w, h, texto, cor, modo, seta):
-    fill, stroke, tc, so = {"cheio": (cor, cor, "#0b0f15", 1), "contorno": ("none", cor, cor, .55),
-                            "off": ("#0c131d", "#1f2b3a", "#5d7f98", 1)}[modo]
-    tw = {"Ver projeto": 92, "Código": 54, "Sem demo": 74}.get(texto, len(texto) * 8.8)
-    iw = 0 if seta is None else 20
-    tx, cy = x + w / 2 - (tw + iw) / 2, y + h / 2
-    ix = tx + tw + 8
-    s = (f'<rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="{h - 2}" rx="{h / 2 - 1}" fill="{fill}" '
-         f'stroke="{stroke}" stroke-opacity="{so}" stroke-width="1.6"/>'
-         f'<text x="{tx:.1f}" y="{cy + 5.5:.1f}" font-size="16" font-weight="700" fill="{tc}">{esc(texto)}</text>')
-    if seta == "ext":
-        s += (f'<path d="M{ix + 2} {cy + 5} L{ix + 10} {cy - 3} M{ix + 4} {cy - 4} H{ix + 11} V{cy + 3}" '
-              f'stroke="{tc}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    elif seta == "code":
-        s += (f'<path d="M{ix + 4} {cy - 5} L{ix} {cy} L{ix + 4} {cy + 5} M{ix + 10} {cy - 5} L{ix + 14} {cy} '
-              f'L{ix + 10} {cy + 5}" stroke="{tc}" stroke-width="2" fill="none" stroke-linecap="round" '
-              f'stroke-linejoin="round"/>')
-    return s
+def _primario(x, y, w, h, texto, cor):
+    """pílula clara com a seta num círculo escuro que 'cutuca', e um brilho passando (botão do site)."""
+    r = h / 2
+    cx = x + w - r
+    return (f'<clipPath id="bp"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/></clipPath>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="url(#claro)"/>'
+            f'<rect x="{x - 60}" y="{y}" width="40" height="{h}" fill="{cor}" fill-opacity=".35" transform="skewX(-20)" '
+            f'clip-path="url(#bp)"><animate attributeName="x" values="{x - 60};{x + w + 40};{x + w + 40}" '
+            f'keyTimes="0;.3;1" dur="5s" repeatCount="indefinite"/></rect>'
+            f'<text x="{x + 20}" y="{y + h / 2 + 5.5}" font-size="15.5" font-weight="600" fill="#0b1422">{esc(texto)}</text>'
+            f'<circle cx="{cx - 2}" cy="{y + r}" r="{r - 5}" fill="#0b1422"/>'
+            f'<g><path d="M{cx - 6} {y + r + 4} L{cx + 2} {y + r - 4} M{cx - 4} {y + r - 4} H{cx + 2} V{y + r + 2}" '
+            f'stroke="#f3f7fc" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<animateTransform attributeName="transform" type="translate" values="0 0;2 -2;0 0;0 0" '
+            f'keyTimes="0;.12;.24;1" dur="3.2s" repeatCount="indefinite"/></g>')
+
+
+def _secundario(x, y, w, h, texto, cor, ativo=True):
+    """pílula escura com borda fina; ícone de código na cor do projeto."""
+    r = h / 2
+    tc = "#e6eef8" if ativo else "#5d7390"
+    tw = len(texto) * 8.6
+    tx = x + w / 2 - (tw + 22) / 2
+    ic = (f'<path d="M{tx + 4} {y + r - 5} L{tx} {y + r} L{tx + 4} {y + r + 5} M{tx + 10} {y + r - 5} L{tx + 14} '
+          f'{y + r} L{tx + 10} {y + r + 5}" stroke="{cor if ativo else tc}" stroke-width="2" fill="none" '
+          f'stroke-linecap="round" stroke-linejoin="round"/>')
+    return (f'<rect x="{x + .7}" y="{y + .7}" width="{w - 1.4}" height="{h - 1.4}" rx="{r}" fill="#0b1422" '
+            f'stroke="#9fc3f0" stroke-opacity=".28" stroke-width="1.4"/>{ic}'
+            f'<text x="{tx + 22}" y="{y + r + 5.5}" font-size="15.5" font-weight="600" fill="{tc}">{esc(texto)}</text>')
 
 
 def card(p, metade):
     """SVG de uma metade ('esq' ou 'dir') do card do projeto p (dict vindo de projetos.listar())."""
     chave = p["repo"].lower()
     cor = _cor(chave)
-    nome = _corta(_nome(p, chave), 21)
-    tipo = _corta(TIPOS.get(chave) or p.get("rotulo") or "PROJETO", 26).upper()
+    nome = _corta(_nome(p, chave), 22)
+    tipo = _corta(TIPOS.get(chave) or p.get("rotulo") or "PROJETO", 30).upper()
+    cod, ext = CODIGOS.get(chave) or (re.sub(r"[^a-z0-9]+", ".", chave).strip("."),
+                                      "." + ((p.get("techs") or ["dev"])[0].lower().split()[0][:6]))
+    tags = ETIQUETAS.get(chave) or [str(t)[:12] for t in (p.get("techs") or [])[:3]]
     desc = DESCRICOES.get(chave) or re.sub(r"\s+", " ", p.get("descricao") or "Projeto em desenvolvimento.").strip()
-    linhas = textwrap.wrap(desc, 44)
+    linhas = textwrap.wrap(desc, 46)
     if len(linhas) > 2:
-        linhas = linhas[:1] + [_corta(" ".join(linhas[1:]), 44)]
+        linhas = linhas[:1] + [_corta(" ".join(linhas[1:]), 46)]
     vx = 0 if metade == "esq" else W // 2
-    tam = 31 if len(nome) <= 13 else 26 if len(nome) <= 17 else 22
-    esq = (_pill(22, 166, 192, 36, "Ver projeto", cor, "cheio", "ext") if p.get("ao_vivo")
-           else _pill(22, 166, 192, 36, "Sem demo", cor, "off", None))
-    corpo = "".join(f'<text x="22" y="{120 + i * 24}" font-size="17.5" fill="#9dbbd0">{esc(t)}</text>'
+    tam = 24 if len(nome) <= 15 else 20
+    corpo = "".join(f'<text x="24" y="{142 + i * 22}" font-size="15" fill="#9fb1c8">{esc(t)}</text>'
                     for i, t in enumerate(linhas))
+    tx, chips = 24, ""
+    for t in tags:
+        tw = len(t) * 7.3 + 18
+        chips += (f'<rect x="{tx:.0f}" y="186" width="{tw:.0f}" height="24" rx="7" fill="none" stroke="{cor}" '
+                  f'stroke-opacity=".35"/><text x="{tx + tw / 2:.0f}" y="202" text-anchor="middle" font-family="{MONO}" '
+                  f'font-size="12" fill="#d4deea">{esc(t)}</text>')
+        tx += tw + 7
+    esq = (_primario(24, 222, 190, 34, "Ver projeto", cor) if p.get("ao_vivo")
+           else _secundario(24, 222, 190, 34, "Sem demo", cor, ativo=False))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W // 2}" height="{H}" viewBox="{vx} 0 {W // 2} {H}" font-family="{SANS}" role="img" aria-label="{esc(nome)}">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1420"/><stop offset="1" stop-color="#05080e"/></linearGradient>
- <radialGradient id="gl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 30) scale(420 220)">
-  <stop offset="0" stop-color="{cor}" stop-opacity=".13"/><stop offset="1" stop-color="{cor}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1626"/><stop offset="1" stop-color="#060c16"/></linearGradient>
+ <radialGradient id="gl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 70) scale(380 220)">
+  <stop offset="0" stop-color="{cor}" stop-opacity=".10"/><stop offset="1" stop-color="{cor}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="claro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe2ff"/></linearGradient>
 </defs>
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="20" fill="url(#bg)"/>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="20" fill="url(#gl)" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>
-{_icone(chave, cor)}
-<text x="98" y="45" font-size="13" font-weight="700" letter-spacing="2.4" fill="#8fb3cc">{esc(tipo)}</text>
-<text x="97" y="78" font-size="{tam}" font-weight="800" fill="{cor}" letter-spacing="-.3">{esc(nome)}</text>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="20" fill="url(#gl)" stroke="#9fc3f0" stroke-opacity=".14" stroke-width="1.5"/>
+<rect x="60" y="1" width="{W - 120}" height="2" fill="{cor}" opacity=".8"/>
+<text x="24" y="36" font-family="{MONO}" font-size="13" font-weight="700" fill="{cor}">{esc(cod)}</text>
+<text x="{W - 24}" y="36" text-anchor="end" font-family="{MONO}" font-size="13" fill="#5d7390">{esc(ext)}</text>
+<g transform="translate(-0 30)">{_icone(chave, cor)}</g>
+<text x="98" y="78" font-family="{MONO}" font-size="11" letter-spacing="2" fill="#7d8ea6">{esc(tipo)}</text>
+<text x="97" y="106" font-size="{tam}" font-weight="400" fill="#f3f7fc" letter-spacing="-.4">{esc(nome)}</text>
 {corpo}
+{chips}
 {esq}
-{_pill(226, 166, 192, 36, "Código", cor, "contorno", "code")}
+{_secundario(226, 222, 190, 34, "Código", cor)}
 </svg>
 '''
 

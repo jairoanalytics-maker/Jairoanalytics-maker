@@ -1,4 +1,4 @@
-"""Lê o total de visitas do komarev e redesenha assets/btn-visitas.svg no estilo HUD.
+"""Lê o total de visitas do komarev e redesenha assets/btn-visitas.svg no estilo do portfólio.
 
 O contador real fica no README como imagem invisível (style=pixel), contando as
 visitas de verdade. Aqui só lemos o número. Como não há leitura "sem contar",
@@ -8,7 +8,7 @@ robô também contam e descontamos (o total descontado fica em visitas_state.jso
 import json, os, re, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
-from hud_buttons import button, fmt  # noqa: E402
+from botoes import visitas  # noqa: E402
 
 USER = "jairoanalytics-maker"
 URL = f"https://komarev.com/ghpvc/?username={USER}&style=flat&label=v"
@@ -38,7 +38,7 @@ def main():
     total = max(0, b - state["self_hits"])
     state["last"] = total
     json.dump(state, open(STATE, "w"), indent=2)
-    button("visitas", "VISITAS", "eye", 1.8, os.path.join(ROOT, "assets"), value=fmt(total))
+    visitas(total, os.path.join(ROOT, "assets"))
     print("visitas:", total, state)
 
 
