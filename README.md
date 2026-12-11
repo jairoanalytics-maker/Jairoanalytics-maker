@@ -1,4 +1,4 @@
-<!-- 1. quem sou eu -->
+<!-- 1. quem sou eu --> 
 <div align="center">
 
 <a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/sobre/hero.svg" width="100%" alt="Jairo Natanael — Engenheiro de Produção com experiência em supervisão de manutenção, melhoria contínua e análise de dados. Confiabilidade na operação. Decisões com dados."/></a>
