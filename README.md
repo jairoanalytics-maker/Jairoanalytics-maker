@@ -40,7 +40,7 @@
 <!-- 4. habilidades e ferramentas -->
 <div align="center">
 
-<img src="./assets/stack.svg" width="100%" alt="Stack como fluxo de IA: SQL, Cloud e Git → Python, Linguagem C e Data Science → IA → Analytics e Lean Seis Sigma Black Belt → Decisão"/>
+<img src="./assets/stack.svg" width="100%" alt="Do dado bruto à decisão: SQL, Cloud e Git → Python, Linguagem C e Data Science → IA → Analytics e Black Belt → Decisão"/>
 
 </div>
 
@@ -58,6 +58,8 @@
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 6. projetos -->
+<p align="center"><img src="./assets/projetos/cabecalho.svg" width="100%" alt="Meus projetos, desenvolvidos durante minha jornada."/></p>
+
 <!-- PROJETOS:START -->
 <p align="center">
 <a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/"><img src="./assets/projetos/dashboard-porsche-sale-esq.svg" width="16%" alt="Porsche Sales — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/Dashboard_Porsche_Sale"><img src="./assets/projetos/dashboard-porsche-sale-dir.svg" width="16%" alt="Porsche Sales — código"/></a>
@@ -70,8 +72,6 @@
 &nbsp;
 <a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/projetos/jaironatanael-esq.svg" width="16%" alt="Portfólio — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael"><img src="./assets/projetos/jaironatanael-dir.svg" width="16%" alt="Portfólio — código"/></a>
 </p>
-
-<p align="center"><sub>Lado esquerdo do card abre o projeto · lado direito abre o código</sub></p>
 <!-- PROJETOS:END -->
 
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
@@ -94,11 +94,10 @@
 
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
+<!-- 9. o que eu entrego -->
 <div align="center">
 
-### 💡 *“Aprender, construir e inovar — transformando dados em decisões.”*
-
-<sub>**JAIRO ANALYTICS** · LEARN · BUILD · INNOVATE</sub>
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/fechamento.svg" width="100%" alt="Transformar dados em inteligência, processos em eficiência e tecnologia em resultados."/></a>
 
 </div>
 
