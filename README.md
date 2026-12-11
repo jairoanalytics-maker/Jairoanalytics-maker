@@ -1,14 +1,46 @@
 [🇧🇷 Português](README.md) | [🇺🇸 English](README.en.md)
 
+<img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
+
+---
+
+<!-- 1. quem sou eu -->
 <div align="center">
 
-<a href="https://jairoanalytics-maker.github.io/jaironatanael/#formacao"><img src="./assets/formacao/hexagono.svg" alt="Jairo Natanael — Formação multidisciplinar, um só objetivo: Engenharia de Produção, Ciência de Dados, Lean Seis Sigma, Gestão da Manutenção, Segurança do Trabalho e Inteligência Artificial" width="100%"/></a>
-
-<img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/sobre/hero.svg" width="100%" alt="Jairo Natanael — Engenheiro de Produção com experiência em supervisão de manutenção, melhoria contínua e análise de dados. Confiabilidade na operação. Decisões com dados."/></a>
 
 </div>
 
 ---
+
+<!-- 2. onde atuo -->
+<div align="center">
+
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/#atuacao"><img src="./assets/sobre/areas.svg" width="100%" alt="Três áreas, um mesmo objetivo: Engenharia de Produção, Ciência de Dados e Inteligência Artificial"/></a>
+
+</div>
+
+---
+
+<!-- 3. formação -->
+<div align="center">
+
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/#formacao"><img src="./assets/formacao/hexagono.svg" alt="Jairo Natanael — Formação multidisciplinar, um só objetivo: Engenharia de Produção, Ciência de Dados, Lean Seis Sigma, Gestão da Manutenção, Segurança do Trabalho e Inteligência Artificial" width="100%"/></a>
+
+</div>
+
+---
+
+<!-- 4. habilidades e ferramentas -->
+<div align="center">
+
+<img src="./assets/stack.svg" width="100%" alt="Stack como fluxo de IA: SQL, Cloud e Git → Python, Linguagem C e Data Science → IA → Analytics e Lean Seis Sigma Black Belt → Decisão"/>
+
+</div>
+
+---
+
+<!-- 5. certificações -->
 <!-- CERTS:START -->
 <div align="center">
 
@@ -49,30 +81,7 @@
 
 ---
 
-<div align="center">
-
-<a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/sobre/hero.svg" width="100%" alt="Jairo Natanael — Engenheiro de Produção com experiência em supervisão de manutenção, melhoria contínua e análise de dados. Confiabilidade na operação. Decisões com dados."/></a>
-
-<br/>
-
-<a href="https://jairoanalytics-maker.github.io/jaironatanael/#atuacao"><img src="./assets/sobre/areas.svg" width="100%" alt="Três áreas, um mesmo objetivo: Engenharia de Produção, Ciência de Dados e Inteligência Artificial"/></a>
-
-</div>
-
----
-
-<div align="center">
-<img src="./assets/contrib/contribuicoes.svg" width="100%" alt="Gráfico de contribuições no GitHub em azul"/>
-</div>
-
----
-
-<div align="center">
-  <img src="./assets/stack.svg" width="100%" alt="Stack como fluxo de IA: SQL, Cloud e Git → Python, Linguagem C e Data Science → IA → Analytics e Lean Seis Sigma Black Belt → Decisão"/>
-</div>
-
----
-
+<!-- 6. projetos -->
 <!-- PROJETOS:START -->
 <p align="center">
 <a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/"><img src="./assets/projetos/dashboard-porsche-sale-esq.svg" width="16%" alt="Porsche Sales — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/Dashboard_Porsche_Sale"><img src="./assets/projetos/dashboard-porsche-sale-dir.svg" width="16%" alt="Porsche Sales — código"/></a>
@@ -91,9 +100,19 @@
 
 ---
 
+<!-- 7. dashboards -->
 <div align="center">
 
 <a href="https://jairoanalytics-maker.github.io/jaironatanael/#projetos"><img src="./assets/dashboards/vitrine.svg" width="100%" alt="Dashboards de Vendas, Estoque, Qualidade e Manutenção e o app Marco de planejamento de paradas — clique para explorar no portfólio"/></a>
+
+</div>
+
+---
+
+<!-- 8. atividade no GitHub -->
+<div align="center">
+
+<img src="./assets/contrib/contribuicoes.svg" width="100%" alt="Gráfico de contribuições no GitHub em azul"/>
 
 </div>
 

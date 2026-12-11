@@ -46,7 +46,7 @@ CORES = {
     "optimizar": "#e6c26a",
     "jaironatanael": "#6ea8ff",
 }
-PALETA = ["#5ee7f9", "#34d399", "#f472b6", "#a3e635", "#fb923c", "#60a5fa", "#c084fc"]
+PALETA = ["#7ab2ff", "#34d399", "#f472b6", "#a3e635", "#fb923c", "#60a5fa", "#c084fc"]
 
 W, H = 440, 222
 esc = html.escape
@@ -87,7 +87,7 @@ def _icone(chave, cor):
 
 def _pill(x, y, w, h, texto, cor, modo, seta):
     fill, stroke, tc, so = {"cheio": (cor, cor, "#0b0f15", 1), "contorno": ("none", cor, cor, .55),
-                            "off": ("#0c131d", "#1f2b3a", "#5d7f98", 1)}[modo]
+                            "off": ("#0c131d", "#1f2b3a", "#5d7390", 1)}[modo]
     tw = {"Ver projeto": 92, "Código": 54, "Sem demo": 74}.get(texto, len(texto) * 8.8)
     iw = 0 if seta is None else 20
     tx, cy = x + w / 2 - (tw + iw) / 2, y + h / 2
@@ -119,7 +119,7 @@ def card(p, metade):
     tam = 31 if len(nome) <= 13 else 26 if len(nome) <= 17 else 22
     esq = (_pill(22, 166, 192, 36, "Ver projeto", cor, "cheio", "ext") if p.get("ao_vivo")
            else _pill(22, 166, 192, 36, "Sem demo", cor, "off", None))
-    corpo = "".join(f'<text x="22" y="{120 + i * 24}" font-size="17.5" fill="#9dbbd0">{esc(t)}</text>'
+    corpo = "".join(f'<text x="22" y="{120 + i * 24}" font-size="17.5" fill="#9fb1c8">{esc(t)}</text>'
                     for i, t in enumerate(linhas))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W // 2}" height="{H}" viewBox="{vx} 0 {W // 2} {H}" font-family="{SANS}" role="img" aria-label="{esc(nome)}">
 <defs>
@@ -128,9 +128,9 @@ def card(p, metade):
   <stop offset="0" stop-color="{cor}" stop-opacity=".13"/><stop offset="1" stop-color="{cor}" stop-opacity="0"/></radialGradient>
 </defs>
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="20" fill="url(#bg)"/>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="20" fill="url(#gl)" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="20" fill="url(#gl)" stroke="#7ab2ff" stroke-opacity=".16" stroke-width="2"/>
 {_icone(chave, cor)}
-<text x="98" y="45" font-size="13" font-weight="700" letter-spacing="2.4" fill="#8fb3cc">{esc(tipo)}</text>
+<text x="98" y="45" font-size="13" font-weight="700" letter-spacing="2.4" fill="#8fa6c4">{esc(tipo)}</text>
 <text x="97" y="78" font-size="{tam}" font-weight="800" fill="{cor}" letter-spacing="-.3">{esc(nome)}</text>
 {corpo}
 {esq}

@@ -5,7 +5,7 @@
   <stop offset="0" stop-color="#ff6b6b" stop-opacity=".13"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></radialGradient>
 </defs>
 <rect x="1" y="1" width="438" height="220" rx="20" fill="url(#bg)"/>
-<rect x="1" y="1" width="438" height="220" rx="20" fill="url(#gl)" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>
+<rect x="1" y="1" width="438" height="220" rx="20" fill="url(#gl)" stroke="#7ab2ff" stroke-opacity=".16" stroke-width="2"/>
 <svg x="22" y="22" width="60" height="60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
 <defs>
  <linearGradient id="ps-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1014"/><stop offset="1" stop-color="#12060a"/></linearGradient>
@@ -22,9 +22,9 @@
 <path d="M8 74 H16 M6 80 H13" stroke="#ff6b6b" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
 </svg>
 
-<text x="98" y="45" font-size="13" font-weight="700" letter-spacing="2.4" fill="#8fb3cc">DASHBOARD · VENDAS</text>
+<text x="98" y="45" font-size="13" font-weight="700" letter-spacing="2.4" fill="#8fa6c4">DASHBOARD · VENDAS</text>
 <text x="97" y="78" font-size="31" font-weight="800" fill="#ff6b6b" letter-spacing="-.3">Porsche Sales</text>
-<text x="22" y="120" font-size="17.5" fill="#9dbbd0">Painel de vendas em D3.js criado com agentes</text><text x="22" y="144" font-size="17.5" fill="#9dbbd0">de IA.</text>
+<text x="22" y="120" font-size="17.5" fill="#9fb1c8">Painel de vendas em D3.js criado com agentes</text><text x="22" y="144" font-size="17.5" fill="#9fb1c8">de IA.</text>
 <rect x="23" y="167" width="190" height="34" rx="17.0" fill="#ff6b6b" stroke="#ff6b6b" stroke-opacity="1" stroke-width="1.6"/><text x="62.0" y="189.5" font-size="16" font-weight="700" fill="#0b0f15">Ver projeto</text><path d="M164.0 189.0 L172.0 181.0 M166.0 180.0 H173.0 V187.0" stroke="#0b0f15" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="227" y="167" width="190" height="34" rx="17.0" fill="none" stroke="#ff6b6b" stroke-opacity="0.55" stroke-width="1.6"/><text x="285.0" y="189.5" font-size="16" font-weight="700" fill="#ff6b6b">Código</text><path d="M351.0 179.0 L347.0 184.0 L351.0 189.0 M357.0 179.0 L361.0 184.0 L357.0 189.0" stroke="#ff6b6b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -23,7 +23,7 @@ PAINEIS = [  # (arquivo, título, código, cor, descrição em até 2 linhas)
      ["Estoque x ponto de pedido, cobertura,", "rupturas, giro e curva ABC."]),
     ("qualidade", "Dashboard de Qualidade", "qualidade.cep", "#a78bfa",
      ["Carta de controle (CEP), FPY, PPM", "e Pareto de defeitos."]),
-    ("manutencao", "Dashboard de Manutenção", "manutencao.pcm", "#22d3ee",
+    ("manutencao", "Dashboard de Manutenção", "manutencao.pcm", "#5b9cf0",
      ["MTBF, MTTR, disponibilidade, mapa de", "falhas e ordens de serviço ao vivo."]),
     ("marco", "Marco · projetos e paradas", "planejamento.app", "#6ea8ff",
      ["App para planejar paradas: cronograma,", "Gantt, kanban e orçamento."]),
@@ -57,7 +57,7 @@ def vitrine():
          f'<clipPath id="jw"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="16"/></clipPath>',
          '</defs>',
          f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="#04070d"/><rect width="{W}" height="{H}" fill="url(#gw)"/></g>',
-         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>']
+         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#7ab2ff" stroke-opacity=".16" stroke-width="2"/>']
 
     # ---------- destaque que percorre a lista
     ys = [ly + i * ih for i in range(n)]

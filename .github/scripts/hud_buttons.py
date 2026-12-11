@@ -104,7 +104,7 @@ def wordwidth(s, cap, track):
 
 # ícones preenchidos (caixa 48x48), com a cor de cada rede
 ICONS = {
-    "linkedin": ("#3b9eff",
+    "linkedin": ("#2f6fc0",
                  '<rect x="7" y="18" width="7.5" height="23" rx="1.5"/>'
                  '<circle cx="10.75" cy="9.5" r="4.6"/>'
                  '<path d="M19.5 18h7.2v3.3c1.4-2.4 4-3.9 7.2-3.9 5.4 0 7.6 3.5 7.6 9.3V41h-7.5V28.4'
@@ -146,9 +146,9 @@ DEFS = '''<defs>
       <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a5f3fc" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#e0fbff" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#a5f3fc" stop-opacity="0"/>
+      <stop offset="0" stop-color="#cfe2ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f3f7fc" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#cfe2ff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
       <stop offset="0" stop-color="#feda75"/>
@@ -179,7 +179,7 @@ def enter_open(t):
             f'<animateTransform attributeName="transform" type="translate" from="-22 0" to="0 0" '
             f'begin="{t:.2f}s" dur="0.9s" fill="freeze" {ks}/>')
 CARD_W, CARD_H = 196, 112
-TXT = "#eef9ff"
+TXT = "#f3f7fc"
 
 
 def frame(x, y, W, H, r, delay, clip_id, bg=None, art=""):
@@ -190,7 +190,7 @@ def frame(x, y, W, H, r, delay, clip_id, bg=None, art=""):
         img = (f'<image href="{bg}" x="{x}" y="{y}" width="{W}" height="{H}" '
                f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip_id})"/>')
     return f'''<clipPath id="{clip_id}"><rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}"/></clipPath>
-  <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="none" stroke="#5ee7f9" stroke-width="2.4" opacity="0.55" filter="url(#halo)"/>
+  <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="none" stroke="#7ab2ff" stroke-width="2.4" opacity="0.55" filter="url(#halo)"/>
   <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="#0a1320"/>
   {img}
   <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="url(#glass)"/>
@@ -200,7 +200,7 @@ def frame(x, y, W, H, r, delay, clip_id, bg=None, art=""):
       <animate attributeName="x" values="{x - 70};{x + W + 10};{x + W + 10}" keyTimes="0;0.3;1" dur="6s" begin="{delay}s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="none" stroke="#7ff0ff" stroke-width="1.6"/>'''
+  <rect x="{x}" y="{y}" width="{W}" height="{H}" rx="{r}" fill="none" stroke="#a9ccff" stroke-width="1.6"/>'''
 
 
 def icon(kind, cx, cy, size):
@@ -244,10 +244,10 @@ def pill_art(x, y, W, H):
       <stop offset="0" stop-color="#0d2238"/><stop offset=".55" stop-color="#081524"/><stop offset="1" stop-color="#040a13"/>
     </linearGradient>
     <radialGradient id="pglowL" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity=".42"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0" stop-color="#5b9cf0" stop-opacity=".42"/><stop offset="1" stop-color="#5b9cf0" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="pglowR" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#3b9eff" stop-opacity=".30"/><stop offset="1" stop-color="#3b9eff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#2f6fc0" stop-opacity=".30"/><stop offset="1" stop-color="#2f6fc0" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="pfade" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/>
@@ -255,15 +255,15 @@ def pill_art(x, y, W, H):
     <mask id="pmask"><rect x="{x}" y="{y}" width="{W}" height="{H}" fill="url(#pfade)"/></mask>
   </defs>
   <rect x="{x}" y="{y}" width="{W}" height="{H}" fill="url(#pbg)"/>
-  <g fill="#5ee7f9" opacity=".16" mask="url(#pmask)">{dots}</g>
+  <g fill="#7ab2ff" opacity=".16" mask="url(#pmask)">{dots}</g>
   <ellipse cx="{x + 34}" cy="{cy}" rx="70" ry="46" fill="url(#pglowL)"/>
   <ellipse cx="{x + W - 40}" cy="{cy}" rx="64" ry="40" fill="url(#pglowR)"/>
-  <g fill="none" stroke="#5ee7f9" stroke-opacity=".22" stroke-width="1">
+  <g fill="none" stroke="#7ab2ff" stroke-opacity=".22" stroke-width="1">
     <path d="M{x} {y + 11} H{x + 52} l7 -7 H{x + 110}"/>
     <path d="M{x + W} {y + H - 11} H{x + W - 56} l-7 7 H{x + W - 120}"/>
   </g>
-  <g fill="#7ff0ff" opacity=".55"><circle cx="{x + 110}" cy="{y + 4}" r="1.4"/><circle cx="{x + W - 120}" cy="{y + H - 4}" r="1.4"/></g>
-  <rect x="{x}" y="{y + H - 1.5}" width="{W}" height="1.5" fill="#22d3ee" opacity=".35"/>'''
+  <g fill="#a9ccff" opacity=".55"><circle cx="{x + 110}" cy="{y + 4}" r="1.4"/><circle cx="{x + W - 120}" cy="{y + H - 4}" r="1.4"/></g>
+  <rect x="{x}" y="{y + H - 1.5}" width="{W}" height="1.5" fill="#5b9cf0" opacity=".35"/>'''
 
 
 def pill(value, out_dir, delay=1.45):
@@ -286,7 +286,7 @@ def pill(value, out_dir, delay=1.45):
   <g fill="none" stroke="{TXT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
     {"".join(gl)}
   </g>
-  <g fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
+  <g fill="none" stroke="#8fbfff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
     {"".join(vl)}
   </g>
   </g>

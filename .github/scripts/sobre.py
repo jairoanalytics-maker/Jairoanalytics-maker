@@ -123,7 +123,7 @@ def hero():
          '<g clip-path="url(#card)">',
          f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#glow)"/>',
          '</g>',
-         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>']
+         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#7ab2ff" stroke-opacity=".16" stroke-width="2"/>']
 
     # ---- lado esquerdo
     x = 56
@@ -191,7 +191,7 @@ def hero():
              f'dur="60s" repeatCount="indefinite"/>'
              f'<circle cx="{cx}" cy="{cy}" r="{r + 55}" fill="none" stroke="#9fc3f0" stroke-opacity=".22" '
              f'stroke-dasharray="2 7"/><circle cx="{cx + r + 55}" cy="{cy}" r="4" fill="{AZUL}"/>'
-             f'<circle cx="{cx - r - 55}" cy="{cy}" r="2.5" fill="#5ee7f9"/></g>')
+             f'<circle cx="{cx - r - 55}" cy="{cy}" r="2.5" fill="#7ab2ff"/></g>')
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 40}" fill="url(#halo)">'
              f'<animate attributeName="opacity" values=".6;1;.6" dur="4s" repeatCount="indefinite"/></circle>')
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 14}" fill="#0b1a30" stroke="#9fc3f0" stroke-opacity=".16"/>')
@@ -275,7 +275,7 @@ def areas():
          f'<clipPath id="pn"><rect width="{W}" height="{H}" rx="24"/></clipPath>'
          f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="#050a14"/>'
          f'<rect width="{W}" height="{H}" fill="url(#gw)"/></g>'
-         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>'
+         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#7ab2ff" stroke-opacity=".16" stroke-width="2"/>'
          f'<text x="40" y="74" font-size="44" font-weight="300" letter-spacing="-1" fill="#f3f7fc">Três áreas, '
          f'<tspan fill="{AZUL}">um mesmo objetivo.</tspan></text>',
          '<text x="40" y="114" font-size="18" fill="#8fa6c4">A engenharia mostra onde está a perda, os dados mostram '
