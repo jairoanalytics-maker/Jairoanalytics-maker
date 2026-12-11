@@ -55,13 +55,15 @@
 
 <a name="sobre-mim"><img src="./assets/titulos/sobre-mim.svg" width="100%" alt="Sobre mim"/></a>
 
-Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado em **Engenharia de Produção** e integro essa experiência aos conhecimentos em **Inteligência Artificial** e **Ciência de Dados** para resolver problemas reais de negócio, transformando dados em informações estratégicas e decisões inteligentes.
+<div align="center">
 
-- 🔭 Desenvolvo projetos em **Inteligência Artificial, Machine Learning e Analytics**.
-- 📊 Transformo dados em **insights e indicadores** que geram valor para os negócios.
-- ⚙️ Aplico conceitos de **Lean Seis Sigma** para promover a melhoria contínua e a excelência operacional.
-- 🌎 Tenho comunicação em **português e inglês**.
-- 🤝 Estou aberto a **projetos, parcerias e oportunidades profissionais**.
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/sobre/hero.svg" width="100%" alt="Jairo Natanael — Engenheiro de Produção com experiência em supervisão de manutenção, melhoria contínua e análise de dados. Confiabilidade na operação. Decisões com dados."/></a>
+
+<br/>
+
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/#atuacao"><img src="./assets/sobre/areas.svg" width="100%" alt="Três áreas, um mesmo objetivo: Engenharia de Produção, Ciência de Dados e Inteligência Artificial"/></a>
+
+</div>
 
 <div align="center">
   <img width="100%" src="./assets/migracao-nuvem.gif" alt="Migração de dados para a nuvem: racks on-premises enviando dados por etapas de transformação e validação até a nuvem"/>
