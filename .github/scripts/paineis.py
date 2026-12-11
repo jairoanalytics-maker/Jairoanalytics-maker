@@ -3,6 +3,7 @@
 Gera:
   assets/stack.svg               "Do dado bruto à decisão." — pipeline de ferramentas
   assets/projetos/cabecalho.svg  cabeçalho da seção de projetos
+  assets/ferramentas.svg         faixa "Ferramentas e métodos" correndo sozinha
   assets/fechamento.svg          "o que eu entrego" — fechamento do perfil
 
 Rodar:  python .github/scripts/paineis.py
@@ -181,6 +182,54 @@ def cab_projetos():
     return svg(W, H, "Meus projetos, desenvolvidos durante minha jornada.", "".join(o))
 
 
+# ------------------------------------------------------------------ faixa de ferramentas
+FERRAMENTAS = [  # (nome, destaque em itálico azul?) — mesma ordem do site
+    ("Python", False), ("SQL", True), ("Power BI", False), ("FMEA", True), ("TOTVS Protheus", False),
+    ("Árvore de Falhas", False), ("DMAIC", True), ("MTBF · MTTR", False), ("Excel avançado", False),
+    ("Kaizen", True), ("MySQL", False), ("Curva ABC", False), ("5S", True), ("NR-11 · NR-12 · NR-35", False),
+    ("Bizagi · BPM", False), ("S&OP", True), ("ISO 9001", False), ("Machine Learning", False),
+]
+SERIF = "Georgia, 'Times New Roman', serif"
+
+
+def largura_serif(t, tam):
+    """largura aproximada em serifada itálica (maiúsculas são bem mais largas)."""
+    return sum(tam * (.7 if c.isupper() else .75 if c == "&" else .5 if c.isdigit() else .46) for c in t)
+
+
+def ferramentas():
+    """a faixa 'Ferramentas e métodos' do site: nomes correndo sem parar, losangos entre eles e bordas esmaecidas."""
+    W, H, cy, tam = 1200, 78, 39, 19
+    itens, x = [], 0.0
+    for nome, em in FERRAMENTAS:
+        w = largura_serif(nome, tam + 2) if em else len(nome) * tam * .6
+        if em:
+            itens.append(f'<text x="{x:.1f}" y="{cy + 7}" font-family="{SERIF}" font-style="italic" font-size="{tam + 2}" '
+                         f'fill="#9DC9F0">{esc(nome)}</text>')
+        else:
+            itens.append(f'<text x="{x:.1f}" y="{cy + 6.5}" font-family="{MONO}" font-size="{tam}" fill="#C9D7E6">'
+                         f'{esc(nome)}</text>')
+        x += w + 24
+        itens.append(f'<rect x="{x:.1f}" y="{cy - 3}" width="6" height="6" fill="#63A4E0" '
+                     f'transform="rotate(45 {x + 3:.1f} {cy})"/>')
+        x += 6 + 24
+    L = x
+    seq = "".join(itens)
+    dur = L / 46                      # mesma velocidade de leitura do site
+    return svg(W, H, "Ferramentas e métodos: " + ", ".join(n for n, _ in FERRAMENTAS), (
+        '<defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" '
+        f'stop-opacity="0"/></linearGradient><mask id="m"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>'
+        f'<clipPath id="pn"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>'
+        f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="#04070d"/></g>'
+        f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="17" fill="none" stroke="{AZUL}" stroke-opacity=".16" '
+        f'stroke-width="2"/>'
+        f'<g mask="url(#m)"><g><animateTransform attributeName="transform" type="translate" values="0 0;{-L:.1f} 0" '
+        f'dur="{dur:.1f}s" repeatCount="indefinite"/>'
+        f'<g transform="translate(40 0)">{seq}</g><g transform="translate({40 + L:.1f} 0)">{seq}</g>'
+        f'<g transform="translate({40 + 2 * L:.1f} 0)">{seq}</g></g></g>'))
+
+
 # ------------------------------------------------------------------ fechamento
 def fechamento():
     W, H = 1200, 380
@@ -213,7 +262,7 @@ def fechamento():
 
 def main():
     for rel, fn in (("assets/stack.svg", stack), ("assets/projetos/cabecalho.svg", cab_projetos),
-                    ("assets/fechamento.svg", fechamento)):
+                    ("assets/ferramentas.svg", ferramentas), ("assets/fechamento.svg", fechamento)):
         with open(os.path.join(ROOT, rel), "w") as f:
             f.write(fn())
         print("OK:", rel)
