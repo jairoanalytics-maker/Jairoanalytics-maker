@@ -9,6 +9,11 @@ from collections import OrderedDict
 
 sys.path.insert(0, os.path.dirname(__file__))
 from hud_font import GLYPHS, hud  # noqa: E402
+import cards_compactos  # noqa: E402
+
+# "compacto" = cards pequenos, 3 por linha, com ícone próprio (cards_compactos.py)
+# "kpi"      = cartões grandes com indicadores (layout anterior)
+ESTILO = "compacto"
 
 OWNER = "jairoanalytics-maker"
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "projetos")
@@ -383,9 +388,14 @@ def main():
         with open(os.path.join(OUT, f"{p['arquivo']}.svg"), "w") as fh:
             fh.write(svg(p))
         print("OK:", p["arquivo"])
+    if ESTILO == "compacto":
+        cards_compactos.salvar(projetos, OUT)
+        novo = cards_compactos.bloco(projetos, OWNER)
+    else:
+        novo = bloco(projetos)
     readme = os.path.join(os.path.dirname(__file__), "..", "..", "README.md")
     r = open(readme).read()
-    r = re.sub(r"<!-- PROJETOS:START -->.*?<!-- PROJETOS:END -->", lambda m: bloco(projetos), r, flags=re.S)
+    r = re.sub(r"<!-- PROJETOS:START -->.*?<!-- PROJETOS:END -->", lambda m: novo, r, flags=re.S)
     open(readme, "w").write(r)
 
 

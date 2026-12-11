@@ -130,41 +130,19 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 <a name="projetos"><img src="./assets/titulos/projetos.svg" width="100%" alt="Projetos em destaque"/></a>
 
 <!-- PROJETOS:START -->
-<div align="center">
-
-<a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/"><img src="./assets/projetos/dashboard-porsche-sale.svg" width="100%" alt="Dashboard_Porsche_Sale — Dashboard de vendas da Porsche criado com agentes de IA (projeto DIO)."/></a>
-
-<sub>🔗 <a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/Dashboard_Porsche_Sale">Código no GitHub</a></sub>
-
+<p align="center">
+<a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/"><img src="./assets/projetos/dashboard-porsche-sale-esq.svg" width="16%" alt="Porsche Sales — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/Dashboard_Porsche_Sale"><img src="./assets/projetos/dashboard-porsche-sale-dir.svg" width="16%" alt="Porsche Sales — código"/></a>
+&nbsp;
+<a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/painel-trafego-esq.svg" width="16%" alt="Painel de Tráfego — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/painel-trafego"><img src="./assets/projetos/painel-trafego-dir.svg" width="16%" alt="Painel de Tráfego — código"/></a>
+&nbsp;
+<a href="https://jairoanalytics-maker.github.io/guia-ia/"><img src="./assets/projetos/guia-ia-esq.svg" width="16%" alt="Jairo.AI — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/guia-ia"><img src="./assets/projetos/guia-ia-dir.svg" width="16%" alt="Jairo.AI — código"/></a>
 <br/>
+<a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/"><img src="./assets/projetos/optimizar-esq.svg" width="16%" alt="OPTIMIZAR — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/OPTIMIZAR"><img src="./assets/projetos/optimizar-dir.svg" width="16%" alt="OPTIMIZAR — código"/></a>
+&nbsp;
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/projetos/jaironatanael-esq.svg" width="16%" alt="Portfólio — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael"><img src="./assets/projetos/jaironatanael-dir.svg" width="16%" alt="Portfólio — código"/></a>
+</p>
 
-<a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/painel-trafego.svg" width="100%" alt="Painel de Tráfego — contagem, fluxo, excesso de velocidade e validação contra o vídeo"/></a>
-
-<a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/painel-trafego.gif" width="100%" alt="Vídeo do monitoramento: detecção, rastreamento e velocidade dos veículos na rodovia"/></a>
-
-<sub>🔗 <a href="https://jairoanalytics-maker.github.io/painel-trafego/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/painel-trafego">Código no GitHub</a></sub>
-
-<br/>
-
-<a href="https://jairoanalytics-maker.github.io/guia-ia/"><img src="./assets/projetos/guia-ia.svg" width="100%" alt="guia-ia — Reuni mais de 1000 ferramentas de Inteligência Artificial em um só lugar, organizadas por categoria, para você encontrar a solução certa para o seu projeto ou negócio. "/></a>
-
-<sub>🔗 <a href="https://jairoanalytics-maker.github.io/guia-ia/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/guia-ia">Código no GitHub</a></sub>
-
-<br/>
-
-<a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/"><img src="./assets/projetos/optimizar.svg" width="100%" alt="OPTIMIZAR — projeto"/></a>
-
-<sub>🔗 <a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/OPTIMIZAR">Código no GitHub</a></sub>
-
-<br/>
-
-<a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/projetos/jaironatanael.svg" width="100%" alt="jaironatanael — projeto"/></a>
-
-<sub>🔗 <a href="https://jairoanalytics-maker.github.io/jaironatanael/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/jaironatanael">Código no GitHub</a></sub>
-
-<br/>
-
-</div>
+<p align="center"><sub>Lado esquerdo do card abre o projeto · lado direito abre o código</sub></p>
 <!-- PROJETOS:END -->
 
 ---

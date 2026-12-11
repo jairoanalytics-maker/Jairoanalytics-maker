@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="222" viewBox="0 0 220 222" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-label="Portfólio">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1420"/><stop offset="1" stop-color="#05080e"/></linearGradient>
+ <radialGradient id="gl" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 30) scale(420 220)">
+  <stop offset="0" stop-color="#6ea8ff" stop-opacity=".13"/><stop offset="1" stop-color="#6ea8ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="1" y="1" width="438" height="220" rx="20" fill="url(#bg)"/>
+<rect x="1" y="1" width="438" height="220" rx="20" fill="url(#gl)" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>
+<svg x="22" y="22" width="60" height="60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+ <linearGradient id="pf-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132552"/><stop offset="1" stop-color="#070d1f"/></linearGradient>
+ <linearGradient id="pf-ln" x1="0" x2="1"><stop offset="0" stop-color="#6ea8ff"/><stop offset="1" stop-color="#9fe7ff"/></linearGradient>
+</defs>
+<rect width="120" height="120" rx="28" fill="url(#pf-bg)"/>
+<rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="#6ea8ff" stroke-opacity=".35" stroke-width="2"/>
+<g fill="none" stroke="url(#pf-ln)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M44 32 V70 Q44 84 30 84"/>
+ <path d="M58 84 V36 L86 84 V32"/>
+</g>
+<path d="M26 98 H94" stroke="#6ea8ff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="94" cy="98" r="4" fill="#9fe7ff"/>
+</svg>
+
+<text x="98" y="45" font-size="13" font-weight="700" letter-spacing="2.4" fill="#8fb3cc">PORTFÓLIO</text>
+<text x="97" y="78" font-size="31" font-weight="800" fill="#6ea8ff" letter-spacing="-.3">Portfólio</text>
+<text x="22" y="120" font-size="17.5" fill="#9dbbd0">Currículo, carta de apresentação e projetos</text><text x="22" y="144" font-size="17.5" fill="#9dbbd0">com dashboards.</text>
+<rect x="23" y="167" width="190" height="34" rx="17.0" fill="#6ea8ff" stroke="#6ea8ff" stroke-opacity="1" stroke-width="1.6"/><text x="62.0" y="189.5" font-size="16" font-weight="700" fill="#0b0f15">Ver projeto</text><path d="M164.0 189.0 L172.0 181.0 M166.0 180.0 H173.0 V187.0" stroke="#0b0f15" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="227" y="167" width="190" height="34" rx="17.0" fill="none" stroke="#6ea8ff" stroke-opacity="0.55" stroke-width="1.6"/><text x="285.0" y="189.5" font-size="16" font-weight="700" fill="#6ea8ff">Código</text><path d="M351.0 179.0 L347.0 184.0 L351.0 189.0 M357.0 179.0 L361.0 184.0 L357.0 189.0" stroke="#6ea8ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
