@@ -14,39 +14,37 @@
 
 <div align="center">
 
-<img src="./assets/selos/grupo-ti.svg" width="100%" alt="Tecnologia da Informação"/>
+<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/selos/vitrine.svg" width="100%" alt="18 certificações: Data Science e IA, Engenharia de Dados, Power BI, Fundamentos da IA Moderna, Dashboard com Agentes de IA, IA Generativa e ChatGPT, Java com IA, Git e GitHub, Lean Seis Sigma Green Belt, Gestão de Processos, Programa 5S, OEE, SMED Setup Rápido, Comunicação Assertiva, Tratamento de Não Conformidades, Elements of AI, Visual Data Science, Visual Exploration of Data · L1"/></a>
 
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-data-science-e-ia.pdf"><img src="./assets/selos/data-science-e-ia.svg" width="9%" alt="Fundamentos de Data Science e Inteligência Artificial — Data Science Academy" title="Fundamentos de Data Science e Inteligência Artificial — Data Science Academy"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-engenharia-de-dados.pdf"><img src="./assets/selos/engenharia-de-dados.svg" width="9%" alt="Fundamentos de Engenharia de Dados — Data Science Academy" title="Fundamentos de Engenharia de Dados — Data Science Academy"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fm2s-power-bi.pdf"><img src="./assets/selos/power-bi.svg" width="9%" alt="Power BI — FM2S Educação e Consultoria" title="Power BI — FM2S Educação e Consultoria"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-fundamentos-da-ia-moderna.pdf"><img src="./assets/selos/fundamentos-da-ia-moderna.svg" width="9%" alt="Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes — DIO" title="Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes — DIO"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-dashboard-porsche-agentes-de-ia.pdf"><img src="./assets/selos/dashboard-com-agentes-de-ia.svg" width="9%" alt="Criando uma Dashboard da Porsche com Agentes de IA — DIO" title="Criando uma Dashboard da Porsche com Agentes de IA — DIO"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fgv-ia-generativa-e-chatgpt.pdf"><img src="./assets/selos/ia-generativa-e-chatgpt.svg" width="9%" alt="IA Generativa e o ChatGPT: Potencializando o Trabalho e Ganhando Eficiência — FGV Online" title="IA Generativa e o ChatGPT: Potencializando o Trabalho e Ganhando Eficiência — FGV Online"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/itau-dio-bootcamp-java-com-ia.pdf"><img src="./assets/selos/java-com-ia.svg" width="9%" alt="Bootcamp Itaú – Java com Inteligência Artificial (boas-vindas) — Itaú · DIO" title="Bootcamp Itaú – Java com Inteligência Artificial (boas-vindas) — Itaú · DIO"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-principios-do-git-e-github.pdf"><img src="./assets/selos/git-e-github.svg" width="9%" alt="Princípios do Git e GitHub — DIO" title="Princípios do Git e GitHub — DIO"/></a>
-
+<details>
+<summary><b>📂 Abrir um certificado</b></summary>
 <br/>
 
-<img src="./assets/selos/grupo-engenharia.svg" width="100%" alt="Engenharia de Produção"/>
-
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-lean-seis-sigma-green-belt.pdf"><img src="./assets/selos/lean-seis-sigma-green-belt.svg" width="9%" alt="Certificação Lean Seis Sigma Green Belt — FM2S Educação e Consultoria" title="Certificação Lean Seis Sigma Green Belt — FM2S Educação e Consultoria"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-gestao-de-processos.pdf"><img src="./assets/selos/gestao-de-processos.svg" width="9%" alt="Gestão de Processos — FM2S Educação e Consultoria" title="Gestão de Processos — FM2S Educação e Consultoria"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-programa-5s.pdf"><img src="./assets/selos/programa-5s.svg" width="9%" alt="Programa 5S — FM2S Educação e Consultoria" title="Programa 5S — FM2S Educação e Consultoria"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-oee.pdf"><img src="./assets/selos/oee.svg" width="9%" alt="OEE – Indicador de Efetividade Global — FM2S Educação e Consultoria" title="OEE – Indicador de Efetividade Global — FM2S Educação e Consultoria"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-smed-setup-rapido.pdf"><img src="./assets/selos/smed-setup-rapido.svg" width="9%" alt="SMED – Setup Rápido — FM2S Educação e Consultoria" title="SMED – Setup Rápido — FM2S Educação e Consultoria"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-comunicacao-assertiva.pdf"><img src="./assets/selos/comunicacao-assertiva.svg" width="9%" alt="Comunicação Assertiva — FM2S Educação e Consultoria" title="Comunicação Assertiva — FM2S Educação e Consultoria"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-tratamento-de-nao-conformidades.pdf"><img src="./assets/selos/tratamento-de-nao-conformidades.svg" width="9%" alt="Tratamento de Não Conformidades (TNC) — FM2S Educação e Consultoria" title="Tratamento de Não Conformidades (TNC) — FM2S Educação e Consultoria"/></a>
-
+<b>Tecnologia da Informação</b><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-data-science-e-ia.pdf">Fundamentos de Data Science e Inteligência Artificial</a> — Data Science Academy · <a href="https://mycourse.app/Cm3lnpPzmqVKmZak0">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-engenharia-de-dados.pdf">Fundamentos de Engenharia de Dados</a> — Data Science Academy · <a href="https://mycourse.app/B6dhcVH25seadhCQH">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fm2s-power-bi.pdf">Power BI</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/6ce90f2d79e410af5250f37ada14c18769645ac0">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-fundamentos-da-ia-moderna.pdf">Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes</a> — DIO</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-dashboard-porsche-agentes-de-ia.pdf">Criando uma Dashboard da Porsche com Agentes de IA</a> — DIO</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fgv-ia-generativa-e-chatgpt.pdf">IA Generativa e o ChatGPT: Potencializando o Trabalho e Ganhando Eficiência</a> — FGV Online</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/itau-dio-bootcamp-java-com-ia.pdf">Bootcamp Itaú – Java com Inteligência Artificial (boas-vindas)</a> — Itaú · DIO</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-principios-do-git-e-github.pdf">Princípios do Git e GitHub</a> — DIO</sub><br/>
 <br/>
-
-<img src="./assets/selos/grupo-internacional.svg" width="100%" alt="Certificados Internacionais"/>
-
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/helsinki-elements-of-ai.jpg"><img src="./assets/selos/elements-of-ai.svg" width="9%" alt="Elements of AI — University of Helsinki · MinnaLearn" title="Elements of AI — University of Helsinki · MinnaLearn"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-explorations-in-data-science.pdf"><img src="./assets/selos/visual-data-science.svg" width="9%" alt="Visual Explorations in Data Science — Wolfram U" title="Visual Explorations in Data Science — Wolfram U"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-exploration-of-data-level-1.pdf"><img src="./assets/selos/visual-exploration-of-data-l1.svg" width="9%" alt="Visual Exploration of Data — Level 1 — Wolfram U" title="Visual Exploration of Data — Level 1 — Wolfram U"/></a>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/selos/ver-todas.svg" width="9%" alt="Ver todas as certificações"/></a>
-
-<sub>Passe o mouse num ícone para ver o curso · clique para abrir o certificado. Links oficiais de validação ficam na lista completa do repositório.</sub>
+<b>Engenharia de Produção</b><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-lean-seis-sigma-green-belt.pdf">Certificação Lean Seis Sigma Green Belt</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/c454c6de8be2eca6d17d1c4139df25df25ef1a28">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-gestao-de-processos.pdf">Gestão de Processos</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/40abcb3549690120a081232eb7b2bdc39a809f6f">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-programa-5s.pdf">Programa 5S</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/b8623372a363b3094517b780ad6cb0d1e58ec4d9">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-oee.pdf">OEE – Indicador de Efetividade Global</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/1fbe5572f563d9d8f16a248c0a7db52f7ef18f5b">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-smed-setup-rapido.pdf">SMED – Setup Rápido</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/4ce6baaea1403269e5cf8d32414589b046f528ce">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-comunicacao-assertiva.pdf">Comunicação Assertiva</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/3c8b9abbf9ae1726ea07803373cabc8c617771bb">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-tratamento-de-nao-conformidades.pdf">Tratamento de Não Conformidades (TNC)</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/e79a50bd6b4392b097552ebe21495439319e5f0c">validar</a></sub><br/>
+<br/>
+<b>Certificados Internacionais</b><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/helsinki-elements-of-ai.jpg">Elements of AI</a> — University of Helsinki · MinnaLearn · <a href="https://certificates.mooc.fi/validate/1xq9cshxb5i">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-explorations-in-data-science.pdf">Visual Explorations in Data Science</a> — Wolfram U</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-exploration-of-data-level-1.pdf">Visual Exploration of Data — Level 1</a> — Wolfram U</sub><br/>
+<br/>
+</details>
 
 </div>
 <!-- CERTS:END -->
