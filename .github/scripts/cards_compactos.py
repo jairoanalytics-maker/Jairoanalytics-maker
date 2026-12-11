@@ -203,6 +203,6 @@ def bloco(projetos, owner):
                 f'<a href="{codigo}"><img src="./assets/projetos/{p["arquivo"]}-dir.svg" width="16%" '
                 f'alt="{nome} — código"/></a>')
         linhas.append("\n&nbsp;\n".join(cards))
-    linhas += ["</p>", "", '<p align="center"><sub>Lado esquerdo do card abre o projeto · lado direito abre o código</sub></p>',
+    linhas += ["</p>",
                "<!-- PROJETOS:END -->"]
     return "\n".join(linhas)
