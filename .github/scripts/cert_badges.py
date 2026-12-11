@@ -334,24 +334,10 @@ def main():
     ordem = {g[0]: k for k, g in enumerate(grupos)}
     certs.sort(key=lambda c: ordem.get(grupo_de(c) if grupo_de(c) in conhecidos else "outros", 99))
     open(os.path.join(OUT, "vitrine.svg"), "w", encoding="utf-8").write(vitrine_svg(certs))
-    links = []
-    for gid, label, color, icone in grupos:
-        items = [c for c in certs if (grupo_de(c) if grupo_de(c) in conhecidos else "outros") == gid]
-        if not items:
-            continue
-        links.append(f"<b>{NOME[gid]}</b><br/>")
-        for c in items:
-            pdf = f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
-            extra = f' · <a href="{html.escape(c["link_validacao"])}">validar</a>' if c.get("link_validacao") else ""
-            links.append(f'<sub><a href="{pdf}">{html.escape(c.get("titulo", ""))}</a> — '
-                         f'{html.escape(c.get("instituicao") or "")}{extra}</sub><br/>')
-        links.append("<br/>")
     block = ("<!-- CERTS:START -->\n<div align=\"center\">\n\n"
              f'<a href="{REPO}"><img src="./assets/selos/vitrine.svg" width="100%" alt="{n} certificações: '
              + html.escape(", ".join(c.get("curto") or c.get("titulo", "") for c in certs)) + '"/></a>\n\n'
-             "<details>\n<summary><img src=\"./assets/botoes/certificados.svg\" height=\"44\" alt=\"Abrir um certificado\"/></summary>\n<br/>\n\n"
-             + "\n".join(links) +
-             "\n</details>\n\n</div>\n<!-- CERTS:END -->")
+             "</div>\n<!-- CERTS:END -->")
     readme = os.path.join(ROOT, "README.md")
     md = open(readme, encoding="utf-8").read()
     md = re.sub(r"<!-- CERTS:START -->.*?<!-- CERTS:END -->", lambda m: block, md, flags=re.S)

@@ -93,20 +93,6 @@ def secundario(texto, icone=None, cor=AZUL, atraso=0):
     return svg(W, corpo, dsh, texto)
 
 
-def disclosure(texto, icone, cor=AZUL):
-    """botão para abrir uma lista (summary): ícone, texto e seta para baixo que balança."""
-    tw = largura(texto)
-    W = 28 + 30 + tw + 16 + 24 + 22
-    ic = glifo(icone, 24, H / 2 - 10, 20, cor)
-    seta = (f'<g>{glifo("baixo", W - 44, H / 2 - 9, 18, TEXTO)}<animateTransform attributeName="transform" '
-            f'type="translate" values="0 0;0 3;0 0" dur="1.8s" repeatCount="indefinite" calcMode="spline" '
-            f'keySplines=".45 0 .55 1;.45 0 .55 1"/></g>')
-    corpo = (f'<rect x="1" y="1" width="{W - 2:.0f}" height="{H - 2}" rx="{H / 2 - 1}" fill="{ESCURO}" '
-             f'stroke="{cor}" stroke-opacity=".45" stroke-width="1.4"/>{ic}'
-             f'<text x="58" y="{H / 2 + 6}" font-size="17" font-weight="600" fill="{TEXTO}">{html.escape(texto)}</text>{seta}')
-    return svg(W, corpo, "", texto)
-
-
 def visitas(total, out_dir=None):
     """contador de visitas: ponto verde pulsando, olho, rótulo em mono e o número em azul."""
     n = f"{total:,}".replace(",", ".")
@@ -136,7 +122,6 @@ BOTOES = [
     ("github", secundario, ("GitHub", "codigo", "#a78bfa", 1.2)),
     ("email", secundario, ("E-mail", "carta", "#fbbf24", 1.8)),
     ("whatsapp", secundario, ("WhatsApp", "conversa", "#4ade80", 2.4)),
-    ("certificados", disclosure, ("Abrir um certificado", "pasta")),
 ]
 
 
