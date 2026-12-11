@@ -37,6 +37,30 @@ def jpg(nome):
         return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
 
 
+def moldura(W, H, modo):
+    """pedaço de um painel único: 'topo' (cantos de cima arredondados), 'meio' (só laterais) ou 'base'."""
+    y0 = 0 if modo == "topo" else -40
+    y1 = H if modo == "base" else H + 40
+    return (f'<defs><radialGradient id="gw{modo}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" '
+            f'gradientTransform="translate(800 {H / 2:.0f}) scale(640 {max(H, 300)})"><stop offset="0" stop-color="#2f6fc0" '
+            f'stop-opacity=".16"/><stop offset="1" stop-color="#2f6fc0" stop-opacity="0"/></radialGradient></defs>'
+            f'<rect y="{y0}" width="{W}" height="{y1 - y0}" rx="24" fill="#04070d"/>'
+            f'<rect y="{y0}" width="{W}" height="{y1 - y0}" rx="24" fill="url(#gw{modo})"/>'
+            f'<rect x="1" y="{y0 + 1}" width="{W - 2}" height="{y1 - y0 - 2}" rx="23" fill="none" stroke="#7ab2ff" '
+            f'stroke-opacity=".16" stroke-width="2"/>')
+
+
+def cabecalho_painel():
+    """topo do painel: '// projetos · Meus projetos, desenvolvidos durante minha jornada.'"""
+    from paineis import cabecalho
+    W, H = 1200, 176
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{SANS}" '
+            f'role="img" aria-label="Meus projetos, desenvolvidos durante minha jornada.">' + moldura(W, H, "topo")
+            + cabecalho("// projetos", "Meus projetos, desenvolvidos", "durante minha jornada.",
+                        "Painéis de vendas, estoque, qualidade e manutenção, e um app de planejamento de paradas.")
+            + '</svg>\n')
+
+
 def vitrine():
     n = len(PAINEIS)
     T = SLOT * n
@@ -50,14 +74,8 @@ def vitrine():
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          f'font-family="{SANS}" role="img" aria-label="Dashboards: Vendas, Estoque, Qualidade, Manutenção e Marco">',
          '<defs>',
-         '<radialGradient id="gw" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" '
-         'gradientTransform="translate(800 320) scale(640 380)"><stop offset="0" stop-color="#2f6fc0" stop-opacity=".16"/>'
-         '<stop offset="1" stop-color="#2f6fc0" stop-opacity="0"/></radialGradient>',
-         f'<clipPath id="pn"><rect width="{W}" height="{H}" rx="24"/></clipPath>',
          f'<clipPath id="jw"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="16"/></clipPath>',
-         '</defs>',
-         f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="#04070d"/><rect width="{W}" height="{H}" fill="url(#gw)"/></g>',
-         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#7ab2ff" stroke-opacity=".16" stroke-width="2"/>']
+         '</defs>', moldura(W, H, "meio")]
 
     # ---------- destaque que percorre a lista
     ys = [ly + i * ih for i in range(n)]
@@ -175,10 +193,18 @@ AW, AH = 1200, 128          # faixa inteira; cortada em 10 peças de 120 (2 por 
 def _faixa_fundo():
     p = AW // 10
     grade = "".join(f"M{k * p} 0V{AH}" for k in range(1, 10))
-    return (f'<rect width="{AW}" height="{AH}" rx="22" fill="#04070d"/>'
-            f'<path d="{grade}" stroke="#9fc3f0" stroke-opacity=".06"/>'
-            f'<rect x="1" y="1" width="{AW - 2}" height="{AH - 2}" rx="21" fill="none" stroke="#7ab2ff" '
-            f'stroke-opacity=".16" stroke-width="2"/>')
+    return moldura(AW, AH, "base") + f'<path d="{grade}" stroke="#9fc3f0" stroke-opacity=".05"/>'
+
+
+def _janela(i, on="1", off="0"):
+    """mesmo ciclo da vitrine: o bloco i acende enquanto o dashboard i está na tela."""
+    n, f = len(PAINEIS), FADE / (SLOT * len(PAINEIS))
+    a, b = i / n, (i + 1) / n
+    rep = f'dur="{SLOT * n}s" repeatCount="indefinite"'
+    if i == 0:
+        return f'<animate attributeName="opacity" values="{on};{on};{off};{off};{on}" keyTimes="0;{b - f:.4f};{b:.4f};{1 - f:.4f};1" {rep}/>'
+    return (f'<animate attributeName="opacity" values="{off};{off};{on};{on};{off};{off}" '
+            f'keyTimes="0;{a:.4f};{a + f:.4f};{b - f:.4f};{b:.4f};1" {rep}/>')
 
 
 def _acao(i, arq, nome, cor):
@@ -201,7 +227,11 @@ def _acao(i, arq, nome, cor):
             f'<rect x="{x0 + 126.7}" y="72.7" width="102.6" height="36.6" rx="18.3" fill="#0b1422" stroke="#9fc3f0" '
             f'stroke-opacity=".28" stroke-width="1.4"/>{ic_cod}'
             f'<text x="{x0 + 166}" y="96" font-size="13" font-weight="600" fill="#e6eef8">Código</text>'
-            f'<rect x="{cx - 60}" y="1" width="120" height="2" fill="{cor}" opacity=".7"/>')
+            f'<rect x="{x0 + 4}" y="0" width="232" height="{AH - 4}" rx="16" fill="{cor}" fill-opacity=".09" '
+            f'stroke="{cor}" stroke-opacity=".45" opacity="{1 if i == 0 else 0}">{_janela(i)}</rect>'
+            f'<rect x="{cx - 60}" y="0" width="120" height="3" rx="1.5" fill="{cor}" opacity=".25"/>'
+            f'<rect x="{cx - 90}" y="0" width="180" height="3" rx="1.5" fill="{cor}" opacity="{1 if i == 0 else 0}">'
+            f'{_janela(i)}</rect>')
 
 
 def acoes():
@@ -226,9 +256,19 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "vitrine.svg"), "w") as fh:
         fh.write(vitrine())
+    with open(os.path.join(OUT, "cabecalho.svg"), "w") as fh:
+        fh.write(cabecalho_painel())
     trecho = acoes()
-    print("OK: vitrine.svg e botões de cada dashboard. Trecho do README (embaixo da vitrine):")
-    print('<p align="center">' + trecho + "</p>")
+    print("OK: cabecalho, vitrine e botões. Trecho do README:")
+    print(bloco_readme(trecho))
+
+
+def bloco_readme(trecho):
+    """cabeçalho + vitrine + faixa em linha, coladas e alinhadas ao topo: um painel só."""
+    return ('<a name="dashboards"></a>\n<p align="center">'
+            '<img src="./assets/dashboards/cabecalho.svg" width="99.9%" align="top" alt="Meus projetos, desenvolvidos durante minha jornada."/><br/>'
+            f'<a href="{SITE}#projetos"><img src="./assets/dashboards/vitrine.svg" width="99.9%" align="top" '
+            'alt="Dashboards de Vendas, Estoque, Qualidade e Manutenção e o app Marco"/></a><br/>' + trecho + '</p>')
 
 
 if __name__ == "__main__":
