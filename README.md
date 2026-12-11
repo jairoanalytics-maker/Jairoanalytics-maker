@@ -62,20 +62,10 @@
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
 
 <!-- 6. projetos -->
-<p align="center"><img src="./assets/projetos/cabecalho.svg" width="100%" alt="Projetos recentes: feitos agora, no ar e evoluindo."/></p>
-
 <!-- PROJETOS:START -->
-<p align="center">
-<a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/"><img src="./assets/projetos/dashboard-porsche-sale-esq.svg" width="16%" alt="Porsche Sales — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/Dashboard_Porsche_Sale"><img src="./assets/projetos/dashboard-porsche-sale-dir.svg" width="16%" alt="Porsche Sales — código"/></a>
-&nbsp;
-<a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/painel-trafego-esq.svg" width="16%" alt="Painel de Tráfego — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/painel-trafego"><img src="./assets/projetos/painel-trafego-dir.svg" width="16%" alt="Painel de Tráfego — código"/></a>
-&nbsp;
-<a href="https://jairoanalytics-maker.github.io/guia-ia/"><img src="./assets/projetos/guia-ia-esq.svg" width="16%" alt="Jairo.AI — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/guia-ia"><img src="./assets/projetos/guia-ia-dir.svg" width="16%" alt="Jairo.AI — código"/></a>
-<br/>
-<a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/"><img src="./assets/projetos/optimizar-esq.svg" width="16%" alt="OPTIMIZAR — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/OPTIMIZAR"><img src="./assets/projetos/optimizar-dir.svg" width="16%" alt="OPTIMIZAR — código"/></a>
-&nbsp;
-<a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/projetos/jaironatanael-esq.svg" width="16%" alt="Portfólio — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael"><img src="./assets/projetos/jaironatanael-dir.svg" width="16%" alt="Portfólio — código"/></a>
-</p>
+<div>
+<img src="./assets/projetos/mural-cabecalho.svg" width="99.96%" align="left" hspace="0" vspace="0" alt="Projetos recentes: feitos agora, no ar e evoluindo."/><a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/"><img src="./assets/projetos/mural-0-0.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Porsche Sales — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/Dashboard_Porsche_Sale"><img src="./assets/projetos/mural-0-1.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Porsche Sales — código"/></a><a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/mural-0-2.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Painel de Tráfego — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/painel-trafego"><img src="./assets/projetos/mural-0-3.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Painel de Tráfego — código"/></a><a href="https://jairoanalytics-maker.github.io/guia-ia/"><img src="./assets/projetos/mural-0-4.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Jairo.AI — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/guia-ia"><img src="./assets/projetos/mural-0-5.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Jairo.AI — código"/></a><img src="./assets/projetos/mural-1-0.svg" width="16.66%" align="left" hspace="0" vspace="0" alt=""/><a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/"><img src="./assets/projetos/mural-1-1.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="OPTIMIZAR — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/OPTIMIZAR"><img src="./assets/projetos/mural-1-2.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="OPTIMIZAR — código"/></a><a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/projetos/mural-1-3.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Portfólio — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael"><img src="./assets/projetos/mural-1-4.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Portfólio — código"/></a><img src="./assets/projetos/mural-1-5.svg" width="16.66%" align="left" hspace="0" vspace="0" alt=""/><img src="./assets/projetos/mural-rodape.svg" width="99.96%" align="left" hspace="0" vspace="0" alt=""/>
+</div>
 <!-- PROJETOS:END -->
 
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>

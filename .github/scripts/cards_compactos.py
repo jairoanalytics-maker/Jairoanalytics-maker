@@ -182,29 +182,112 @@ def card(p, metade):
 '''
 
 
+# ------------------------------------------------------------------ mural
+# Os cards e o cabeçalho formam UM painel só (o "mural"). O desenho é feito inteiro em coordenadas do mural
+# e cortado em peças (viewBox) de 1/6 da largura; no README as peças flutuam lado a lado (align="left"),
+# sem espaço entre elas, então o fundo fica contínuo e cada metade de card continua com o seu link.
+MW, CAB, LIN, ROD, GUT = 1410, 196, 298, 28, 15      # largura, cabeçalho, linha de cards, rodapé, margem
+PECA = MW // 6                                        # 235 = meia célula (metade de um card + margem)
+
+
+def _corpo_card(p, uid):
+    """conteúdo do card (sem o <svg> de fora), com ids próprios para conviver com os outros no mural."""
+    s = card(p, "esq")
+    s = s[s.index(">", s.index("<svg")) + 1:s.rindex("</svg>")]
+    for i in ("bg", "gl", "claro", "bp"):
+        s = s.replace(f'id="{i}"', f'id="{uid}{i}"').replace(f"url(#{i})", f"url(#{uid}{i})")
+    return s
+
+
+def _fundo(alt):
+    """fundo contínuo do mural, em coordenadas do mural (cada peça mostra só o seu pedaço)."""
+    return (f'<defs><radialGradient id="mg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" '
+            f'gradientTransform="translate({MW * .55:.0f} {alt * .35:.0f}) scale({MW * .55:.0f} {alt * .7:.0f})">'
+            '<stop offset="0" stop-color="#1d4f8f" stop-opacity=".30"/><stop offset="1" stop-color="#1d4f8f" '
+            f'stop-opacity="0"/></radialGradient></defs>'
+            f'<rect width="{MW}" height="{alt}" rx="24" fill="#04070d"/>'
+            f'<rect width="{MW}" height="{alt}" rx="24" fill="url(#mg)"/>'
+            + _grade(alt) +
+            f'<rect x="1" y="1" width="{MW - 2}" height="{alt - 2}" rx="23" fill="none" stroke="#7ab2ff" '
+            f'stroke-opacity=".16" stroke-width="2"/>')
+
+
+def _grade(alt):
+    """grade fina como a do site, alinhada com as emendas das peças (assim as emendas somem no desenho)."""
+    xs = [k * PECA / 2 for k in range(1, 12)]
+    ys = [CAB] + [CAB + k * LIN / 2 for k in range(1, 2 * ((alt - CAB - ROD) // LIN) + 1)]
+    d = "".join(f"M{x:.1f} 0V{alt}" for x in xs) + "".join(f"M0 {y:.1f}H{MW}" for y in ys)
+    return f'<path d="{d}" stroke="#9fc3f0" stroke-opacity=".06" stroke-width="1"/>'
+
+
+def _peca(x, y, w, h, alt, conteudo="", rotulo=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{x} {y} {w} {h}" '
+            f'font-family="{SANS}" role="img" aria-label="{esc(rotulo)}">{_fundo(alt)}{conteudo}</svg>\n')
+
+
+def _linhas(projetos):
+    """[(linha, [(projeto ou None, peça)])]: cada card ocupa 2 peças; sobras viram peças vazias nas bordas."""
+    out = []
+    for r in range(0, len(projetos), 3):
+        grupo = projetos[r:r + 3]
+        vazio = 3 - len(grupo)
+        pecas = [None] * vazio + [q for q in grupo for _ in (0, 1)] + [None] * vazio
+        out.append((r // 3, pecas))
+    return out
+
+
 def salvar(projetos, pasta):
-    for p in projetos:
-        for m in ("esq", "dir"):
-            with open(os.path.join(pasta, f"{p['arquivo']}-{m}.svg"), "w") as fh:
-                fh.write(card(p, m))
+    from paineis import cabecalho                      # mesmo cabeçalho dos outros painéis
+    linhas = _linhas(projetos)
+    alt = CAB + len(linhas) * LIN + ROD
+    for f in os.listdir(pasta):                       # tira peças/metades antigas
+        if f.startswith("mural-") or f.endswith(("-esq.svg", "-dir.svg")):
+            os.remove(os.path.join(pasta, f))
+    cab = cabecalho("// projetos recentes", "Feitos agora,", "no ar e evoluindo.",
+                    "Lado esquerdo do card abre o projeto · lado direito abre o código.", y=40)
+    with open(os.path.join(pasta, "mural-cabecalho.svg"), "w") as fh:
+        fh.write(_peca(0, 0, MW, CAB, alt, cab, "Projetos recentes: feitos agora, no ar e evoluindo."))
+    for r, pecas in linhas:
+        y = CAB + r * LIN
+        vistos = {}
+        for c, q in enumerate(pecas):
+            x = c * PECA
+            conteudo, rot = "", ""
+            if q is not None:
+                k = q["repo"]
+                if k not in vistos:
+                    vistos[k] = x                     # x da primeira metade
+                x0 = vistos[k]
+                uid = re.sub(r"[^a-z0-9]", "", k.lower())[:12]
+                conteudo = f'<g transform="translate({x0 + GUT} {y + GUT})">{_corpo_card(q, uid)}</g>'
+                rot = _nome(q, k.lower())
+            with open(os.path.join(pasta, f"mural-{r}-{c}.svg"), "w") as fh:
+                fh.write(_peca(x, y, PECA, LIN, alt, conteudo, rot))
+    with open(os.path.join(pasta, "mural-rodape.svg"), "w") as fh:
+        fh.write(_peca(0, alt - ROD, MW, ROD, alt))
 
 
 def bloco(projetos, owner):
-    linhas = ["<!-- PROJETOS:START -->", '<p align="center">']
-    for i in range(0, len(projetos), POR_LINHA):
-        if i:
-            linhas.append("<br/>")
-        cards = []
-        for p in projetos[i:i + POR_LINHA]:
-            nome = esc(_nome(p, p["repo"].lower()))
-            codigo = f"https://github.com/{owner}/{p['repo']}"
-            site = p["link"] if p.get("ao_vivo") else codigo
-            cards.append(
-                f'<a href="{site}"><img src="./assets/projetos/{p["arquivo"]}-esq.svg" width="16%" '
-                f'alt="{nome} — ver projeto"/></a>'
-                f'<a href="{codigo}"><img src="./assets/projetos/{p["arquivo"]}-dir.svg" width="16%" '
-                f'alt="{nome} — código"/></a>')
-        linhas.append("\n&nbsp;\n".join(cards))
-    linhas += ["</p>",
-               "<!-- PROJETOS:END -->"]
-    return "\n".join(linhas)
+    """README: peças flutuando lado a lado (align="left") formam o mural; cada metade de card tem o seu link."""
+    pct = "16.66%"
+    L = ["<!-- PROJETOS:START -->", "<div>",
+         '<img src="./assets/projetos/mural-cabecalho.svg" width="99.96%" align="left" hspace="0" vspace="0" '
+         'alt="Projetos recentes: feitos agora, no ar e evoluindo."/>']
+    for r, pecas in _linhas(projetos):
+        vistos = set()
+        for c, q in enumerate(pecas):
+            src = f"./assets/projetos/mural-{r}-{c}.svg"
+            if q is None:
+                L.append(f'<img src="{src}" width="{pct}" align="left" hspace="0" vspace="0" alt=""/>')
+                continue
+            nome = esc(_nome(q, q["repo"].lower()))
+            codigo = f"https://github.com/{owner}/{q['repo']}"
+            if q["repo"] not in vistos:
+                vistos.add(q["repo"])
+                href, alt = (q["link"] if q.get("ao_vivo") else codigo), f"{nome} — ver projeto"
+            else:
+                href, alt = codigo, f"{nome} — código"
+            L.append(f'<a href="{href}"><img src="{src}" width="{pct}" align="left" hspace="0" vspace="0" alt="{alt}"/></a>')
+    L.append('<img src="./assets/projetos/mural-rodape.svg" width="99.96%" align="left" hspace="0" vspace="0" alt=""/>')
+    # tudo numa linha só: quebras de linha viram espaços e empurram as peças
+    return "\n".join(["<!-- PROJETOS:START -->", "<div>", "".join(L[2:]), "</div>", "<!-- PROJETOS:END -->"])
