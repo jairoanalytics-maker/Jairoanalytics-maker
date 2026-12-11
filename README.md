@@ -1,7 +1,3 @@
-<img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
-
-<p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
-
 <!-- 1. quem sou eu -->
 <div align="center">
 
@@ -63,9 +59,9 @@
 
 <!-- 6. projetos -->
 <!-- PROJETOS:START -->
-<div>
-<img src="./assets/projetos/mural-cabecalho.svg" width="99.96%" align="left" hspace="0" vspace="0" alt="Projetos recentes: feitos agora, no ar e evoluindo."/><a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/"><img src="./assets/projetos/mural-0-0.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Porsche Sales — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/Dashboard_Porsche_Sale"><img src="./assets/projetos/mural-0-1.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Porsche Sales — código"/></a><a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/mural-0-2.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Painel de Tráfego — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/painel-trafego"><img src="./assets/projetos/mural-0-3.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Painel de Tráfego — código"/></a><a href="https://jairoanalytics-maker.github.io/guia-ia/"><img src="./assets/projetos/mural-0-4.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Jairo.AI — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/guia-ia"><img src="./assets/projetos/mural-0-5.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Jairo.AI — código"/></a><img src="./assets/projetos/mural-1-0.svg" width="16.66%" align="left" hspace="0" vspace="0" alt=""/><a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/"><img src="./assets/projetos/mural-1-1.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="OPTIMIZAR — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/OPTIMIZAR"><img src="./assets/projetos/mural-1-2.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="OPTIMIZAR — código"/></a><a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/projetos/mural-1-3.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Portfólio — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael"><img src="./assets/projetos/mural-1-4.svg" width="16.66%" align="left" hspace="0" vspace="0" alt="Portfólio — código"/></a><img src="./assets/projetos/mural-1-5.svg" width="16.66%" align="left" hspace="0" vspace="0" alt=""/><img src="./assets/projetos/mural-rodape.svg" width="99.96%" align="left" hspace="0" vspace="0" alt=""/>
-</div>
+<p align="center">
+<img src="./assets/projetos/mural-cabecalho.svg" width="99.96%" align="top" alt="Projetos recentes: feitos agora, no ar e evoluindo."/><br/><a href="https://jairoanalytics-maker.github.io/Dashboard_Porsche_Sale/"><img src="./assets/projetos/mural-0-0.svg" width="16.66%" align="top" alt="Porsche Sales — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/Dashboard_Porsche_Sale"><img src="./assets/projetos/mural-0-1.svg" width="16.66%" align="top" alt="Porsche Sales — código"/></a><a href="https://jairoanalytics-maker.github.io/painel-trafego/"><img src="./assets/projetos/mural-0-2.svg" width="16.66%" align="top" alt="Painel de Tráfego — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/painel-trafego"><img src="./assets/projetos/mural-0-3.svg" width="16.66%" align="top" alt="Painel de Tráfego — código"/></a><a href="https://jairoanalytics-maker.github.io/guia-ia/"><img src="./assets/projetos/mural-0-4.svg" width="16.66%" align="top" alt="Jairo.AI — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/guia-ia"><img src="./assets/projetos/mural-0-5.svg" width="16.66%" align="top" alt="Jairo.AI — código"/></a><br/><img src="./assets/projetos/mural-1-0.svg" width="16.66%" align="top" alt=""/><a href="https://jairoanalytics-maker.github.io/OPTIMIZAR/"><img src="./assets/projetos/mural-1-1.svg" width="16.66%" align="top" alt="OPTIMIZAR — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/OPTIMIZAR"><img src="./assets/projetos/mural-1-2.svg" width="16.66%" align="top" alt="OPTIMIZAR — código"/></a><a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/projetos/mural-1-3.svg" width="16.66%" align="top" alt="Portfólio — ver projeto"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael"><img src="./assets/projetos/mural-1-4.svg" width="16.66%" align="top" alt="Portfólio — código"/></a><img src="./assets/projetos/mural-1-5.svg" width="16.66%" align="top" alt=""/><br/><img src="./assets/projetos/mural-rodape.svg" width="99.96%" align="top" alt=""/>
+</p>
 <!-- PROJETOS:END -->
 
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
@@ -76,6 +72,10 @@
 <div align="center">
 
 <a href="https://jairoanalytics-maker.github.io/jaironatanael/#projetos"><img src="./assets/dashboards/vitrine.svg" width="100%" alt="Dashboards de Vendas, Estoque, Qualidade e Manutenção e o app Marco de planejamento de paradas — clique para explorar no portfólio"/></a>
+
+<br/>
+
+<p align="center"><a href="https://jairoanalytics-maker.github.io/jaironatanael/#vendas"><img src="./assets/dashboards/acao-vendas-esq.svg" width="9.99%" align="top" alt="Expandir o dashboard de Vendas"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael/blob/main/index.html#L504-L511"><img src="./assets/dashboards/acao-vendas-dir.svg" width="9.99%" align="top" alt="Código do dashboard de Vendas"/></a><a href="https://jairoanalytics-maker.github.io/jaironatanael/#estoque"><img src="./assets/dashboards/acao-estoque-esq.svg" width="9.99%" align="top" alt="Expandir o dashboard de Estoque"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael/blob/main/index.html#L512-L518"><img src="./assets/dashboards/acao-estoque-dir.svg" width="9.99%" align="top" alt="Código do dashboard de Estoque"/></a><a href="https://jairoanalytics-maker.github.io/jaironatanael/#qualidade"><img src="./assets/dashboards/acao-qualidade-esq.svg" width="9.99%" align="top" alt="Expandir o dashboard de Qualidade"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael/blob/main/index.html#L519-L526"><img src="./assets/dashboards/acao-qualidade-dir.svg" width="9.99%" align="top" alt="Código do dashboard de Qualidade"/></a><a href="https://jairoanalytics-maker.github.io/jaironatanael/#manutencao"><img src="./assets/dashboards/acao-manutencao-esq.svg" width="9.99%" align="top" alt="Expandir o dashboard de Manutenção"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael/blob/main/index.html#L527-L533"><img src="./assets/dashboards/acao-manutencao-dir.svg" width="9.99%" align="top" alt="Código do dashboard de Manutenção"/></a><a href="https://jairoanalytics-maker.github.io/jaironatanael/#marco"><img src="./assets/dashboards/acao-marco-esq.svg" width="9.99%" align="top" alt="Expandir o dashboard de Marco"/></a><a href="https://github.com/jairoanalytics-maker/jaironatanael/blob/main/index.html#L1428"><img src="./assets/dashboards/acao-marco-dir.svg" width="9.99%" align="top" alt="Código do dashboard de Marco"/></a></p>
 
 </div>
 
@@ -98,3 +98,5 @@
 </div>
 
 <p align="center"><img src="./assets/btn-visitas.svg" height="36" alt="Visitas ao perfil" title="Visitas ao perfil"/></p>
+
+<img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>

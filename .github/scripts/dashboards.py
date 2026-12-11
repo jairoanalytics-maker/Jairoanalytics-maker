@@ -159,11 +159,76 @@ def vitrine():
     return "\n".join(o)
 
 
+# ------------------------------------------------------------------ botões de cada dashboard
+SITE = "https://jairoanalytics-maker.github.io/jaironatanael/"
+CODIGO = "https://github.com/jairoanalytics-maker/jaironatanael/blob/main/index.html"
+ACOES = [  # (arquivo, nome curto, cor, link para abrir em tela cheia, trecho do código no site)
+    ("vendas", "Vendas", "#34d399", SITE + "#vendas", CODIGO + "#L504-L511"),
+    ("estoque", "Estoque", "#f5a524", SITE + "#estoque", CODIGO + "#L512-L518"),
+    ("qualidade", "Qualidade", "#a78bfa", SITE + "#qualidade", CODIGO + "#L519-L526"),
+    ("manutencao", "Manutenção", "#22d3ee", SITE + "#manutencao", CODIGO + "#L527-L533"),
+    ("marco", "Marco", "#6ea8ff", SITE + "#marco", CODIGO + "#L1428"),
+]
+AW, AH = 1200, 128          # faixa inteira; cortada em 10 peças de 120 (2 por dashboard)
+
+
+def _faixa_fundo():
+    p = AW // 10
+    grade = "".join(f"M{k * p} 0V{AH}" for k in range(1, 10))
+    return (f'<rect width="{AW}" height="{AH}" rx="22" fill="#04070d"/>'
+            f'<path d="{grade}" stroke="#9fc3f0" stroke-opacity=".06"/>'
+            f'<rect x="1" y="1" width="{AW - 2}" height="{AH - 2}" rx="21" fill="none" stroke="#7ab2ff" '
+            f'stroke-opacity=".16" stroke-width="2"/>')
+
+
+def _acao(i, arq, nome, cor):
+    """bloco de um dashboard: nome no alto e os botões Expandir (claro) e Código (escuro)."""
+    x0 = i * 240
+    cx = x0 + 120
+    ic_exp = (f'<path d="M{x0 + 24} 90 v-6 h6 M{x0 + 24} 84 l6 6 M{x0 + 34} 98 h6 v-6 M{x0 + 40} 98 l-6 -6" '
+              f'stroke="#0b1422" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    ic_cod = (f'<path d="M{x0 + 146} 86 l-5 5 5 5 M{x0 + 156} 86 l5 5 -5 5" stroke="{cor}" stroke-width="2" '
+              f'fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    return (f'<circle cx="{x0 + 26}" cy="38" r="5" fill="{cor}"><animate attributeName="opacity" values="1;.35;1" '
+            f'dur="2.4s" begin="{i * .3:.1f}s" repeatCount="indefinite"/></circle>'
+            f'<text x="{x0 + 40}" y="43" font-size="16" font-weight="600" fill="#f3f7fc">{esc(nome)}</text>'
+            f'<text x="{x0 + 220}" y="43" text-anchor="end" font-family="{MONO}" font-size="11" fill="#5d7390">'
+            f'{i + 1:02d}</text>'
+            # Expandir (metade esquerda)
+            f'<rect x="{x0 + 10}" y="72" width="104" height="38" rx="19" fill="url(#claro)"/>{ic_exp}'
+            f'<text x="{x0 + 48}" y="96" font-size="13" font-weight="600" fill="#0b1422">Expandir</text>'
+            # Código (metade direita)
+            f'<rect x="{x0 + 126.7}" y="72.7" width="102.6" height="36.6" rx="18.3" fill="#0b1422" stroke="#9fc3f0" '
+            f'stroke-opacity=".28" stroke-width="1.4"/>{ic_cod}'
+            f'<text x="{x0 + 166}" y="96" font-size="13" font-weight="600" fill="#e6eef8">Código</text>'
+            f'<rect x="{cx - 60}" y="1" width="120" height="2" fill="{cor}" opacity=".7"/>')
+
+
+def acoes():
+    """gera assets/dashboards/acao-<arquivo>-esq|dir.svg e devolve o HTML da faixa para o README."""
+    corpo = ('<defs><linearGradient id="claro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/>'
+             '<stop offset="1" stop-color="#cfe2ff"/></linearGradient></defs>' + _faixa_fundo()
+             + "".join(_acao(i, *a[:3]) for i, a in enumerate(ACOES)))
+    html_ = []
+    for i, (arq, nome, cor, abrir, cod) in enumerate(ACOES):
+        for k, (lado, link, rot) in enumerate((("esq", abrir, f"Expandir o dashboard de {nome}"),
+                                               ("dir", cod, f"Código do dashboard de {nome}"))):
+            x = i * 240 + k * 120
+            with open(os.path.join(OUT, f"acao-{arq}-{lado}.svg"), "w") as fh:
+                fh.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="{AH}" viewBox="{x} 0 120 {AH}" '
+                         f'font-family="{SANS}" role="img" aria-label="{esc(rot)}">{corpo}</svg>\n')
+            html_.append(f'<a href="{link}"><img src="./assets/dashboards/acao-{arq}-{lado}.svg" width="9.99%" '
+                         f'align="top" alt="{esc(rot)}"/></a>')
+    return "".join(html_)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "vitrine.svg"), "w") as fh:
         fh.write(vitrine())
-    print("OK: vitrine.svg")
+    trecho = acoes()
+    print("OK: vitrine.svg e botões de cada dashboard. Trecho do README (embaixo da vitrine):")
+    print('<p align="center">' + trecho + "</p>")
 
 
 if __name__ == "__main__":

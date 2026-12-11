@@ -268,17 +268,19 @@ def salvar(projetos, pasta):
 
 
 def bloco(projetos, owner):
-    """README: peças flutuando lado a lado (align="left") formam o mural; cada metade de card tem o seu link."""
+    """README: as peças ficam em linha, coladas (sem espaços entre as tags) e alinhadas ao topo (align="top"),
+    o que tira o vão que a linha de texto deixa embaixo de cada imagem. Não usar align="left": o GitHub põe
+    20px de espaço à direita dessas imagens e o mural se desmonta. Cada metade de card tem o seu link."""
     pct = "16.66%"
-    L = ["<!-- PROJETOS:START -->", "<div>",
-         '<img src="./assets/projetos/mural-cabecalho.svg" width="99.96%" align="left" hspace="0" vspace="0" '
-         'alt="Projetos recentes: feitos agora, no ar e evoluindo."/>']
+    img = lambda src, w, alt: f'<img src="{src}" width="{w}" align="top" alt="{alt}"/>'
+    partes = [img("./assets/projetos/mural-cabecalho.svg", "99.96%",
+                  "Projetos recentes: feitos agora, no ar e evoluindo."), "<br/>"]
     for r, pecas in _linhas(projetos):
         vistos = set()
         for c, q in enumerate(pecas):
             src = f"./assets/projetos/mural-{r}-{c}.svg"
             if q is None:
-                L.append(f'<img src="{src}" width="{pct}" align="left" hspace="0" vspace="0" alt=""/>')
+                partes.append(img(src, pct, ""))
                 continue
             nome = esc(_nome(q, q["repo"].lower()))
             codigo = f"https://github.com/{owner}/{q['repo']}"
@@ -287,7 +289,8 @@ def bloco(projetos, owner):
                 href, alt = (q["link"] if q.get("ao_vivo") else codigo), f"{nome} — ver projeto"
             else:
                 href, alt = codigo, f"{nome} — código"
-            L.append(f'<a href="{href}"><img src="{src}" width="{pct}" align="left" hspace="0" vspace="0" alt="{alt}"/></a>')
-    L.append('<img src="./assets/projetos/mural-rodape.svg" width="99.96%" align="left" hspace="0" vspace="0" alt=""/>')
-    # tudo numa linha só: quebras de linha viram espaços e empurram as peças
-    return "\n".join(["<!-- PROJETOS:START -->", "<div>", "".join(L[2:]), "</div>", "<!-- PROJETOS:END -->"])
+            partes.append(f'<a href="{href}">{img(src, pct, alt)}</a>')
+        partes.append("<br/>")
+    partes.append(img("./assets/projetos/mural-rodape.svg", "99.96%", ""))
+    # tudo numa linha só: quebras de linha viram espaços e afastam as peças
+    return "\n".join(["<!-- PROJETOS:START -->", '<p align="center">', "".join(partes), "</p>", "<!-- PROJETOS:END -->"])
