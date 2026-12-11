@@ -213,18 +213,28 @@ def badge_svg(c, i, t0=0.1):
 '''
 
 
-def mais_svg(n, delay):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Ver todas as {n} certificações">
-<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263b"/><stop offset="1" stop-color="#060c16"/></linearGradient>
-<filter id="brilho" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.7s" fill="freeze"/>
-  <rect x="15" y="15" width="170" height="170" rx="43" fill="url(#tile)" stroke="#67e8f9" stroke-opacity=".6" stroke-width="2" stroke-dasharray="7 7"/>
-  <g transform="translate(52 52) scale(4)" fill="none" stroke="#67e8f9" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilho)">
-    <rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/>
-    <path d="M17.5 14v7M14 17.5h7"/></g>
-</g>
-</svg>
-'''
+MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
+
+
+def quando(c):
+    d = str(c.get("data") or "")
+    m = re.match(r"(\d{4})-(\d{2})", d)
+    return f"{MESES[int(m.group(2)) - 1]} {m.group(1)}" if m else d
+
+
+def item_html(c, s):
+    """linha que abre e fecha (details): ícone + nome; dentro, os detalhes e os links."""
+    e = html.escape
+    nome = e(c.get("curto") or c.get("titulo", ""))
+    info = " · ".join(x for x in (e(c.get("instituicao") or ""), quando(c),
+                                  carga(c).lower().replace("horas", "h").replace("hora", "h")) if x)
+    pdf = f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
+    links = [f'📄 <a href="{pdf}">Abrir certificado</a>']
+    if c.get("link_validacao"):
+        links.append(f'✅ <a href="{e(c["link_validacao"])}">Validar</a>')
+    return (f'<details>\n<summary><img src="./assets/selos/{s}.svg" height="36" alt=""/>&nbsp;&nbsp;<b>{nome}</b></summary>\n'
+            f'<blockquote>\n<b>{e(c.get("titulo", ""))}</b><br/>\n<sub>{info}</sub><br/><br/>\n'
+            f'{" &nbsp;·&nbsp; ".join(links)}\n</blockquote>\n</details>')
 
 
 def peso(c):
@@ -247,29 +257,27 @@ def main():
     grupos = list(GRUPOS) + [("outros", "OUTROS CURSOS", "#94a3b8",
                               '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>')]
     partes, t = [], 0.1
-    ativos = [g for g in grupos if any((grupo_de(c) if grupo_de(c) in conhecidos else "outros") == g[0] for c in certs)]
     for gid, label, color, icone in grupos:
         items = [c for c in certs if (grupo_de(c) if grupo_de(c) in conhecidos else "outros") == gid]
         if not items:
             continue
         open(os.path.join(OUT, f"grupo-{gid}.svg"), "w", encoding="utf-8").write(grupo_svg(label, color, icone, len(items), t))
-        tags = []
+        celulas = []
         for i, c in enumerate(items):
             s = slug(c.get("curto") or c.get("titulo", "")) or f"cert-{gid}-{i}"
             open(os.path.join(OUT, f"{s}.svg"), "w", encoding="utf-8").write(badge_svg(c, i, t + 0.3))
-            link = f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
-            alt = html.escape(f'{c.get("titulo", "")} — {c.get("instituicao", "")}')
-            tags.append(f'<a href="{link}"><img src="./assets/selos/{s}.svg" width="9%" alt="{alt}" title="{alt}"/></a>')
-        if gid == ativos[-1][0]:
-            open(os.path.join(OUT, "ver-todas.svg"), "w").write(mais_svg(n, t + 0.3 + len(items) * 0.12))
-            tags.append(f'<a href="{REPO}"><img src="./assets/selos/ver-todas.svg" width="9%" alt="Ver todas as certificações"/></a>')
-        rows = ["\n".join(tags[k:k + PER_ROW]) for k in range(0, len(tags), PER_ROW)]
+            celulas.append(item_html(c, s))
+        if len(celulas) % 2:
+            celulas.append("")
+        linhas = [f'<tr>\n<td width="50%">\n{celulas[k]}\n</td>\n<td width="50%">\n{celulas[k + 1]}\n</td>\n</tr>'
+                  for k in range(0, len(celulas), 2)]
         partes.append(f'<img src="./assets/selos/grupo-{gid}.svg" width="100%" alt="{NOME[gid]}"/>\n\n'
-                      + "\n<br/>\n".join(rows))
+                      '<table>\n' + "\n".join(linhas) + '\n</table>')
         t += 0.45
     block = ("<!-- CERTS:START -->\n<a name=\"certificacoes\"><img src=\"./assets/titulos/certificacoes.svg\" width=\"100%\" alt=\"Certificações\"/></a>\n\n<div align=\"center\">\n\n"
              + "\n\n<br/>\n\n".join(partes) +
-             "\n\n<sub>Passe o mouse num ícone para ver o curso · clique para abrir o certificado. Links oficiais de validação ficam na lista completa do repositório.</sub>\n\n</div>\n<!-- CERTS:END -->")
+             f'\n\n<b>🗂️ <a href="{REPO}">Ver todas as {n} certificações</a></b><br/>\n'
+             "<sub>Clique em um certificado para abrir os detalhes · clique de novo para fechar.</sub>\n\n</div>\n<!-- CERTS:END -->")
     readme = os.path.join(ROOT, "README.md")
     md = open(readme, encoding="utf-8").read()
     md = re.sub(r"<!-- CERTS:START -->.*?<!-- CERTS:END -->", lambda m: block, md, flags=re.S)
