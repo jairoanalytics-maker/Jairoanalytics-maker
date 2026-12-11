@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="./assets/jairo-analytics-banner.gif" alt="Jairo Natanael" width="100%"/>
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/#formacao"><img src="./assets/formacao/hexagono.svg" alt="Jairo Natanael — Formação multidisciplinar, um só objetivo: Engenharia de Produção, Ciência de Dados, Lean Seis Sigma, Gestão da Manutenção, Segurança do Trabalho e Inteligência Artificial" width="100%"/></a>
 
 <img src="https://komarev.com/ghpvc/?username=jairoanalytics-maker&style=pixel" alt="" width="1" height="1"/>
 
