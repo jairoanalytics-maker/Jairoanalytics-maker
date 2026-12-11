@@ -8,6 +8,7 @@ Rodar:  python .github/scripts/sobre.py
 A foto fica em .github/scripts/sobre/foto.jpg (quadrada).
 """
 import base64
+import json
 import html
 import os
 
@@ -102,10 +103,78 @@ def foto_uri():
         return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
 
 
+def fumaca(W, H):
+    """a 'fumaça' do site: manchas de luz bem desfocadas nas cores do portfólio, se movendo devagar,
+    com um véu escuro atrás do texto e granulado por cima (como .mesh + .veil + .grain do site)."""
+    manchas = [  # cx, cy, rx, ry, cor, opacidade, deslocamento, duração
+        (260, 520, 420, 220, "#31659E", .55, (120, -60), 26),
+        (720, 140, 380, 200, "#15345D", .9, (-140, 50), 31),
+        (980, 560, 360, 240, "#63A4E0", .32, (-90, -70), 23),
+        (520, 360, 300, 160, "#1e4a7e", .6, (110, 40), 29),
+        (1080, 120, 260, 180, "#31659E", .45, (-60, 80), 35),
+    ]
+    o = ['<filter id="fm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>',
+         '<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/>'
+         '<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter>',
+         '<radialGradient id="veu" cx=".3" cy=".5" r=".55"><stop offset="0" stop-color="#02040A" stop-opacity=".62"/>'
+         '<stop offset="1" stop-color="#02040A" stop-opacity="0"/></radialGradient>',
+         '<g filter="url(#fm)">']
+    for cx, cy, rx, ry, cor, op, (dx, dy), dur in manchas:
+        o.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{cor}" opacity="{op}">'
+                 f'<animateTransform attributeName="transform" type="translate" values="0 0;{dx} {dy};0 0" '
+                 f'dur="{dur}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>'
+                 f'<animate attributeName="opacity" values="{op};{op * .55:.2f};{op}" dur="{dur * .7:.0f}s" '
+                 f'repeatCount="indefinite"/></ellipse>')
+    o.append('</g>')
+    o.append(f'<rect width="{W}" height="{H}" fill="url(#veu)"/>')
+    o.append(f'<rect width="{W}" height="{H}" filter="url(#gr)" opacity=".05"/>')
+    return "".join(o)
+
+
+def assinatura(x, base, k, T=12):
+    """o nome na fonte de assinatura do site, escrevendo sozinho em loop:
+    a tinta é revelada da esquerda para a direita com a ponta da caneta brilhando,
+    um brilho atravessa as letras, e no fim o nome some para ser escrito de novo."""
+    dados = json.load(open(os.path.join(AQUI, "sobre", "assinatura.json")))
+    x0b, y0b, x1b, y1b = dados["bounds"]
+    larg = (x1b - x0b) * k
+    d = " ".join(l["d"] for l in dados["letras"])
+    tr = f'translate({x - x0b * k:.1f} {base}) scale({k})'
+    left, top, alt = x - 6, base + y0b * k - 10, (y1b - y0b) * k + 20
+    esc_t = 2.4 / T                                   # fração do ciclo gasta escrevendo
+    rep = f'dur="{T}s" repeatCount="indefinite"'
+    return (
+        '<defs>'
+        f'<linearGradient id="tinta" gradientUnits="userSpaceOnUse" x1="{x0b}" y1="0" x2="{x1b}" y2="0">'
+        '<stop offset="0" stop-color="#7FB4E6"/><stop offset=".3" stop-color="#DAEDFC"/>'
+        '<stop offset=".42" stop-color="#FFFFFF"/><stop offset=".54" stop-color="#DAEDFC"/>'
+        '<stop offset=".8" stop-color="#7FB4E6"/><stop offset="1" stop-color="#9DC9F0"/>'
+        f'<animateTransform attributeName="gradientTransform" type="translate" values="{x0b - x1b} 0;{x1b - x0b} 0;{x1b - x0b} 0" '
+        f'keyTimes="0;.42;1" dur="5s" repeatCount="indefinite"/></linearGradient>'
+        '<filter id="brilhoNome" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/>'
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        f'<clipPath id="escrita"><rect x="{left:.0f}" y="{top:.0f}" width="0" height="{alt:.0f}">'
+        f'<animate attributeName="width" values="0;{larg + 14:.0f};{larg + 14:.0f}" keyTimes="0;{esc_t:.3f};1" {rep} '
+        f'calcMode="spline" keySplines=".45 .05 .3 1;0 0 1 1"/></rect></clipPath>'
+        '</defs>'
+        f'<g><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.88;.95;1" {rep}/>'
+        f'<g clip-path="url(#escrita)" filter="url(#brilhoNome)">'
+        f'<path d="{d}" transform="{tr}" fill="url(#tinta)" stroke="#DAEDFC" stroke-width="{.6 / k:.1f}" stroke-opacity=".5"/>'
+        '</g>'
+        # ponta da caneta acompanhando a escrita
+        f'<circle cx="{left:.0f}" cy="{base - 30}" r="5" fill="#FFFFFF" opacity="0" filter="url(#brilhoNome)">'
+        f'<animate attributeName="cx" values="{left:.0f};{left + larg + 14:.0f};{left + larg + 14:.0f}" '
+        f'keyTimes="0;{esc_t:.3f};1" {rep} calcMode="spline" keySplines=".45 .05 .3 1;0 0 1 1"/>'
+        f'<animate attributeName="cy" values="{base - 30};{base - 18};{base - 44};{base - 22};{base - 30};{base - 30}" '
+        f'keyTimes="0;{esc_t * .25:.3f};{esc_t * .5:.3f};{esc_t * .75:.3f};{esc_t:.3f};1" {rep}/>'
+        f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.01;{esc_t * .92:.3f};{esc_t + .02:.3f};1" {rep}/>'
+        '</circle></g>')
+
+
 # ----------------------------------------------------------------- hero
 def hero():
-    W, H = 1200, 640
-    cx, cy, r = 870, 310, 142
+    W, H = 1200, 690
+    cx, cy, r = 870, 335, 142
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          f'font-family="{SANS}" role="img" aria-label="Jairo Natanael — Confiabilidade na operação. Decisões com dados.">',
          '<defs>',
@@ -121,7 +190,7 @@ def hero():
          f'<clipPath id="card"><rect width="{W}" height="{H}" rx="24"/></clipPath>',
          '</defs>',
          '<g clip-path="url(#card)">',
-         f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#glow)"/>',
+         f'<rect width="{W}" height="{H}" fill="url(#bg)"/>{fumaca(W, H)}<rect width="{W}" height="{H}" fill="url(#glow)"/>',
          '</g>',
          f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#7ab2ff" stroke-opacity=".16" stroke-width="2"/>']
 
@@ -135,13 +204,12 @@ def hero():
              f'<text x="{x + 38}" y="70" font-family="{MONO}" font-size="14.5" fill="#cfe0f5">{esc(STATUS)}</text>')
     o.append(f'<path d="M{x} 126 H{x + 34}" stroke="#8fb3e8" stroke-width="1.5"/>'
              f'<text x="{x + 46}" y="131" font-family="{MONO}" font-size="14" letter-spacing="3" fill="#8fb3e8">OLÁ, EU SOU</text>')
-    o.append(f'<text x="{x - 3}" y="200" font-size="68" font-weight="300" letter-spacing="-1.5" fill="#f3f7fc">'
-             f'{esc(NOME)} <tspan fill="{AZUL}" font-weight="400">{esc(SOBRENOME)}</tspan></text>')
-    o.append(f'<text x="{x}" y="246" font-size="24" font-weight="300" fill="#dfe8f5">{esc(LEMA[0])}'
+    o.append(assinatura(x - 4, 228, .112))
+    o.append(f'<text x="{x}" y="296" font-size="24" font-weight="300" fill="#dfe8f5">{esc(LEMA[0])}'
              f'<tspan fill="{AZUL}">{esc(LEMA[1])}</tspan></text>')
 
     # terminal com comandos que se alternam (digitação)
-    ty, slot = 272, 3.2
+    ty, slot = 322, 3.2
     ciclo = slot * len(COMANDOS)
     o.append(f'<rect x="{x}" y="{ty}" width="380" height="44" rx="9" fill="#e9f1fb"/>'
              f'<text x="{x + 16}" y="{ty + 28}" font-family="{MONO}" font-size="16" fill="#173a6e">jairo@ops:~$</text>')
@@ -166,10 +234,10 @@ def hero():
     # resumo
     for i, partes in enumerate(RESUMO):
         spans = "".join(f'<tspan fill="#f3f7fc" font-weight="600">{esc(t)}</tspan>' if b else esc(t) for t, b in partes)
-        o.append(f'<text x="{x}" y="{360 + i * 27}" font-size="17.5" fill="#aebdd1">{spans}</text>')
+        o.append(f'<text x="{x}" y="{410 + i * 27}" font-size="17.5" fill="#aebdd1">{spans}</text>')
 
     # selos
-    sx, sy = x, 474
+    sx, sy = x, 524
     for s in SELOS:
         if sx + len(s) * 7.6 > 600:
             sx, sy = x, sy + 24
@@ -180,10 +248,10 @@ def hero():
     # mini KPIs
     for i, (v, rot) in enumerate(KPIS):
         kx = x + i * 172
-        o.append(f'<rect x="{kx}" y="530" width="160" height="66" rx="14" fill="#0a1424" fill-opacity=".75" '
+        o.append(f'<rect x="{kx}" y="580" width="160" height="66" rx="14" fill="#0a1424" fill-opacity=".75" '
                  f'stroke="#9fc3f0" stroke-opacity=".18"/>'
-                 f'<text x="{kx + 16}" y="562" font-size="25" font-weight="700" fill="{AZUL}">{esc(v)}</text>'
-                 f'<text x="{kx + 16}" y="583" font-family="{MONO}" font-size="11.5" fill="#8fa6c4">{esc(rot)}</text>')
+                 f'<text x="{kx + 16}" y="612" font-size="25" font-weight="700" fill="{AZUL}">{esc(v)}</text>'
+                 f'<text x="{kx + 16}" y="633" font-family="{MONO}" font-size="11.5" fill="#8fa6c4">{esc(rot)}</text>')
 
     # ---- lado direito: foto + órbitas
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 95}" fill="none" stroke="#9fc3f0" stroke-opacity=".10"/>')
