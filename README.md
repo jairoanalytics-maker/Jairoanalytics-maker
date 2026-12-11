@@ -42,6 +42,10 @@
 
 <img src="./assets/stack.svg" width="100%" alt="Do dado bruto à decisão: SQL, Cloud e Git → Python, Linguagem C e Data Science → IA → Analytics e Black Belt → Decisão"/>
 
+<br/>
+
+<img src="./assets/ferramentas.svg" width="100%" alt="Ferramentas e métodos: Python, SQL, Power BI, FMEA, TOTVS Protheus, Árvore de Falhas, DMAIC, MTBF · MTTR, Excel avançado, Kaizen, MySQL, Curva ABC, 5S, NR-11 · NR-12 · NR-35, Bizagi · BPM, S&amp;OP, ISO 9001, Machine Learning"/>
+
 </div>
 
 <p align="center"><img src="./assets/divisor.svg" width="100%" alt=""/></p>
