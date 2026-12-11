@@ -346,7 +346,7 @@ def main():
             links.append(f'<sub><a href="{pdf}">{html.escape(c.get("titulo", ""))}</a> — '
                          f'{html.escape(c.get("instituicao") or "")}{extra}</sub><br/>')
         links.append("<br/>")
-    block = ("<!-- CERTS:START -->\n<a name=\"certificacoes\"><img src=\"./assets/titulos/certificacoes.svg\" width=\"100%\" alt=\"Certificações\"/></a>\n\n<div align=\"center\">\n\n"
+    block = ("<!-- CERTS:START -->\n<div align=\"center\">\n\n"
              f'<a href="{REPO}"><img src="./assets/selos/vitrine.svg" width="100%" alt="{n} certificações: '
              + html.escape(", ".join(c.get("curto") or c.get("titulo", "") for c in certs)) + '"/></a>\n\n'
              "<details>\n<summary><b>📂 Abrir um certificado</b></summary>\n<br/>\n\n"
