@@ -14,111 +14,37 @@
 
 <div align="center">
 
-<img src="./assets/selos/grupo-ti.svg" width="100%" alt="Tecnologia da Informação"/>
+<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/selos/vitrine.svg" width="100%" alt="18 certificações: Data Science e IA, Engenharia de Dados, Power BI, Fundamentos da IA Moderna, Dashboard com Agentes de IA, IA Generativa e ChatGPT, Java com IA, Git e GitHub, Lean Seis Sigma Green Belt, Gestão de Processos, Programa 5S, OEE, SMED Setup Rápido, Comunicação Assertiva, Tratamento de Não Conformidades, Elements of AI, Visual Data Science, Visual Exploration of Data · L1"/></a>
 
 <details>
-<summary><img src="./assets/selos/linha-data-science-e-ia.svg" width="94%" align="center" alt="Data Science e IA"/></summary>
-<img src="./assets/selos/detalhe-data-science-e-ia.svg" width="94%" alt="Fundamentos de Data Science e Inteligência Artificial"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-data-science-e-ia.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://mycourse.app/Cm3lnpPzmqVKmZak0">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-engenharia-de-dados.svg" width="94%" align="center" alt="Engenharia de Dados"/></summary>
-<img src="./assets/selos/detalhe-engenharia-de-dados.svg" width="94%" alt="Fundamentos de Engenharia de Dados"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-engenharia-de-dados.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://mycourse.app/B6dhcVH25seadhCQH">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-power-bi.svg" width="94%" align="center" alt="Power BI"/></summary>
-<img src="./assets/selos/detalhe-power-bi.svg" width="94%" alt="Power BI"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fm2s-power-bi.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://ead.fm2s.com.br/verify/6ce90f2d79e410af5250f37ada14c18769645ac0">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-fundamentos-da-ia-moderna.svg" width="94%" align="center" alt="Fundamentos da IA Moderna"/></summary>
-<img src="./assets/selos/detalhe-fundamentos-da-ia-moderna.svg" width="94%" alt="Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-fundamentos-da-ia-moderna.pdf">Abrir certificado</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-dashboard-com-agentes-de-ia.svg" width="94%" align="center" alt="Dashboard com Agentes de IA"/></summary>
-<img src="./assets/selos/detalhe-dashboard-com-agentes-de-ia.svg" width="94%" alt="Criando uma Dashboard da Porsche com Agentes de IA"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-dashboard-porsche-agentes-de-ia.pdf">Abrir certificado</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-ia-generativa-e-chatgpt.svg" width="94%" align="center" alt="IA Generativa e ChatGPT"/></summary>
-<img src="./assets/selos/detalhe-ia-generativa-e-chatgpt.svg" width="94%" alt="IA Generativa e o ChatGPT: Potencializando o Trabalho e Ganhando Eficiência"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fgv-ia-generativa-e-chatgpt.pdf">Abrir certificado</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-java-com-ia.svg" width="94%" align="center" alt="Java com IA"/></summary>
-<img src="./assets/selos/detalhe-java-com-ia.svg" width="94%" alt="Bootcamp Itaú – Java com Inteligência Artificial (boas-vindas)"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/itau-dio-bootcamp-java-com-ia.pdf">Abrir certificado</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-git-e-github.svg" width="94%" align="center" alt="Git e GitHub"/></summary>
-<img src="./assets/selos/detalhe-git-e-github.svg" width="94%" alt="Princípios do Git e GitHub"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-principios-do-git-e-github.pdf">Abrir certificado</a></sub>
-</details>
-
+<summary><b>📂 Abrir um certificado</b></summary>
 <br/>
 
-<img src="./assets/selos/grupo-engenharia.svg" width="100%" alt="Engenharia de Produção"/>
-
-<details>
-<summary><img src="./assets/selos/linha-lean-seis-sigma-green-belt.svg" width="94%" align="center" alt="Lean Seis Sigma Green Belt"/></summary>
-<img src="./assets/selos/detalhe-lean-seis-sigma-green-belt.svg" width="94%" alt="Certificação Lean Seis Sigma Green Belt"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-lean-seis-sigma-green-belt.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://ead.fm2s.com.br/verify/c454c6de8be2eca6d17d1c4139df25df25ef1a28">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-gestao-de-processos.svg" width="94%" align="center" alt="Gestão de Processos"/></summary>
-<img src="./assets/selos/detalhe-gestao-de-processos.svg" width="94%" alt="Gestão de Processos"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-gestao-de-processos.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://ead.fm2s.com.br/verify/40abcb3549690120a081232eb7b2bdc39a809f6f">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-programa-5s.svg" width="94%" align="center" alt="Programa 5S"/></summary>
-<img src="./assets/selos/detalhe-programa-5s.svg" width="94%" alt="Programa 5S"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-programa-5s.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://ead.fm2s.com.br/verify/b8623372a363b3094517b780ad6cb0d1e58ec4d9">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-oee.svg" width="94%" align="center" alt="OEE"/></summary>
-<img src="./assets/selos/detalhe-oee.svg" width="94%" alt="OEE – Indicador de Efetividade Global"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-oee.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://ead.fm2s.com.br/verify/1fbe5572f563d9d8f16a248c0a7db52f7ef18f5b">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-smed-setup-rapido.svg" width="94%" align="center" alt="SMED Setup Rápido"/></summary>
-<img src="./assets/selos/detalhe-smed-setup-rapido.svg" width="94%" alt="SMED – Setup Rápido"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-smed-setup-rapido.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://ead.fm2s.com.br/verify/4ce6baaea1403269e5cf8d32414589b046f528ce">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-comunicacao-assertiva.svg" width="94%" align="center" alt="Comunicação Assertiva"/></summary>
-<img src="./assets/selos/detalhe-comunicacao-assertiva.svg" width="94%" alt="Comunicação Assertiva"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-comunicacao-assertiva.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://ead.fm2s.com.br/verify/3c8b9abbf9ae1726ea07803373cabc8c617771bb">Validar</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-tratamento-de-nao-conformidades.svg" width="94%" align="center" alt="Tratamento de Não Conformidades"/></summary>
-<img src="./assets/selos/detalhe-tratamento-de-nao-conformidades.svg" width="94%" alt="Tratamento de Não Conformidades (TNC)"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-tratamento-de-nao-conformidades.pdf">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://ead.fm2s.com.br/verify/e79a50bd6b4392b097552ebe21495439319e5f0c">Validar</a></sub>
-</details>
-
+<b>Tecnologia da Informação</b><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-data-science-e-ia.pdf">Fundamentos de Data Science e Inteligência Artificial</a> — Data Science Academy · <a href="https://mycourse.app/Cm3lnpPzmqVKmZak0">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dsa-fundamentos-de-engenharia-de-dados.pdf">Fundamentos de Engenharia de Dados</a> — Data Science Academy · <a href="https://mycourse.app/B6dhcVH25seadhCQH">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fm2s-power-bi.pdf">Power BI</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/6ce90f2d79e410af5250f37ada14c18769645ac0">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-fundamentos-da-ia-moderna.pdf">Fundamentos da IA Moderna: Machine Learning, LLMs, IA Generativa e Agentes</a> — DIO</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-dashboard-porsche-agentes-de-ia.pdf">Criando uma Dashboard da Porsche com Agentes de IA</a> — DIO</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/fgv-ia-generativa-e-chatgpt.pdf">IA Generativa e o ChatGPT: Potencializando o Trabalho e Ganhando Eficiência</a> — FGV Online</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/itau-dio-bootcamp-java-com-ia.pdf">Bootcamp Itaú – Java com Inteligência Artificial (boas-vindas)</a> — Itaú · DIO</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/ti/dio-principios-do-git-e-github.pdf">Princípios do Git e GitHub</a> — DIO</sub><br/>
 <br/>
-
-<img src="./assets/selos/grupo-internacional.svg" width="100%" alt="Certificados Internacionais"/>
-
-<details>
-<summary><img src="./assets/selos/linha-elements-of-ai.svg" width="94%" align="center" alt="Elements of AI"/></summary>
-<img src="./assets/selos/detalhe-elements-of-ai.svg" width="94%" alt="Elements of AI"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/helsinki-elements-of-ai.jpg">Abrir certificado</a> &nbsp;·&nbsp; ✅ <a href="https://certificates.mooc.fi/validate/1xq9cshxb5i">Validar</a></sub>
+<b>Engenharia de Produção</b><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-lean-seis-sigma-green-belt.pdf">Certificação Lean Seis Sigma Green Belt</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/c454c6de8be2eca6d17d1c4139df25df25ef1a28">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-gestao-de-processos.pdf">Gestão de Processos</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/40abcb3549690120a081232eb7b2bdc39a809f6f">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-programa-5s.pdf">Programa 5S</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/b8623372a363b3094517b780ad6cb0d1e58ec4d9">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-oee.pdf">OEE – Indicador de Efetividade Global</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/1fbe5572f563d9d8f16a248c0a7db52f7ef18f5b">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-smed-setup-rapido.pdf">SMED – Setup Rápido</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/4ce6baaea1403269e5cf8d32414589b046f528ce">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-comunicacao-assertiva.pdf">Comunicação Assertiva</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/3c8b9abbf9ae1726ea07803373cabc8c617771bb">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/engenharia/fm2s-tratamento-de-nao-conformidades.pdf">Tratamento de Não Conformidades (TNC)</a> — FM2S Educação e Consultoria · <a href="https://ead.fm2s.com.br/verify/e79a50bd6b4392b097552ebe21495439319e5f0c">validar</a></sub><br/>
+<br/>
+<b>Certificados Internacionais</b><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/helsinki-elements-of-ai.jpg">Elements of AI</a> — University of Helsinki · MinnaLearn · <a href="https://certificates.mooc.fi/validate/1xq9cshxb5i">validar</a></sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-explorations-in-data-science.pdf">Visual Explorations in Data Science</a> — Wolfram U</sub><br/>
+<sub><a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-exploration-of-data-level-1.pdf">Visual Exploration of Data — Level 1</a> — Wolfram U</sub><br/>
+<br/>
 </details>
-<details>
-<summary><img src="./assets/selos/linha-visual-data-science.svg" width="94%" align="center" alt="Visual Data Science"/></summary>
-<img src="./assets/selos/detalhe-visual-data-science.svg" width="94%" alt="Visual Explorations in Data Science"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-explorations-in-data-science.pdf">Abrir certificado</a></sub>
-</details>
-<details>
-<summary><img src="./assets/selos/linha-visual-exploration-of-data-l1.svg" width="94%" align="center" alt="Visual Exploration of Data · L1"/></summary>
-<img src="./assets/selos/detalhe-visual-exploration-of-data-l1.svg" width="94%" alt="Visual Exploration of Data — Level 1"/><br/>
-<sub>📄 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-exploration-of-data-level-1.pdf">Abrir certificado</a></sub>
-</details>
-
-<b>🗂️ <a href="https://github.com/jairoanalytics-maker/Certificacoes">Ver todas as 18 certificações</a></b><br/>
-<sub>Clique em um certificado para abrir os detalhes · clique de novo para fechar.</sub>
 
 </div>
 <!-- CERTS:END -->

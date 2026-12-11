@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="124" viewBox="0 0 880 124" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-label="IA Generativa e o ChatGPT: Potencializando o Trabalho e Ganhando Eficiência">
-<rect x="14" y="0" width="852" height="118" rx="14" fill="#070d18" stroke="#3b9eff" stroke-opacity=".35"/>
-<text x="34" y="34" font-size="16" font-weight="600" fill="#eef4fb">IA Generativa e o ChatGPT: Potencializando o Trabalho e Ganhando</text><text x="34" y="56" font-size="16" font-weight="600" fill="#eef4fb">Eficiência</text>
-<text x="34" y="82" font-size="13" fill="#8fa6c4">FGV Online  ·  set. 2026</text>
-<rect x="34" y="98" width="812" height="6" rx="3" fill="#ffffff" fill-opacity=".06"/>
-<rect x="34" y="98" width="0" height="6" rx="3" fill="#3b9eff">
-  <animate attributeName="width" values="0;24" dur="1.2s" begin=".2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 .8 .3 1"/></rect>
-<text x="846" y="82" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#3b9eff">1 h</text>
-</svg>
