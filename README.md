@@ -149,6 +149,16 @@
 
 ---
 
+<a name="dashboards"><img src="./assets/titulos/dashboards.svg" width="100%" alt="Dashboards"/></a>
+
+<div align="center">
+
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/#projetos"><img src="./assets/dashboards/vitrine.svg" width="100%" alt="Dashboards de Vendas, Estoque, Qualidade e Manutenção e o app Marco de planejamento de paradas — clique para explorar no portfólio"/></a>
+
+</div>
+
+---
+
 <div align="center">
 
 ### 💡 *“Aprender, construir e inovar — transformando dados em decisões.”*

@@ -14,6 +14,7 @@ TITULOS = {  # arquivo: (texto, cor)
     "formacao": ("FORMAÇÃO", "#5ee7f9"),
     "stack": ("STACK TECNOLÓGICO", "#5ee7f9"),
     "projetos": ("PROJETOS EM DESTAQUE", "#5ee7f9"),
+    "dashboards": ("DASHBOARDS", "#5ee7f9"),
 }
 
 
