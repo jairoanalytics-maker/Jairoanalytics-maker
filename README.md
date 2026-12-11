@@ -65,10 +65,6 @@
 
 </div>
 
-<div align="center">
-  <img width="100%" src="./assets/migracao-nuvem.gif" alt="Migração de dados para a nuvem: racks on-premises enviando dados por etapas de transformação e validação até a nuvem"/>
-</div>
-
 ---
 
 <!-- PAINEL:START -->
