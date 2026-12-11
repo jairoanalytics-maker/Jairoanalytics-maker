@@ -1,0 +1,158 @@
+"""Vitrine dos dashboards do portfólio (assets/dashboards/vitrine.svg).
+
+Recria a seção "02 // projetos" do site jairoanalytics-maker.github.io/jaironatanael:
+lista à esquerda e a prévia do painel à direita, trocando sozinha a cada poucos segundos.
+
+As prévias são capturas do site em .github/scripts/dashboards/<arquivo>.jpg.
+Para atualizar uma prévia, troque a imagem e rode:  python .github/scripts/dashboards.py
+"""
+import base64
+import html
+import os
+
+AQUI = os.path.dirname(__file__)
+OUT = os.path.join(AQUI, "..", "..", "assets", "dashboards")
+SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+esc = html.escape
+
+PAINEIS = [  # (arquivo, título, código, cor, descrição em até 2 linhas)
+    ("vendas", "Dashboard de Vendas", "vendas.receita", "#34d399",
+     ["Faturamento contra a meta, ticket médio", "e funil por canal."]),
+    ("estoque", "Dashboard de Estoque", "estoque.abc", "#f5a524",
+     ["Estoque x ponto de pedido, cobertura,", "rupturas, giro e curva ABC."]),
+    ("qualidade", "Dashboard de Qualidade", "qualidade.cep", "#a78bfa",
+     ["Carta de controle (CEP), FPY, PPM", "e Pareto de defeitos."]),
+    ("manutencao", "Dashboard de Manutenção", "manutencao.pcm", "#22d3ee",
+     ["MTBF, MTTR, disponibilidade, mapa de", "falhas e ordens de serviço ao vivo."]),
+    ("marco", "Marco · projetos e paradas", "planejamento.app", "#6ea8ff",
+     ["App para planejar paradas: cronograma,", "Gantt, kanban e orçamento."]),
+]
+SLOT = 4.5   # segundos por painel
+FADE = .45
+
+
+def jpg(nome):
+    with open(os.path.join(AQUI, "dashboards", f"{nome}.jpg"), "rb") as f:
+        return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
+
+
+def vitrine():
+    n = len(PAINEIS)
+    T = SLOT * n
+    W, H = 1200, 640
+    lx, ly, lw, ih = 30, 46, 360, 104          # lista
+    wx, wy, ww = 412, 46, 758                  # janela da prévia
+    wh = round(ww * 585 / 856)
+    f = FADE / T
+    rep = f'dur="{T}s" repeatCount="indefinite"'
+
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+         f'font-family="{SANS}" role="img" aria-label="Dashboards: Vendas, Estoque, Qualidade, Manutenção e Marco">',
+         '<defs>',
+         '<radialGradient id="gw" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" '
+         'gradientTransform="translate(800 320) scale(640 380)"><stop offset="0" stop-color="#2f6fc0" stop-opacity=".16"/>'
+         '<stop offset="1" stop-color="#2f6fc0" stop-opacity="0"/></radialGradient>',
+         f'<clipPath id="pn"><rect width="{W}" height="{H}" rx="24"/></clipPath>',
+         f'<clipPath id="jw"><rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="16"/></clipPath>',
+         '</defs>',
+         f'<g clip-path="url(#pn)"><rect width="{W}" height="{H}" fill="#04070d"/><rect width="{W}" height="{H}" fill="url(#gw)"/></g>',
+         f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="23" fill="none" stroke="#5ee7f9" stroke-opacity=".16" stroke-width="2"/>']
+
+    # ---------- destaque que percorre a lista
+    ys = [ly + i * ih for i in range(n)]
+    kt, vy, vc = [], [], []
+    for i in range(n):
+        a = i / n
+        kt += [a, a + f]
+        vy += [ys[i - 1] if i else ys[-1], ys[i]]
+        vc += [PAINEIS[i][3], PAINEIS[i][3]]
+    kt[0], vy[0] = 0, ys[0]
+    kt += [1 - f, 1]; vy += [ys[-1], ys[0]]; vc += [PAINEIS[-1][3], PAINEIS[0][3]]
+    kts = ";".join(f"{k:.4f}" for k in kt)
+    o.append(f'<g><rect x="{lx}" y="{ys[0]}" width="{lw}" height="{ih - 8}" rx="16" fill="#0b1422" '
+             f'stroke="{PAINEIS[0][3]}" stroke-opacity=".55" stroke-width="1.5">'
+             f'<animate attributeName="y" values="{";".join(map(str, vy))}" keyTimes="{kts}" {rep}/>'
+             f'<animate attributeName="stroke" values="{";".join(vc)}" keyTimes="{kts}" {rep} calcMode="discrete"/></rect>'
+             f'<rect x="{lx}" y="{ys[0] + 14}" width="3" height="{ih - 36}" rx="1.5" fill="{PAINEIS[0][3]}">'
+             f'<animate attributeName="y" values="{";".join(str(v + 14) for v in vy)}" keyTimes="{kts}" {rep}/>'
+             f'<animate attributeName="fill" values="{";".join(vc)}" keyTimes="{kts}" {rep} calcMode="discrete"/></rect></g>')
+
+    # barra de progresso dentro do item ativo
+    for i, (_, _, _, cor, _) in enumerate(PAINEIS):
+        a, b = i / n, (i + 1) / n
+        o.append(f'<rect x="{lx + 26}" y="{ys[i] + ih - 18}" width="0" height="2.5" rx="1.2" fill="{cor}">'
+                 f'<animate attributeName="width" values="0;0;{lw - 52};0;0" keyTimes="0;{a:.4f};{b - .002:.4f};{b:.4f};1" '
+                 f'{rep}/></rect>')
+
+    # ---------- itens da lista
+    for i, (_, titulo, cod, cor, _d) in enumerate(PAINEIS):
+        y = ys[i]
+        a, b = i / n, (i + 1) / n
+        if i:
+            on = (f'<animate attributeName="opacity" values=".4;.4;1;1;.4;.4" '
+                  f'keyTimes="0;{a:.4f};{a + f:.4f};{b:.4f};{min(b + f, .9999):.4f};1" {rep}/>')
+        else:
+            on = (f'<animate attributeName="opacity" values="1;1;.4;.4;1" '
+                  f'keyTimes="0;{b:.4f};{b + f:.4f};{1 - f:.4f};1" {rep}/>')
+        o.append(f'<g opacity="{1 if not i else .4}">{on}'
+                 f'<text x="{lx + 26}" y="{y + 32}" font-family="{MONO}" font-size="13" fill="{cor}">{i + 1:02d}</text>'
+                 f'<text x="{lx + 56}" y="{y + 33}" font-size="19.5" fill="#f3f7fc">{esc(titulo)}</text>'
+                 f'<text x="{lx + 56}" y="{y + 56}" font-family="{MONO}" font-size="13" fill="#7d8ea6">{esc(cod)}</text>'
+                 '</g>')
+
+    # descrição do painel ativo (abaixo da lista)
+    dy = ly + n * ih + 4
+    for i, (_, _, _, cor, desc) in enumerate(PAINEIS):
+        a, b = i / n, (i + 1) / n
+        if i:
+            vis = (f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
+                   f'keyTimes="0;{a:.4f};{a + f:.4f};{b - f:.4f};{b:.4f};1" {rep}/>')
+        else:
+            vis = (f'<animate attributeName="opacity" values="1;1;0;0;1" '
+                   f'keyTimes="0;{b - f:.4f};{b:.4f};{1 - f:.4f};1" {rep}/>')
+        o.append(f'<g opacity="{0 if i else 1}">{vis}'
+                 + "".join(f'<text x="{lx + 6}" y="{dy + 22 + k * 22}" font-size="15.5" fill="#9fb1c8">{esc(t)}</text>'
+                           for k, t in enumerate(desc))
+                 + '</g>')
+
+    # ---------- janela com as prévias
+    o.append(f'<rect x="{wx - 1}" y="{wy - 1}" width="{ww + 2}" height="{wh + 2}" rx="17" fill="#0b1422"/>')
+    o.append(f'<g clip-path="url(#jw)">')
+    for i, (arq, titulo, *_r) in enumerate(PAINEIS):
+        a, b = i / n, (i + 1) / n
+        if i == 0:
+            anim = ""
+        elif i == n - 1:
+            anim = (f'<animate attributeName="opacity" values="0;0;1;1;0" '
+                    f'keyTimes="0;{a:.4f};{a + f:.4f};{1 - f:.4f};1" {rep}/>')
+        else:
+            anim = (f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
+                    f'keyTimes="0;{a:.4f};{a + f:.4f};{b + f:.4f};{b + f + .001:.4f};1" {rep}/>')
+        o.append(f'<image href="{jpg(arq)}" x="{wx}" y="{wy}" width="{ww}" height="{wh}" '
+                 f'preserveAspectRatio="xMidYMid slice" opacity="{1 if i == 0 else 0}">{anim}</image>')
+    o.append('</g>')
+    o.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="16" fill="none" stroke="#9fc3f0" stroke-opacity=".18" stroke-width="1.5"/>')
+
+    # rodapé
+    fy = wy + wh + 40
+    o.append(f'<text x="{wx}" y="{fy}" font-family="{MONO}" font-size="13" fill="#5d7390">'
+             'projetos demonstrativos · dados de exemplo</text>')
+    bw = 228
+    o.append(f'<rect x="{wx + ww - bw}" y="{fy - 27}" width="{bw}" height="42" rx="21" fill="#f3f7fc"/>'
+             f'<text x="{wx + ww - bw + 26}" y="{fy}" font-size="16" font-weight="600" fill="#0b1422">Explorar no portfólio</text>'
+             f'<path d="M{wx + ww - 34} {fy - 1} L{wx + ww - 26} {fy - 9} M{wx + ww - 32} {fy - 10} H{wx + ww - 25} V{fy - 3}" '
+             f'stroke="#0b1422" stroke-width="2" fill="none" stroke-linecap="round"/>')
+    o.append('</svg>')
+    return "\n".join(o)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "vitrine.svg"), "w") as fh:
+        fh.write(vitrine())
+    print("OK: vitrine.svg")
+
+
+if __name__ == "__main__":
+    main()
