@@ -65,52 +65,10 @@
 
 ---
 
-<!-- PAINEL:START -->
-<a name="painel"><img src="./assets/titulos/painel.svg" width="100%" alt="Painel de Performance"/></a>
-
-<div align="center">
-
-<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-todos.svg" width="100%" alt="Painel de performance — Todas as áreas: 18 certificações, 199 horas"/></a>
-
-<br/>
-
-<sub>🔎 FILTRAR POR ÁREA · clique para abrir</sub>
-
-<details>
-<summary><a name="filtro-ti"><img src="./assets/painel/filtro-ti.svg" height="44" alt="Filtro: Tecnologia da Informação"/></a></summary>
-<br/>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-ti.svg" width="100%" alt="Painel de performance — Tecnologia da Informação: 8 certificações, 72 horas"/></a>
-</details>
-
-<details>
-<summary><a name="filtro-engenharia"><img src="./assets/painel/filtro-engenharia.svg" height="44" alt="Filtro: Engenharia de Produção"/></a></summary>
-<br/>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-engenharia.svg" width="100%" alt="Painel de performance — Engenharia de Produção: 7 certificações, 119 horas"/></a>
-</details>
-
-<details>
-<summary><a name="filtro-internacional"><img src="./assets/painel/filtro-internacional.svg" height="44" alt="Filtro: Certificados Internacionais"/></a></summary>
-<br/>
-<a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/painel/painel-internacional.svg" width="100%" alt="Painel de performance — Certificados Internacionais: 3 certificações, 8 horas"/></a>
-</details>
-
-</div>
-<!-- PAINEL:END -->
-
----
-
 <a name="atividade"><img src="./assets/titulos/atividade.svg" width="100%" alt="Atividade no GitHub"/></a>
 
 <div align="center">
 <img src="./assets/contrib/contribuicoes.svg" width="100%" alt="Gráfico de contribuições no GitHub em azul"/>
-</div>
-
----
-
-<a name="formacao"><img src="./assets/titulos/formacao.svg" width="100%" alt="Formação"/></a>
-
-<div align="center">
-  <img src="./assets/formacao.svg" width="100%" alt="Linha do tempo da formação: Segurança do Trabalho (técnico, 02/2015–12/2016); Engenharia de Produção (bacharelado, 03/2015–12/2020); MBAs em Lean Seis Sigma, Ciências de Dados e Data Science e Analytics (02/2025–12/2026); Inteligência Artificial (bacharelado, 08/2026–previsão 12/2028)"/>
 </div>
 
 ---
