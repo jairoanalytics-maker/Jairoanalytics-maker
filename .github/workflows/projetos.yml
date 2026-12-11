@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - ".github/scripts/projetos.py"
+      - ".github/scripts/cards_compactos.py"
+      - ".github/scripts/icones/**"
       - ".github/scripts/formacao.py"
       - ".github/workflows/projetos.yml"
 
