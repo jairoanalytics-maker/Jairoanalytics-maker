@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Ver todas as 18 certificações">
+<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263b"/><stop offset="1" stop-color="#060c16"/></linearGradient>
+<filter id="brilho" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.66s" dur="0.7s" fill="freeze"/>
+  <rect x="15" y="15" width="170" height="170" rx="43" fill="url(#tile)" stroke="#67e8f9" stroke-opacity=".6" stroke-width="2" stroke-dasharray="7 7"/>
+  <g transform="translate(52 52) scale(4)" fill="none" stroke="#67e8f9" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilho)">
+    <rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/>
+    <path d="M17.5 14v7M14 17.5h7"/></g>
+</g>
+</svg>

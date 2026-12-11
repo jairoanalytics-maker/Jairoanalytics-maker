@@ -7,7 +7,7 @@ certificado em assets/selos/ e reescreve a seção entre os marcadores
 Uso:  python .github/scripts/cert_badges.py            (baixa o YAML do GitHub)
       CERTS_YML=/caminho/certificados.yml python ...  (usa um arquivo local)
 """
-import html, os, re, sys, textwrap, unicodedata, urllib.request
+import html, os, re, sys, unicodedata, urllib.request
 
 import yaml
 
@@ -178,100 +178,53 @@ def carga(c):
     return f'{c["horas"]} HORAS' if c.get("horas") and int(c["horas"]) > 1 else (f'{c["horas"]} HORA' if c.get("horas") else "")
 
 
-MESES = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."]
-
-
-def quando(c):
-    d = str(c.get("data") or "")
-    m = re.match(r"(\d{4})-(\d{2})", d)
-    return f"{MESES[int(m.group(2)) - 1]} {m.group(1)}" if m else d
-
-
-def glifo_svg(c, x, y, tam, color, gid):
-    """bloco de vidro com o ícone (versão pequena do selo)."""
-    k = tam / 24 * .66
-    off = tam * .17
-    return (f'<rect x="{x}" y="{y}" width="{tam}" height="{tam}" rx="{tam * .27:.1f}" fill="url(#tile{gid})" '
-            f'stroke="{color}" stroke-opacity=".55" stroke-width="1.2"/>'
-            f'<circle cx="{x + tam / 2}" cy="{y + tam * .55}" r="{tam * .45}" fill="url(#aura{gid})"/>'
-            f'<g transform="translate({x + off:.1f} {y + off:.1f}) scale({k:.3f})" fill="none" stroke="url(#gl{gid})" '
-            f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONES[icone_de(c)]}</g>')
-
-
-def defs(gid, color):
-    return (f'<linearGradient id="tile{gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2c44"/>'
-            f'<stop offset="1" stop-color="#070d18"/></linearGradient>'
-            f'<radialGradient id="aura{gid}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{color}" stop-opacity=".45"/>'
-            f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>'
-            f'<linearGradient id="gl{gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/>'
-            f'<stop offset=".5" stop-color="{color}"/><stop offset="1" stop-color="{color}"/></linearGradient>')
-
-
-def linha_svg(c, i):
-    """a linha clicável: ícone, nome, instituição e seta."""
-    W, H = 880, 64
-    short, color = inst_info(c)
-    nome = html.escape(c.get("curto") or c.get("titulo", ""))
-    hrs = carga(c).lower().replace("horas", "h").replace("hora", "h")
-    cw = len(short) * 7.4 + 22
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{SANS}" role="img" aria-label="{nome}">
-<defs>{defs("", color)}
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f1a2a"/><stop offset="1" stop-color="#0a111d"/></linearGradient>
-  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <clipPath id="c"><rect x="1" y="4" width="{W - 2}" height="{H - 8}" rx="16"/></clipPath>
+def badge_svg(c, i, t0=0.1):
+    """selo só de ícone: um 'ícone de app' na cor da instituição."""
+    W = H = 200
+    _, color = inst_info(c)
+    glifo = ICONES[icone_de(c)]
+    delay = t0 + (i % PER_ROW) * 0.12 + (i // PER_ROW) * 0.25
+    respira = 5 + (i % 4) * .7
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(c.get("titulo", ""))}">
+<defs>
+  <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263b"/><stop offset=".55" stop-color="#0b1524"/><stop offset="1" stop-color="#060c16"/></linearGradient>
+  <radialGradient id="aura" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="{color}" stop-opacity=".55"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="borda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".95"/><stop offset=".5" stop-color="{color}" stop-opacity=".18"/><stop offset="1" stop-color="{color}" stop-opacity=".7"/></linearGradient>
+  <linearGradient id="glifo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="{color}"/><stop offset="1" stop-color="{color}" stop-opacity=".85"/></linearGradient>
+  <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="brilho" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="t"><rect x="14" y="14" width="172" height="172" rx="44"/></clipPath>
 </defs>
-<rect x="1" y="4" width="{W - 2}" height="{H - 8}" rx="16" fill="url(#bg)" stroke="#9fc3f0" stroke-opacity=".14"/>
-<g clip-path="url(#c)"><rect x="1" y="4" width="4" height="{H - 8}" fill="{color}" fill-opacity=".85"/>
-  <rect x="-200" y="0" width="160" height="{H}" fill="url(#sh)" transform="skewX(-20)">
-    <animate attributeName="x" values="-200;1100;1100" keyTimes="0;.18;1" dur="12s" begin="{1 + i * .35:.2f}s" repeatCount="indefinite"/></rect></g>
-{glifo_svg(c, 22, 13, 38, color, "")}
-<text x="76" y="38" font-size="17" font-weight="600" fill="#eef4fb">{nome}</text>
-<rect x="{W - 150 - cw:.0f}" y="20" width="{cw:.0f}" height="24" rx="12" fill="{color}" fill-opacity=".12" stroke="{color}" stroke-opacity=".35"/>
-<text x="{W - 150 - cw / 2:.0f}" y="36" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.2" fill="{color}">{html.escape(short)}</text>
-<text x="{W - 64}" y="37" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#7d8ea6">{html.escape(hrs)}</text>
-<circle cx="{W - 34}" cy="32" r="13" fill="#ffffff" fill-opacity=".05" stroke="#9fc3f0" stroke-opacity=".2"/>
-<path d="M{W - 37} 26.5 L{W - 31} 32 L{W - 37} 37.5" fill="none" stroke="#cfe0f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g opacity="0" transform="translate(0 10)">
+  <animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 0.8 0.3 1"/>
+  <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="{delay:.2f}s" dur="0.7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 0.8 0.3 1"/>
+  <rect x="14" y="14" width="172" height="172" rx="44" fill="url(#tile)"/>
+  <g clip-path="url(#t)">
+    <circle cx="100" cy="108" r="86" fill="url(#aura)"><animate attributeName="opacity" values=".55;1;.55" dur="{respira:.1f}s" repeatCount="indefinite"/></circle>
+    <rect x="14" y="14" width="172" height="86" fill="url(#vidro)"/>
+    <rect x="-90" y="0" width="70" height="200" fill="url(#sh)" transform="skewX(-18)">
+      <animate attributeName="x" values="-90;260;260" keyTimes="0;0.22;1" dur="9s" begin="{delay + 1.2:.2f}s" repeatCount="indefinite"/></rect>
+  </g>
+  <rect x="15" y="15" width="170" height="170" rx="43" fill="none" stroke="url(#borda)" stroke-width="2"/>
+  <g transform="translate(52 52) scale(4)" fill="none" stroke="url(#glifo)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilho)">{glifo}</g>
+</g>
 </svg>
 '''
 
 
-def detalhe_svg(c, maxh):
-    """a caixinha que desce: título completo, instituição, data e barra de horas."""
-    W = 880
-    short, color = inst_info(c)
-    titulo = c.get("titulo", "")
-    linhas = textwrap.wrap(titulo, 70)[:2]
-    h = peso(c)
-    frac = max(.03, min(1, h / maxh)) if maxh else 0
-    hrs = carga(c).lower().replace("horas", "h").replace("hora", "h") or "—"
-    tl = "".join(f'<text x="34" y="{34 + k * 22}" font-size="16" font-weight="600" fill="#eef4fb">{html.escape(t)}</text>'
-                 for k, t in enumerate(linhas))
-    y = 34 + len(linhas) * 22
-    bw = W - 68
-    H = y + 46
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{SANS}" role="img" aria-label="{html.escape(titulo)}">
-<rect x="14" y="0" width="{W - 28}" height="{H - 6}" rx="14" fill="#070d18" stroke="{color}" stroke-opacity=".35"/>
-{tl}
-<text x="34" y="{y + 4}" font-size="13" fill="#8fa6c4">{html.escape(c.get("instituicao") or "")}  ·  {html.escape(quando(c))}</text>
-<rect x="34" y="{y + 20}" width="{bw}" height="6" rx="3" fill="#ffffff" fill-opacity=".06"/>
-<rect x="34" y="{y + 20}" width="0" height="6" rx="3" fill="{color}">
-  <animate attributeName="width" values="0;{bw * frac:.0f}" dur="1.2s" begin=".2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".22 .8 .3 1"/></rect>
-<text x="{W - 34}" y="{y + 4}" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="{color}">{html.escape(hrs)}</text>
+def mais_svg(n, delay):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Ver todas as {n} certificações">
+<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263b"/><stop offset="1" stop-color="#060c16"/></linearGradient>
+<filter id="brilho" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.7s" fill="freeze"/>
+  <rect x="15" y="15" width="170" height="170" rx="43" fill="url(#tile)" stroke="#67e8f9" stroke-opacity=".6" stroke-width="2" stroke-dasharray="7 7"/>
+  <g transform="translate(52 52) scale(4)" fill="none" stroke="#67e8f9" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilho)">
+    <rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/>
+    <path d="M17.5 14v7M14 17.5h7"/></g>
+</g>
 </svg>
 '''
-
-
-def item_html(c, s):
-    """linha que abre e fecha (details): a linha desenhada; dentro, o detalhe e os links."""
-    e = html.escape
-    nome = e(c.get("curto") or c.get("titulo", ""))
-    pdf = f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
-    links = [f'📄 <a href="{pdf}">Abrir certificado</a>']
-    if c.get("link_validacao"):
-        links.append(f'✅ <a href="{e(c["link_validacao"])}">Validar</a>')
-    return (f'<details>\n<summary><img src="./assets/selos/linha-{s}.svg" width="94%" align="center" alt="{nome}"/></summary>\n'
-            f'<img src="./assets/selos/detalhe-{s}.svg" width="94%" alt="{e(c.get("titulo", ""))}"/><br/>\n'
-            f'<sub>{" &nbsp;·&nbsp; ".join(links)}</sub>\n</details>')
 
 
 def peso(c):
@@ -294,25 +247,29 @@ def main():
     grupos = list(GRUPOS) + [("outros", "OUTROS CURSOS", "#94a3b8",
                               '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>')]
     partes, t = [], 0.1
+    ativos = [g for g in grupos if any((grupo_de(c) if grupo_de(c) in conhecidos else "outros") == g[0] for c in certs)]
     for gid, label, color, icone in grupos:
         items = [c for c in certs if (grupo_de(c) if grupo_de(c) in conhecidos else "outros") == gid]
         if not items:
             continue
         open(os.path.join(OUT, f"grupo-{gid}.svg"), "w", encoding="utf-8").write(grupo_svg(label, color, icone, len(items), t))
-        itens = []
-        maxh = max([peso(x) for x in certs] or [1])
+        tags = []
         for i, c in enumerate(items):
             s = slug(c.get("curto") or c.get("titulo", "")) or f"cert-{gid}-{i}"
-            open(os.path.join(OUT, f"linha-{s}.svg"), "w", encoding="utf-8").write(linha_svg(c, i))
-            open(os.path.join(OUT, f"detalhe-{s}.svg"), "w", encoding="utf-8").write(detalhe_svg(c, maxh))
-            itens.append(item_html(c, s))
+            open(os.path.join(OUT, f"{s}.svg"), "w", encoding="utf-8").write(badge_svg(c, i, t + 0.3))
+            link = f'{REPO}/blob/main/{c["arquivo"]}'.replace(" ", "%20")
+            alt = html.escape(f'{c.get("titulo", "")} — {c.get("instituicao", "")}')
+            tags.append(f'<a href="{link}"><img src="./assets/selos/{s}.svg" width="9%" alt="{alt}" title="{alt}"/></a>')
+        if gid == ativos[-1][0]:
+            open(os.path.join(OUT, "ver-todas.svg"), "w").write(mais_svg(n, t + 0.3 + len(items) * 0.12))
+            tags.append(f'<a href="{REPO}"><img src="./assets/selos/ver-todas.svg" width="9%" alt="Ver todas as certificações"/></a>')
+        rows = ["\n".join(tags[k:k + PER_ROW]) for k in range(0, len(tags), PER_ROW)]
         partes.append(f'<img src="./assets/selos/grupo-{gid}.svg" width="100%" alt="{NOME[gid]}"/>\n\n'
-                      + "\n".join(itens))
+                      + "\n<br/>\n".join(rows))
         t += 0.45
     block = ("<!-- CERTS:START -->\n<a name=\"certificacoes\"><img src=\"./assets/titulos/certificacoes.svg\" width=\"100%\" alt=\"Certificações\"/></a>\n\n<div align=\"center\">\n\n"
              + "\n\n<br/>\n\n".join(partes) +
-             f'\n\n<b>🗂️ <a href="{REPO}">Ver todas as {n} certificações</a></b><br/>\n'
-             "<sub>Clique em um certificado para abrir os detalhes · clique de novo para fechar.</sub>\n\n</div>\n<!-- CERTS:END -->")
+             "\n\n<sub>Passe o mouse num ícone para ver o curso · clique para abrir o certificado. Links oficiais de validação ficam na lista completa do repositório.</sub>\n\n</div>\n<!-- CERTS:END -->")
     readme = os.path.join(ROOT, "README.md")
     md = open(readme, encoding="utf-8").read()
     md = re.sub(r"<!-- CERTS:START -->.*?<!-- CERTS:END -->", lambda m: block, md, flags=re.S)
