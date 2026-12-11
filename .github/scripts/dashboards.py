@@ -141,13 +141,14 @@ def vitrine():
     # botão no estilo do portfólio: pílula clara, seta num círculo escuro que "cutuca", brilho passando
     bw, bh = 252, 46
     bx, by = wx + ww - bw, fy - 31
+    k = .364 * (by + bh / 2)          # compensa o deslocamento do skewX
     o.append(f'<defs><linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/>'
              f'<stop offset="1" stop-color="#cfe2ff"/></linearGradient><clipPath id="bc"><rect x="{bx}" y="{by}" '
              f'width="{bw}" height="{bh}" rx="{bh / 2}"/></clipPath></defs>'
              f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="url(#bt)"/>'
-             f'<rect x="{bx - 60}" y="{by}" width="44" height="{bh}" fill="#7ab2ff" fill-opacity=".35" '
-             f'transform="skewX(-20)" clip-path="url(#bc)"><animate attributeName="x" values="{bx - 60};{bx + bw + 40};'
-             f'{bx + bw + 40}" keyTimes="0;.28;1" dur="5s" repeatCount="indefinite"/></rect>'
+             f'<g clip-path="url(#bc)"><rect x="{bx - 60 + k:.0f}" y="{by}" width="44" height="{bh}" fill="#7ab2ff" '
+             f'fill-opacity=".35" transform="skewX(-20)"><animate attributeName="x" values="{bx - 60 + k:.0f};'
+             f'{bx + bw + 40 + k:.0f};{bx + bw + 40 + k:.0f}" keyTimes="0;.28;1" dur="5s" repeatCount="indefinite"/></rect></g>'
              f'<text x="{bx + 24}" y="{by + 29}" font-size="16" font-weight="600" fill="#0b1422">Explorar no portfólio</text>'
              f'<circle cx="{bx + bw - 25}" cy="{by + bh / 2}" r="16" fill="#0b1422"/>'
              f'<g><path d="M{bx + bw - 30} {by + bh / 2 + 5} L{bx + bw - 20} {by + bh / 2 - 5} M{bx + bw - 28} '
