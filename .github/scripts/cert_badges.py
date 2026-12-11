@@ -103,20 +103,73 @@ def inst_info(c):
     return short, color
 
 
-def wrap(text, maxc, maxl=3):
-    words, lines, cur = text.split(), [], ""
-    for w in words:
-        if len(cur) + len(w) + (1 if cur else 0) <= maxc:
-            cur = (cur + " " + w).strip()
-        else:
-            lines.append(cur)
-            cur = w
-    lines.append(cur)
-    lines = [l for l in lines if l]
-    if len(lines) > maxl:
-        lines = lines[:maxl]
-        lines[-1] = lines[-1][: maxc - 1] + "…"
-    return lines
+# ícones (24x24, traço) — o selo mostra só o ícone; o nome aparece ao passar o mouse
+ICONES = {
+    "banco": '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13'
+             'M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+    "rede": '<circle cx="4.5" cy="7" r="2"/><circle cx="4.5" cy="17" r="2"/><circle cx="12" cy="4.5" r="2"/>'
+            '<circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="19.5" cy="12" r="2.2"/>'
+            '<path d="M6.3 7.8l3.9-2.6M6.3 7.8l3.8 3.4M6.3 16.2l3.8-3.4M6.3 16.2l3.9 2.6M14 4.9l3.9 5.8M14 12h3.3M14 19.1l3.9-5.8"/>',
+    "barras": '<path d="M3 21h18"/><rect x="4.5" y="12" width="3.5" height="7" rx="1"/><rect x="10.2" y="4" width="3.5" height="15" rx="1"/>'
+              '<rect x="15.9" y="8" width="3.5" height="11" rx="1"/>',
+    "brilho": '<path d="M10 3c.8 4.6 2.4 6.2 7 7-4.6.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7z"/>'
+              '<path d="M18.5 14.5c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9z"/>',
+    "painel": '<rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M3 8.5h18M9 8.5v12"/>'
+              '<path d="M12 17l2.5-3 2 1.6 2.5-3.6"/>',
+    "chat": '<path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/>'
+            '<path d="M12 8.2c.4 1.9 1 2.5 2.9 2.9-1.9.4-2.5 1-2.9 2.9-.4-1.9-1-2.5-2.9-2.9 1.9-.4 2.5-1 2.9-2.9z"/>',
+    "cafe": '<path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/>'
+            '<path d="M8 2.5c-.8 1 .8 2 0 3M12 2.5c-.8 1 .8 2 0 3"/>',
+    "git": '<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/>'
+           '<path d="M6 7.2v9.6M18 11.2c0 3.5-3 4.6-9.8 5.6"/>',
+    "alvo": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6"/>'
+            '<path d="M12 12l7-7M16.5 3.8l2.7 1-.1 2.9"/>',
+    "fluxo": '<rect x="2.5" y="3.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="9.5" width="6" height="5" rx="1.2"/>'
+             '<rect x="2.5" y="15.5" width="6" height="5" rx="1.2"/><path d="M8.5 6h3.5v6h3.5M8.5 18h3.5v-6"/>',
+    "cinco": '<rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>'
+             '<rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>'
+             '<circle cx="12" cy="12" r="2.4"/>',
+    "medidor": '<path d="M3.5 16a8.5 8.5 0 1 1 17 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.6"/>'
+               '<path d="M6 16h1.5M16.5 16H18M12 7.5V9M7.8 9.8l1 1M16.2 9.8l-1 1"/>',
+    "cronometro": '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3-3M10 2.5h4M12 2.5V6M18.5 6.5l1.5-1.5"/>',
+    "conversa": '<path d="M3 5.5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 15 5.5V11a1.5 1.5 0 0 1-1.5 1.5H8L4.5 15v-2.5A1.5 1.5 0 0 1 3 11z"/>'
+                '<path d="M17.5 8.5h2a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5H19V19.5L15.8 17h-4.3A1.5 1.5 0 0 1 10 15.5v-.5"/>',
+    "prancheta": '<rect x="4.5" y="4" width="15" height="17.5" rx="2"/><path d="M9 4V2.8h6V4M8.5 13l2.5 2.5 4.5-5"/>',
+    "orbita": '<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/>'
+              '<ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/>'
+              '<ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>',
+    "dispersao": '<path d="M3.5 3.5v17h17"/><circle cx="8" cy="15" r="1.4"/><circle cx="11" cy="11.5" r="1.4"/>'
+                 '<circle cx="14.5" cy="13" r="1.4"/><circle cx="17.5" cy="7.5" r="1.4"/><circle cx="9" cy="7" r="1.4"/>',
+    "olho": '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/>'
+            '<path d="M12 10.3v1.7h1.7"/>',
+    "medalha": '<circle cx="12" cy="14.5" r="6"/><path d="M8.5 9.6L6 2.5h4l2 4.5 2-4.5h4l-2.5 7.1"/>'
+               '<path d="M12 11.8l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>',
+    "chip": '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>'
+            '<path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/>',
+    "engrenagem": '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6'
+                  'M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/>',
+    "globo": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5'
+             'M12 3.5C9.4 5.9 8.2 8.7 8.2 12s1.2 6.1 3.8 8.5"/>',
+}
+# palavra no título → ícone (a primeira que bater vale)
+REGRAS = [
+    ("black belt", "medalha"), ("green belt", "alvo"), ("seis sigma", "alvo"), ("six sigma", "alvo"),
+    ("engenharia de dados", "banco"), ("sql", "banco"), ("power bi", "barras"),
+    ("ia moderna", "brilho"), ("dashboard", "painel"), ("chatgpt", "chat"), ("generativa", "chat"), ("java", "cafe"),
+    ("git", "git"), ("data science e", "rede"), ("machine learning", "rede"),
+    ("elements of ai", "orbita"), ("visual explorations", "dispersao"), ("visual exploration", "olho"),
+    ("processos", "fluxo"), ("5s", "cinco"), ("oee", "medidor"), ("smed", "cronometro"), ("setup", "cronometro"),
+    ("comunica", "conversa"), ("conformidade", "prancheta"), ("intelig", "brilho"), ("dados", "dispersao"),
+]
+PADRAO = {"ti": "chip", "engenharia": "engrenagem", "internacional": "globo", "outros": "brilho"}
+
+
+def icone_de(c):
+    t = f'{c.get("titulo", "")} {c.get("curto", "")}'.lower()
+    for chave, ic in REGRAS:
+        if chave in t:
+            return ic
+    return PADRAO.get(grupo_de(c) if grupo_de(c) in PADRAO else "outros", "brilho")
 
 
 def carga(c):
@@ -125,70 +178,50 @@ def carga(c):
     return f'{c["horas"]} HORAS' if c.get("horas") and int(c["horas"]) > 1 else (f'{c["horas"]} HORA' if c.get("horas") else "")
 
 
-def medal(cx, cy, r, color):
-    """anel com 24 dentes (selo) + aro interno."""
-    import math
-    pts = []
-    n = 24
-    for k in range(2 * n):
-        a = math.pi * k / n - math.pi / 2
-        rr = r if k % 2 == 0 else r - 5
-        pts.append(f"{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f}")
-    return (f'<polygon points="{" ".join(pts)}" fill="url(#ring)" stroke="{color}" stroke-opacity="0.9" stroke-width="1.2"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r - 11}" fill="url(#core)" stroke="{color}" stroke-opacity="0.55" stroke-width="1.5"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r - 16}" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>')
-
-
 def badge_svg(c, i, t0=0.1):
+    """selo só de ícone: um 'ícone de app' na cor da instituição."""
     W = H = 200
-    short, color = inst_info(c)
-    title = c.get("curto") or c.get("titulo", "")
-    lines = wrap(title, 13 if len(title) > 22 else 14)
-    fs = 17 if len(lines) <= 2 else 15
-    cy0 = 96 - (len(lines) - 1) * (fs + 2) / 2
-    tl = "".join(
-        f'<text x="100" y="{cy0 + k * (fs + 2) + fs * 0.35:.1f}" text-anchor="middle" fill="#f2faff" '
-        f'font-family="{SANS}" font-size="{fs}" font-weight="700">{html.escape(l)}</text>'
-        for k, l in enumerate(lines))
-    cg = carga(c).upper()
+    _, color = inst_info(c)
+    glifo = ICONES[icone_de(c)]
     delay = t0 + (i % PER_ROW) * 0.12 + (i // PER_ROW) * 0.25
+    respira = 5 + (i % 4) * .7
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(c.get("titulo", ""))}">
 <defs>
-  <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142538"/><stop offset="1" stop-color="#0a131f"/></linearGradient>
-  <radialGradient id="core" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#1b3047"/><stop offset="1" stop-color="#08111c"/></radialGradient>
-  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{color}" stop-opacity="0.95"/>
-    <stop offset="0.5" stop-color="{color}" stop-opacity="0.45"/><stop offset="1" stop-color="{color}" stop-opacity="0.9"/></linearGradient>
-  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>
-    <stop offset="0.5" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
-  <clipPath id="t"><rect x="4" y="4" width="192" height="192" rx="22"/></clipPath>
+  <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263b"/><stop offset=".55" stop-color="#0b1524"/><stop offset="1" stop-color="#060c16"/></linearGradient>
+  <radialGradient id="aura" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="{color}" stop-opacity=".55"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="borda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".95"/><stop offset=".5" stop-color="{color}" stop-opacity=".18"/><stop offset="1" stop-color="{color}" stop-opacity=".7"/></linearGradient>
+  <linearGradient id="glifo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="{color}"/><stop offset="1" stop-color="{color}" stop-opacity=".85"/></linearGradient>
+  <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="brilho" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="t"><rect x="14" y="14" width="172" height="172" rx="44"/></clipPath>
 </defs>
 <g opacity="0" transform="translate(0 10)">
   <animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 0.8 0.3 1"/>
   <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" begin="{delay:.2f}s" dur="0.7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 0.8 0.3 1"/>
-  <rect x="4" y="4" width="192" height="192" rx="22" fill="url(#tile)" stroke="{color}" stroke-opacity="0.35" stroke-width="1.4"/>
-  <circle cx="100" cy="92" r="60" fill="{color}" opacity="0.22" filter="url(#glow)"/>
-  {medal(100, 92, 74, color)}
-  <text x="100" y="{cy0 - fs - 6:.1f}" text-anchor="middle" fill="{color}" font-family="{SANS}" font-size="10.5" font-weight="700" letter-spacing="1.8">{html.escape(short)}</text>
-  {tl}
-  <path d="M46 160 h108 l-7 11 7 11 H46 l7-11z" fill="{color}"/>
-  <text x="100" y="175.5" text-anchor="middle" fill="#08111c" font-family="{SANS}" font-size="11.5" font-weight="800" letter-spacing="1.2">{html.escape(cg)}</text>
-  <g clip-path="url(#t)"><rect x="-90" y="0" width="70" height="200" fill="url(#sh)" transform="skewX(-18)">
-    <animate attributeName="x" values="-90;260;260" keyTimes="0;0.25;1" dur="8s" begin="{delay + 1.2:.2f}s" repeatCount="indefinite"/></rect></g>
+  <rect x="14" y="14" width="172" height="172" rx="44" fill="url(#tile)"/>
+  <g clip-path="url(#t)">
+    <circle cx="100" cy="108" r="86" fill="url(#aura)"><animate attributeName="opacity" values=".55;1;.55" dur="{respira:.1f}s" repeatCount="indefinite"/></circle>
+    <rect x="14" y="14" width="172" height="86" fill="url(#vidro)"/>
+    <rect x="-90" y="0" width="70" height="200" fill="url(#sh)" transform="skewX(-18)">
+      <animate attributeName="x" values="-90;260;260" keyTimes="0;0.22;1" dur="9s" begin="{delay + 1.2:.2f}s" repeatCount="indefinite"/></rect>
+  </g>
+  <rect x="15" y="15" width="170" height="170" rx="43" fill="none" stroke="url(#borda)" stroke-width="2"/>
+  <g transform="translate(52 52) scale(4)" fill="none" stroke="url(#glifo)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilho)">{glifo}</g>
 </g>
 </svg>
 '''
 
 
 def mais_svg(n, delay):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Ver todas as certificações">
-<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142538"/><stop offset="1" stop-color="#0a131f"/></linearGradient></defs>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Ver todas as {n} certificações">
+<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263b"/><stop offset="1" stop-color="#060c16"/></linearGradient>
+<filter id="brilho" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.7s" fill="freeze"/>
-  <rect x="4" y="4" width="192" height="192" rx="22" fill="url(#tile)" stroke="#67e8f9" stroke-opacity="0.6" stroke-width="1.4" stroke-dasharray="6 6"/>
-  <circle cx="100" cy="78" r="30" fill="none" stroke="#67e8f9" stroke-width="2.4"/>
-  <path d="M88 78h24M102 68l10 10-10 10" fill="none" stroke="#67e8f9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="100" y="138" text-anchor="middle" fill="#f2faff" font-family="{SANS}" font-size="16" font-weight="700">Ver todas</text>
-  <text x="100" y="160" text-anchor="middle" fill="#7dd3fc" font-family="{SANS}" font-size="12.5" letter-spacing="1.2">{n} CERTIFICAÇÕES</text>
+  <rect x="15" y="15" width="170" height="170" rx="43" fill="url(#tile)" stroke="#67e8f9" stroke-opacity=".6" stroke-width="2" stroke-dasharray="7 7"/>
+  <g transform="translate(52 52) scale(4)" fill="none" stroke="#67e8f9" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#brilho)">
+    <rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/>
+    <path d="M17.5 14v7M14 17.5h7"/></g>
 </g>
 </svg>
 '''
@@ -236,7 +269,7 @@ def main():
         t += 0.45
     block = ("<!-- CERTS:START -->\n<a name=\"certificacoes\"><img src=\"./assets/titulos/certificacoes.svg\" width=\"100%\" alt=\"Certificações\"/></a>\n\n<div align=\"center\">\n\n"
              + "\n\n<br/>\n\n".join(partes) +
-             "\n\n<sub>Clique em um selo para abrir o arquivo do certificado. Links oficiais de validação ficam na lista completa do repositório.</sub>\n\n</div>\n<!-- CERTS:END -->")
+             "\n\n<sub>Passe o mouse num ícone para ver o curso · clique para abrir o certificado. Links oficiais de validação ficam na lista completa do repositório.</sub>\n\n</div>\n<!-- CERTS:END -->")
     readme = os.path.join(ROOT, "README.md")
     md = open(readme, encoding="utf-8").read()
     md = re.sub(r"<!-- CERTS:START -->.*?<!-- CERTS:END -->", lambda m: block, md, flags=re.S)

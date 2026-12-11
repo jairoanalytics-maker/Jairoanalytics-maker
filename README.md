@@ -46,7 +46,7 @@
 <a href="https://github.com/jairoanalytics-maker/Certificacoes/blob/main/certificados/internacional/wolfram-visual-exploration-of-data-level-1.pdf"><img src="./assets/selos/visual-exploration-of-data-l1.svg" width="9%" alt="Visual Exploration of Data — Level 1 — Wolfram U" title="Visual Exploration of Data — Level 1 — Wolfram U"/></a>
 <a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/selos/ver-todas.svg" width="9%" alt="Ver todas as certificações"/></a>
 
-<sub>Clique em um selo para abrir o arquivo do certificado. Links oficiais de validação ficam na lista completa do repositório.</sub>
+<sub>Passe o mouse num ícone para ver o curso · clique para abrir o certificado. Links oficiais de validação ficam na lista completa do repositório.</sub>
 
 </div>
 <!-- CERTS:END -->
