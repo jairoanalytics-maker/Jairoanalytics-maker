@@ -10,8 +10,6 @@
 
 ---
 <!-- CERTS:START -->
-<a name="certificacoes"><img src="./assets/titulos/certificacoes.svg" width="100%" alt="Certificações"/></a>
-
 <div align="center">
 
 <a href="https://github.com/jairoanalytics-maker/Certificacoes"><img src="./assets/selos/vitrine.svg" width="100%" alt="18 certificações: Data Science e IA, Engenharia de Dados, Power BI, Fundamentos da IA Moderna, Dashboard com Agentes de IA, IA Generativa e ChatGPT, Java com IA, Git e GitHub, Lean Seis Sigma Green Belt, Gestão de Processos, Programa 5S, OEE, SMED Setup Rápido, Comunicação Assertiva, Tratamento de Não Conformidades, Elements of AI, Visual Data Science, Visual Exploration of Data · L1"/></a>
@@ -51,8 +49,6 @@
 
 ---
 
-<a name="sobre-mim"><img src="./assets/titulos/sobre-mim.svg" width="100%" alt="Sobre mim"/></a>
-
 <div align="center">
 
 <a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/sobre/hero.svg" width="100%" alt="Jairo Natanael — Engenheiro de Produção com experiência em supervisão de manutenção, melhoria contínua e análise de dados. Confiabilidade na operação. Decisões com dados."/></a>
@@ -65,23 +61,17 @@
 
 ---
 
-<a name="atividade"><img src="./assets/titulos/atividade.svg" width="100%" alt="Atividade no GitHub"/></a>
-
 <div align="center">
 <img src="./assets/contrib/contribuicoes.svg" width="100%" alt="Gráfico de contribuições no GitHub em azul"/>
 </div>
 
 ---
 
-<a name="stack"><img src="./assets/titulos/stack.svg" width="100%" alt="Stack Tecnológico"/></a>
-
 <div align="center">
   <img src="./assets/stack.svg" width="100%" alt="Stack como fluxo de IA: SQL, Cloud e Git → Python, Linguagem C e Data Science → IA → Analytics e Lean Seis Sigma Black Belt → Decisão"/>
 </div>
 
 ---
-
-<a name="projetos"><img src="./assets/titulos/projetos.svg" width="100%" alt="Projetos em destaque"/></a>
 
 <!-- PROJETOS:START -->
 <p align="center">
@@ -100,8 +90,6 @@
 <!-- PROJETOS:END -->
 
 ---
-
-<a name="dashboards"><img src="./assets/titulos/dashboards.svg" width="100%" alt="Dashboards"/></a>
 
 <div align="center">
 
