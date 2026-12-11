@@ -158,6 +158,12 @@ Sou **Jairo Natanael dos Santos**, de **Anápolis – GO** 🇧🇷. Sou formado
 
 <br/>
 
+<a href="https://jairoanalytics-maker.github.io/jaironatanael/"><img src="./assets/projetos/jaironatanael.svg" width="100%" alt="jaironatanael — projeto"/></a>
+
+<sub>🔗 <a href="https://jairoanalytics-maker.github.io/jaironatanael/">Ver ao vivo</a> · 💻 <a href="https://github.com/jairoanalytics-maker/jaironatanael">Código no GitHub</a></sub>
+
+<br/>
+
 </div>
 <!-- PROJETOS:END -->
 
