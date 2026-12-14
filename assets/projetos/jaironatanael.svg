@@ -53,7 +53,7 @@
 </g>
 <rect x="488.0" y="146" width="210.0" height="210" rx="14" fill="none" stroke="#5ee7f9" stroke-opacity=".18"/>
 <text x="593.0" y="186" text-anchor="middle" fill="#8fb3cc" font-size="10.5" letter-spacing="2.2">DIAS DE PROJETO</text>
-<text x="593.0" y="228" text-anchor="middle" fill="#f2fbff" font-size="27" font-weight="700" letter-spacing=".5">2</text>
+<text x="593.0" y="228" text-anchor="middle" fill="#f2fbff" font-size="27" font-weight="700" letter-spacing=".5">3</text>
 </g>
 <clipPath id="k3"><rect x="714.0" y="146" width="210.0" height="210" rx="14"/></clipPath>
 <g opacity="1"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.1186;0.1614;1" calcMode="spline" keySplines="0 0 1 1;.22 .8 .3 1;0 0 1 1" dur="14.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="-18 0;-18 0;0 0;0 0" keyTimes="0;0.1186;0.1614;1" calcMode="spline" keySplines="0 0 1 1;.22 .8 .3 1;0 0 1 1" dur="14.0s" repeatCount="indefinite"/>
