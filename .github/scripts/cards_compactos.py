@@ -24,6 +24,7 @@ NOMES = {
     "guia-ia": "Jairo.AI",
     "optimizar": "OPTIMIZAR",
     "jaironatanael": "Portfólio",
+    "blackblet": "Black Belt",
 }
 TIPOS = {
     "dashboard_porsche_sale": "DASHBOARD · VENDAS",
@@ -31,6 +32,7 @@ TIPOS = {
     "guia-ia": "GUIA DE IA",
     "optimizar": "SITE INSTITUCIONAL",
     "jaironatanael": "PORTFÓLIO",
+    "blackblet": "LEAN SIX SIGMA · DMAIC",
 }
 DESCRICOES = {
     "dashboard_porsche_sale": "Painel de vendas em D3.js criado com agentes de IA.",
@@ -38,6 +40,7 @@ DESCRICOES = {
     "guia-ia": "Mais de 1000 ferramentas de IA organizadas por categoria.",
     "optimizar": "Site bilíngue de consultoria estratégica e de conselho.",
     "jaironatanael": "Currículo, carta de apresentação e projetos com dashboards.",
+    "blackblet": "Manutenção de 35 empilhadeiras: disponibilidade de 96,1% para 98% com DMAIC.",
 }
 CORES = {
     "dashboard_porsche_sale": "#ff6b6b",
@@ -45,6 +48,7 @@ CORES = {
     "guia-ia": "#b48cff",
     "optimizar": "#e6c26a",
     "jaironatanael": "#6ea8ff",
+    "blackblet": "#34d399",
 }
 CODIGOS = {  # rótulo em fonte de terminal no alto do card, como no site (eng.producao .lean)
     "dashboard_porsche_sale": ("analytics.vendas", ".d3"),
@@ -52,6 +56,7 @@ CODIGOS = {  # rótulo em fonte de terminal no alto do card, como no site (eng.p
     "guia-ia": ("guia.ia", ".tools"),
     "optimizar": ("site.institucional", ".web"),
     "jaironatanael": ("portfolio.cv", ".web"),
+    "blackblet": ("black.belt", ".dmaic"),
 }
 ETIQUETAS = {
     "dashboard_porsche_sale": ["D3.js", "JavaScript", "Agentes IA"],
@@ -59,6 +64,7 @@ ETIQUETAS = {
     "guia-ia": ["1000+ IAs", "Curadoria", "HTML"],
     "optimizar": ["PT · EN", "Estratégia", "HTML"],
     "jaironatanael": ["Dashboards", "Carta", "HTML"],
+    "blackblet": ["DMAIC", "Power BI", "HTML"],
 }
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 PALETA = ["#7ab2ff", "#34d399", "#f472b6", "#a3e635", "#fb923c", "#60a5fa", "#c084fc"]
